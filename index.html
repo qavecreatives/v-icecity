@@ -106,6 +106,9 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 .hdr .lbl{margin:0 4px}
 .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius-8);background:var(--grey);position:relative}
 .ib em{position:absolute;top:4px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--pink);color:var(--blk100);font:600 11px/16px system-ui;font-style:normal}
+.stick{position:sticky;top:0;z-index:3;margin:0 -16px 4px;padding:4px 16px 0;background:var(--blk100)}
+.stick::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--blk100),transparent);pointer-events:none}
+.stick .tabs{margin-bottom:8px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--grey);border-radius:var(--radius-8);padding:4px;margin-bottom:12px}
 .tabs button{height:38px;border-radius:var(--radius-6);color:var(--white-60);font-size:16px}
 .tabs button[aria-pressed=true]{background:#2a2a2a;color:var(--white-100)}
@@ -179,6 +182,8 @@ h2{margin:4px 0 2px;font-size:32px;line-height:1.02;font-weight:600;text-transfo
   #sheet,#sheet.full,#sheet.min{left:14px;top:14px;bottom:14px;right:auto;width:400px;height:auto;transform:none;border:1px solid var(--line);border-radius:var(--radius-8)}
   #grab{display:none}
   #body{padding:16px 16px 100px}
+  #body:has(.stick){padding-top:0}
+  .stick{padding-top:16px}
   #top{left:428px}
   #tags{left:442px}
   #tcard{left:450px;top:auto;bottom:60px}
@@ -544,8 +549,8 @@ function vList(){
   const ref=refPt(),mine=reports.filter(r=>r.mine).length;
   const f=reports.filter(r=>ui.tab==='all'||(ui.tab==='treated'?r.status==='treated':r.status!=='treated')).sort((a,b)=>dist(ref,mid(a.coords))-dist(ref,mid(b.coords)));
   const tab=k=>`<button data-tab="${k}" aria-pressed="${ui.tab===k}">${t(k)}</button>`;
-  return `<div class="hdr"><div class="lbl">${t(me?'nearYou':'nearCenter')} · ${f.length}</div><div class="row" style="gap:6px"><button class="ib" data-go="mine" aria-label="${t('mine')}">${ic('user',22)}${mine?`<em>${mine}</em>`:''}</button><button class="ib" data-go="settings" aria-label="${t('settings')}">${ic('settings',22)}</button></div></div>
-  <div class="tabs">${tab('active')}${tab('treated')}${tab('all')}</div>
+  return `<div class="stick"><div class="hdr"><div class="lbl">${t(me?'nearYou':'nearCenter')} · ${f.length}</div><div class="row" style="gap:6px"><button class="ib" data-go="mine" aria-label="${t('mine')}">${ic('user',22)}${mine?`<em>${mine}</em>`:''}</button><button class="ib" data-go="settings" aria-label="${t('settings')}">${ic('settings',22)}</button></div></div>
+  <div class="tabs">${tab('active')}${tab('treated')}${tab('all')}</div></div>
   ${f.length?f.map(r=>card(r,ref)).join(''):`<div class="empty">${t(ui.tab==='treated'?'emptyTreated':'emptyActive')}</div>`}
   <p class="note">${t('demoNote')}</p>`;
 }
