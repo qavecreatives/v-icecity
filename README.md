@@ -4,7 +4,7 @@
 
 A concept web app for winter cities: people mark slippery stretches of pavement on a map, confirm or clear what others reported, and send a ready-made message to whoever maintains the pavement. Dark map, neon hazards, a game-HUD feel.
 
-**[Open the live app →](https://qavecreatives.github.io/v-icecity/)**
+**[Open the live app →](https://qavecreatives.github.io/v-icecity/)** · Designed by **QaveCreatives**
 
 ![V-ICE CITY screens: map with hazard lines and pins, clustered pins when zoomed out, the "Hazard marked" confirmation, and the 12-hour freeze forecast](screenshot.png)
 
