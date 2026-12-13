@@ -31,6 +31,9 @@ button{cursor:pointer;border:0;background:none;padding:0;transition:transform .1
 button:active:not(:disabled){transform:scale(.97)}
 :focus-visible{outline:2px solid var(--blu);outline-offset:2px}
 [hidden]{display:none!important}
+/* app-like: no text selection or long-press callouts, except where people type */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 /* scrollbars in theme colours: standard props (Chrome, Edge, Firefox) + WebKit fallback (Safari) */
 *{scrollbar-width:thin;scrollbar-color:#2e2e2e transparent}
 *:hover{scrollbar-color:#eb96e1aa transparent}
