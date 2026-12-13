@@ -539,8 +539,7 @@ const backBtn=(go,label)=>`<button class="back" data-go="${go}">${ic('back',20)}
 function card(r,ref){const d=dist(ref,mid(r.coords)),b=bearing(ref,mid(r.coords)),done=r.status==='treated';
   return `<button class="card" data-open="${r.id}">
     <span class="badge" style="background:${done?'#fdfdfd55':SEV[r.sev].c};${r.sev===3&&!done?'box-shadow:0 0 14px '+SEV[3].c:''}">${done?ic('tick',20):sevIc(r.sev,22)}</span>
-    <span class="txt"><h3>${esc(streetOf(r))}</h3><p>${fmtD(d)} ${compass(b)} · ${ago(r.created)}${r.sample?`<span class="tag">${t('sample')}</span>`:r.mine?`<span class="tag you">${t('you')}</span>`:''}</p></span>
-    <span class="arw" style="transform:rotate(${b.toFixed(0)}deg)">${ic('up',16)}</span></button>`}
+    <span class="txt"><h3>${esc(streetOf(r))}</h3><p>${fmtD(d)} ${compass(b)} · ${ago(r.created)}${r.sample?`<span class="tag">${t('sample')}</span>`:r.mine?`<span class="tag you">${t('you')}</span>`:''}</p></span></button>`}
 function vList(){
   const ref=refPt(),mine=reports.filter(r=>r.mine).length;
   const f=reports.filter(r=>ui.tab==='all'||(ui.tab==='treated'?r.status==='treated':r.status!=='treated')).sort((a,b)=>dist(ref,mid(a.coords))-dist(ref,mid(b.coords)));
