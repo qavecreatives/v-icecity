@@ -1,0 +1,55 @@
+# V-ICE CITY
+
+**Flag icy pavements. See them before you slip.**
+
+A concept web app for winter cities: people mark slippery stretches of pavement on a map, confirm or clear what others reported, and send a ready-made message to whoever maintains the pavement. Dark map, neon hazards, a game-HUD feel.
+
+**[Open the live app →](https://qavecreatives.github.io/v-icecity/)**
+
+![V-ICE CITY screens: map with hazard lines and pins, clustered pins when zoomed out, the "Hazard marked" confirmation, and the 12-hour freeze forecast](screenshot.png)
+
+## What it does
+
+- **Any city.** Search a city or use your location. The camera sweeps in from above with a title card.
+- **Map of hazards.** Icy stretches glow as lines on the street. Zoomed out, they become pins that group into numbered clusters.
+- **Three severity levels**, each with its own icon and line weight, so they read without relying on colour: Slippery, Very slippery, Ice rink.
+- **Report a path, not a point.** Tap the start, any bends and the end of the icy stretch, then add a photo and a note.
+- **Keep reports honest.** Anyone can confirm "still icy", mark it treated, or flag it as iced over again. Each report has a status timeline.
+- **Notify the responsible party.** The app suggests who maintains that pavement (city, property manager or transit operator) and writes the message for you to copy.
+- **Freeze forecast.** A 12-hour black-ice risk based on temperature and recent rain, in the city's own time zone.
+- **My reports.** Edit or delete what you reported.
+- **English and Polish.**
+- **Installable and offline-ready.** Add it to your home screen. It keeps working with the last saved map area, reports and forecast.
+
+## A concept, on purpose
+
+This is a portfolio piece. Everything stays on your device: nothing is sent to a server, and the reports you see on first visit are generated samples placed on real streets of the city you pick. The "who's responsible" suggestion is a best guess from the street type.
+
+## Built with
+
+- Plain HTML, CSS and JavaScript in a single file, no build step
+- [MapLibre GL JS](https://maplibre.org/) with [OpenFreeMap](https://openfreemap.org/) tiles, restyled to the app's palette
+- [Motion](https://motion.dev/) for springs and transitions
+- [Open-Meteo](https://open-meteo.com/) for weather and [Nominatim](https://nominatim.org/) for city search
+- Service worker and web app manifest for install and offline use
+- IndexedDB for photos, localStorage for everything else
+
+## Design
+
+- **Palette:** near-black `#0d0d0d` and `#181818`, pink `#eb96e1` for danger, blue `#70abfe` for lower risk, white at 100% and 60%
+- **Type:** [Gemunu Libre](https://fonts.google.com/specimen/Gemunu+Libre)
+- **Icons:** [Hugeicons](https://hugeicons.com/) (free Stroke Rounded set) plus a few from [Iconoir](https://iconoir.com/). 1.5px lines on their own, 1px inside circles, and the warning triangle nudged up for optical centring.
+
+## Run it locally
+
+Any static server works, for example:
+
+```
+python3 -m http.server
+```
+
+Then open `http://localhost:8000`.
+
+## Credits
+
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Tiles by OpenFreeMap. Weather by Open-Meteo. Icons by Hugeicons and Iconoir, both MIT licensed.
