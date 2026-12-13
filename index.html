@@ -100,7 +100,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #grab{flex:none;height:28px;display:grid;place-items:center;touch-action:none;cursor:grab}
 #grab i{width:40px;height:5px;border-radius:3px;background:#ffffff33}
 #body{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px calc(var(--sab) + 110px);overscroll-behavior:contain}
-.lbl{font-size:14px;color:var(--white-60);text-transform:uppercase;letter-spacing:.04em;margin:6px 4px 10px}
+.lbl{font-size:11px;font-weight:300;line-height:1.3;color:#fdfdfd4d;text-transform:uppercase;letter-spacing:.1em;margin:6px 4px 10px}
 .row{display:flex;align-items:center;gap:10px}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
 .hdr .lbl{margin:0 4px}
@@ -111,8 +111,9 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 .tabs button[aria-pressed=true]{background:#2a2a2a;color:var(--white-100)}
 .card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--grey);border-radius:var(--radius-8);padding:12px 22px 12px 14px;margin-bottom:8px;min-height:68px}
 .card:active{background:#1f1f1f}
-.card h3{margin:0;font-size:19px;font-weight:500;line-height:1.15;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card p{margin:2px 0 0;font-size:15px;color:var(--white-60)}
+.card h3{margin:0;font-size:16px;font-weight:300;line-height:1.15;letter-spacing:0;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card p{margin:0;font-size:11px;font-weight:300;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--white-60)}
+.card .tag{font-size:10px;letter-spacing:.06em;vertical-align:1px}
 .card .txt{flex:1}
 .badge{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--blk100)}
 .arw{flex:none;color:var(--white-60);transition:transform .3s}
