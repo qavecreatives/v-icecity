@@ -565,7 +565,7 @@ function vDetail(){
   ${done?`<button class="btn w pk" data-act="refreeze">${t('btnIced')}</button>`:`<div class="grid2"><button class="btn pk" data-act="confirm">${t('btnStill')}</button><button class="btn" data-act="treated">${t('btnTreated')}</button></div>`}</div>
   <div class="box"><div class="up" style="margin-bottom:12px">${t('status')}</div><ul class="tl">${r.tl.map((s,i)=>`<li class="${i===r.tl.length-1?'on':''}">${esc(tlText(s))}<small>${clock(s.t)}</small></li>`).join('')}</ul></div>
   ${done?'':`<button class="btn w bl" data-go="notify">${t(r.status==='notified'?'notifyAgain':'notify')}</button>`}
-  ${r.mine?(ui.confirmDel?`<div class="confirm"><b>${t('delQ')}</b><p class="mut" style="margin:4px 0 12px">${t('delSub')}</p><div class="grid2"><button class="btn" data-act="keep">${t('keep')}</button><button class="btn pk" data-act="del">${ic('del',20)}${t('del')}</button></div></div>`
+  ${r.mine?(ui.confirmDel?`<div class="confirm"><b>${t('delQ')}</b><p class="mut" style="margin:4px 0 12px">${t('delSub')}</p><div class="grid2"><button class="btn" data-act="keep">${t('keep')}</button><button class="btn bl" data-act="del">${ic('del',20)}${t('del')}</button></div></div>`
     :`<div class="grid2" style="margin-top:8px"><button class="btn ghost" data-act="edit">${ic('edit',20)}${t('edit')}</button><button class="btn ghost" data-act="askDel">${ic('del',20)}${t('del')}</button></div>`):''}`;
 }
 function loadPhoto(){const r=reports.find(x=>x.id===ui.sel);if(!r||!r.photo)return;idb.get(r.id).then(u=>{const el=$('#photo');if(el&&u){el.src=u;anim(el,{opacity:[0,1]},{duration:.3})}else if(el)el.remove()})}
