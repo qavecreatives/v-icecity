@@ -109,7 +109,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--grey);border-radius:var(--radius-8);padding:4px;margin-bottom:12px}
 .tabs button{height:38px;border-radius:var(--radius-6);color:var(--white-60);font-size:16px}
 .tabs button[aria-pressed=true]{background:#2a2a2a;color:var(--white-100)}
-.card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--grey);border-radius:var(--radius-8);padding:12px 22px 12px 14px;margin-bottom:8px;min-height:68px}
+.card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--grey);border-radius:var(--radius-8);padding:12px 16px;margin-bottom:8px;min-height:68px}
 .card:active{background:#1f1f1f}
 .card h3{margin:0;font-size:16px;font-weight:300;line-height:1.15;letter-spacing:0;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card p{margin:0;font-size:11px;font-weight:300;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--white-60)}
@@ -538,8 +538,8 @@ const backBtn=(go,label)=>`<button class="back" data-go="${go}">${ic('back',20)}
 
 function card(r,ref){const d=dist(ref,mid(r.coords)),b=bearing(ref,mid(r.coords)),done=r.status==='treated';
   return `<button class="card" data-open="${r.id}">
-    <span class="badge" style="background:${done?'#fdfdfd55':SEV[r.sev].c};${r.sev===3&&!done?'box-shadow:0 0 14px '+SEV[3].c:''}">${done?ic('tick',20):sevIc(r.sev,22)}</span>
-    <span class="txt"><h3>${esc(streetOf(r))}</h3><p>${fmtD(d)} ${compass(b)} · ${ago(r.created)}${r.sample?`<span class="tag">${t('sample')}</span>`:r.mine?`<span class="tag you">${t('you')}</span>`:''}</p></span></button>`}
+    <span class="txt"><h3>${esc(streetOf(r))}</h3><p>${fmtD(d)} ${compass(b)} · ${ago(r.created)}${r.sample?`<span class="tag">${t('sample')}</span>`:r.mine?`<span class="tag you">${t('you')}</span>`:''}</p></span>
+    <span class="badge" style="background:${done?'#fdfdfd55':SEV[r.sev].c};${r.sev===3&&!done?'box-shadow:0 0 14px '+SEV[3].c:''}">${done?ic('tick',20):sevIc(r.sev,22)}</span></button>`}
 function vList(){
   const ref=refPt(),mine=reports.filter(r=>r.mine).length;
   const f=reports.filter(r=>ui.tab==='all'||(ui.tab==='treated'?r.status==='treated':r.status!=='treated')).sort((a,b)=>dist(ref,mid(a.coords))-dist(ref,mid(b.coords)));
