@@ -91,7 +91,8 @@ const meters=c=>Math.max(10,Math.round(len(c)/10)*10);
 const fmtD=m=>m<1000?`${Math.round(m/10)*10||10} m`:`${(m/1000).toFixed(1)} km`;
 function ago(ts){const s=(Date.now()-ts)/1000;if(s<60)return t('now');if(s<3600)return t('min',{n:Math.round(s/60)});if(s<86400)return t('hr',{n:Math.round(s/3600)});const d=Math.round(s/86400);return d===1?t('day1'):t('days',{n:d})}
 const loc=()=>lang==='pl'?'pl-PL':'en-GB';
-const clock=ts=>new Date(ts).toLocaleString(loc(),{weekday:'short',hour:'2-digit',minute:'2-digit'});
+/* times are the city's own, like the title card and the forecast */
+const clock=ts=>{const z=wx&&!wx.sample;return new Date(ts+(z?wx.off*1000:0)).toLocaleString(loc(),{weekday:'short',hour:'2-digit',minute:'2-digit',...(z?{timeZone:'UTC'}:{})})};
 const compass=b=>t('comp')[Math.round(b/45)%8];
 function rng(seed){let h=2166136261;for(const ch of String(seed))h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h+=0x6D2B79F5;let x=h;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296}}
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -280,7 +281,7 @@ function mlView(){
     ways(b){const out=[];for(const f of map.querySourceFeatures('openmaptiles',{sourceLayer:'transportation'})){const c=f.properties.class;if(/rail|transit|ferry|motorway|pier/.test(c))continue;const g=f.geometry;for(const l of g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[])if(l.some(p=>p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3])){l.foot=c==='path';out.push(l)}}return out},
     px2m:()=>40075016*Math.cos(rad(map.getCenter().lat))/(512*Math.pow(2,map.getZoom())),
     setDraft(d,h){if(!ready)return;const n=(d||[]).length;const feats=(h||[]).map((p,i)=>({type:'Feature',properties:{r:i===0?'s':i===h.length-1?'e':'m'},geometry:{type:'Point',coordinates:p}}));if(n>1)feats.unshift({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:d}});map.getSource('draft').setData({type:'FeatureCollection',features:feats})},
-    setMe(){if(!me)return;if(!meMk){const el=document.createElement('div');el.className='me';meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(me).addTo(map)},
+    setMe(){if(!me)return meMk?.remove();if(!meMk){const el=document.createElement('div');el.className='me';meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(me).addTo(map)},
     fit(coords){map.flyTo({center:mid(coords),zoom:Math.max(map.getZoom(),16),speed:1.4,padding:pad()})}
   };
 }
@@ -356,7 +357,7 @@ function loadReports(){
 let noMap=false,lost=0;
 /* a map that never arrives ends in an answer, not in endless placeholders */
 function watch(){clearTimeout(lost);const id=city.id;lost=setTimeout(()=>{if(loaded||id!==city.id)return;noMap=loaded=true;reports=(store.get(slot(),null)?.list||[]).filter(r=>r.mine);refresh()},12000)}
-function again(){noMap=loaded=false;show('list',{},true);view.retry?.();view.ready(loadReports);watch()}
+function again(){noMap=loaded=false;show(ui.screen,{},true);view.retry?.();view.ready(loadReports);watch()}
 
 /* ---------- weather (Open-Meteo) ---------- */
 async function loadWx(){
@@ -486,7 +487,7 @@ function vReport(){
   const st=ui.rstep;
   if(st===1){const n=(ui.taps||[]).length;return `<button class="back" data-act="cancel">${ic('back',20)}${t('cancel')}</button>
     <div class="lbl">${t('step1')}</div><h2>${n>1?t('drawn',{m:meters(ui.draft)}):t('drawT')}</h2>
-    <p class="mut" style="margin:4px 0 12px">${t(n>1?(ui.along?'pathMore':'pathStraight'):'pathHelp')}${keys?' '+t('pathKeys'):''}</p>
+    <p class="mut" style="margin:4px 0 12px">${t(n>1?(ui.along?'pathMore':'pathStraight'):'pathHelp')}${keys&&!matchMedia('(pointer:coarse)').matches?' '+t('pathKeys'):''}</p>
     <div class="grid2" style="margin-bottom:8px"><button class="btn" data-act="undoPt" ${n?'':'disabled'}>${ic('undo',20)}${t('undoPt')}</button><button class="btn pk" data-act="pathDone" ${n>1?'':'disabled'}>${t('done')}</button></div>
     <button class="btn w" data-act="here" ${mode==='live'?'':'disabled'}>${ic('gps',20)}${t('here')}</button>
     ${mode==='live'?'':`<p class="note">${t('locPreview')}</p>`}`}
@@ -589,9 +590,9 @@ body.addEventListener('click',e=>{
       ui.sel=nr.id;ui.rstep=3;endReport(true);view.setReports(reports);show('report');
       stampIt()})();return}
     case'edit':Object.assign(ui,{sev:r.sev,street:r.street,note:r.note,photo:undefined,confirmDel:false});setSheet('full');show('edit');if(r.photo)idb.get(r.id).then(u=>{if(ui.screen==='edit'&&ui.photo===undefined&&u){ui.photo=u;show('edit',{},true)}});return;
-    case'saveEdit':r.sev=ui.sev;r.street=(ui.street||'').trim().slice(0,60);r.note=(ui.note||'').trim().slice(0,200);
-      if(ui.photo){r.photo=true;idb.put(r.id,ui.photo).then(ok=>{if(!ok){r.photo=false;save();toast(t('storageFull'))}})}else if(ui.photo===null){idb.del(r.id);r.photo=false}
-      r.tl.push({t:Date.now(),w:'edited'});{const ok=save();view.setReports(reports);toast(t(ok?'saved':'saveFail'))}return show('detail');
+    case'saveEdit':{const ph=ui.photo;if(!commit(r,()=>{r.sev=ui.sev;r.street=(ui.street||'').trim().slice(0,60);r.note=(ui.note||'').trim().slice(0,200);r.photo=ph===undefined?r.photo:!!ph;r.tl.push({t:Date.now(),w:'edited'})}))return;
+      if(ph)idb.put(r.id,ph).then(ok=>{if(!ok){r.photo=false;save();toast(t('storageFull'))}});else if(ph===null)idb.del(r.id);
+      view.setReports(reports);toast(t('saved'));return show('detail')}
     case'askDel':ui.confirmDel=true;show('detail',{},true);anim($('.confirm'),{opacity:[0,1],y:[8,0]},spring);$('.confirm').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});return;
     case'keep':ui.confirmDel=false;return show('detail',{},true);
     case'del':{const i=reports.indexOf(r),gone=r;let ph=null;reports.splice(i,1);if(!save()){reports.splice(i,0,gone);return toast(t('saveFail'))}idb.get(r.id).then(u=>{ph=u;idb.del(r.id)});view.setReports(reports);ui.confirmDel=false;setSheet('');show(ui.from||'list');
@@ -634,20 +635,22 @@ function hereReport(){
   const run=ui.run,btn=body.querySelector('[data-act=here]');if(btn){btn.disabled=true;btn.lastChild.textContent=t('finding')}
   const live=()=>ui.run===run&&ui.screen==='report'&&ui.rstep===1,back=()=>{if(live())show('report',{},true)};
   locate(p=>{if(!live())return;
-    if(dist(p,[city.lon,city.lat])>30000){back();return toast(t('notHere',{c:city.name}),t('goThere'),()=>{endReport();goTo(p)})}
+    if(away(p)){back();return offerHome(p,endReport)}
     const st=view.nearest(p);let seg;
     if(st&&st.coords){let bi=0,bd=1e9;st.coords.forEach((q,i)=>{const dd=dist(p,q);if(dd<bd){bd=dd;bi=i}});seg=clip(st.coords.slice(bi),30)}
     if(!seg||seg.length<2){const dx=15/(111320*Math.cos(rad(p[1])));seg=[[p[0]-dx,p[1]],[p[0]+dx,p[1]]]}
     ui.taps=[[seg[0]],seg.slice(1)];paintDraft();toStep2()},()=>live()?back():false);
 }
+const away=p=>!city||dist(p,[city.lon,city.lat])>30000;
+const offerHome=(p,first)=>toast(t('notHere',{c:city.name}),t('goThere'),()=>{first?.();goTo(p)});
 function locate(cb,fail){
   if(mode!=='live'||!navigator.geolocation){fail?.();return toast(t('locNA'))}
-  navigator.geolocation.getCurrentPosition(pos=>{me=[pos.coords.longitude,pos.coords.latitude];view.setMe();cb&&cb(me)},()=>{if(fail&&fail()===false)return;toast(t('locBlocked'))},{enableHighAccuracy:true,timeout:9000});
+  navigator.geolocation.getCurrentPosition(pos=>{const p=[pos.coords.longitude,pos.coords.latitude];if(!away(p)){me=p;view?.setMe()}cb&&cb(p)},()=>{if(fail&&fail()===false)return;toast(t('locBlocked'))},{enableHighAccuracy:true,timeout:9000});
 }
 $('#fab').onclick=beginReport;
 $('#zin').onclick=()=>view.zoom(1);$('#zout').onclick=()=>view.zoom(-1);
-$('#loc').onclick=()=>locate(p=>{view.fly(p);if(ui.screen==='list')show('list',{},true)});
-$('#wx').onclick=()=>{ui.rise=phone()&&!sheet.classList.contains('full');setSheet('full');show('forecast')};
+$('#loc').onclick=()=>{const id=city.id;locate(p=>{if(id!==city.id||!ov.hidden)return;if(away(p))return offerHome(p);view.fly(p);if(ui.screen==='list')show('list',{},true)});};
+$('#wx').onclick=()=>{if(ui.screen==='forecast'&&(!phone()||sheet.classList.contains('full')))return;ui.rise=phone()&&!sheet.classList.contains('full');setSheet('full');show('forecast')};
 
 /* ---------- offline ---------- */
 function net(){online=navigator.onLine;$('#offTag').hidden=online;if(online&&view&&city&&ov.hidden){if(!wx||wx.stale)loadWx();if(noMap)again()}}
@@ -676,7 +679,10 @@ function pane(){ // frosted glass over the whole screen, lit by the sign
   frost?.stop();frost=new Frost(c,{base:'#0d0d0d',reach:.62,density:1.15,seed:11,light:{x:b.left+b.width*.66,y:b.top+b.height*.22,r:Math.max(150,b.width*1.05)}});
 }
 function lock(on){behind.forEach(e=>e.inert=on)}
+/* nav: the latest decision about where to go. Late replies for an older one are dropped */
+let nav=0;
 function openCity(first){
+  nav++;ov.fade?.cancel?.();ov.out?.cancel?.();ov.out=null;ov.style.opacity=1;requestAnimationFrame(()=>ov.style.opacity=1);ov.classList.remove('melting');idleLoc();
   clearTimeout(toast.t);if(!first)pop($('#toast'),false,-8);ov.at=first?0:performance.now();
   ov.hidden=false;ov.classList.remove('busy');ov.scrollTop=0;lock(true);$('#cityClose').hidden=!!first;$('#cityQ').value='';renderCities(presets(),t(mode==='live'?'popular':'previewCities'));
   $('#useLoc').disabled=mode!=='live';
@@ -690,8 +696,11 @@ async function closeOv(x=innerWidth/2,y=innerHeight/2){
   const at=document.activeElement,held=at===document.body||ov.contains(at);lock(false);if(held)$('#cityBtn').focus({preventScroll:true});
   const early=ov.at&&!ov.classList.contains('busy')&&performance.now()-ov.at<420;
   if(early&&!reduce){const c=$('#frost'),o=getComputedStyle(c).opacity;ov.fade?.stop?.();c.style.opacity=o}
-  if(reduce||early||!frost){frost?.stop();await ended(anim(ov,{opacity:[1,0]}));ov.hidden=true;ov.style.opacity='';ov.classList.remove('busy');return}
-  anim(ov.querySelector('.wrap'),{opacity:[1,0]},{duration:.16});ov.classList.add('melting');await frost.melt(x,y);ov.hidden=true;ov.classList.remove('melting','busy');ov.querySelector('.wrap').style.opacity=1;
+  const n=nav;
+  if(reduce||early||!frost){frost?.stop();const f=ov.out=anim(ov,{opacity:[1,0]},{duration:.16});await ended(f);if(n!==nav)return;ov.hidden=true;ov.classList.remove('busy');
+    /* the animation leaves its last value behind, so it is dropped before the picker can open again */
+    f?.cancel?.();requestAnimationFrame(()=>ov.style.opacity=1);return}
+  anim(ov.querySelector('.wrap'),{opacity:[1,0]},{duration:.16});ov.classList.add('melting');await frost.melt(x,y);if(n!==nav)return;ov.hidden=true;ov.classList.remove('melting','busy');ov.querySelector('.wrap').style.opacity=1;
 }
 /* the sign is the loader: I lights when the map is up, C when the streets are in, E when the weather is */
 async function arrive(x,y,fly){
@@ -717,16 +726,20 @@ $('#cityQ').addEventListener('input',e=>{
     if(stale())return;const seen=new Set();const l=j.map(x=>({name:x.name||x.display_name.split(',')[0],sub:x.display_name.split(',').slice(1).join(',').trim(),lat:+x.lat,lon:+x.lon})).filter(c=>{const k=c.name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()+'|'+c.lat.toFixed(1)+'|'+c.lon.toFixed(1);if(seen.has(k))return false;seen.add(k);return true});
     renderCities(l,t(l.length?'results':'nothing'))}catch(err){if(!stale())renderCities([],t('searchFail'))}},400);
 });
-async function goTo(p){if(ov.hidden)openCity(false);let name='';try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=${lang}&lat=${p[1]}&lon=${p[0]}`)).json();name=j.address?.city||j.address?.town||j.address?.village||j.name||''}catch(e){}pickCity({name:name||t('here2'),lat:p[1],lon:p[0]})}
-$('#useLoc').onclick=()=>locate(goTo);
+const idleLoc=()=>{const b=$('#useLoc');b.disabled=mode!=='live';b.querySelector('span').textContent=t('useLoc')};
+async function goTo(p){
+  if(ov.hidden)openCity(false);const n=nav;let name='';
+  try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=${lang}&lat=${p[1]}&lon=${p[0]}`,{signal:AbortSignal.timeout?.(4000)})).json();name=j.address?.city||j.address?.town||j.address?.village||j.name||''}catch(e){}
+  if(n===nav)pickCity({name:name||t('here2'),lat:p[1],lon:p[0]},null,p)}
+$('#useLoc').onclick=()=>{const n=++nav,b=$('#useLoc');b.disabled=true;b.querySelector('span').textContent=t('finding');locate(p=>{if(n===nav)goTo(p)},()=>{if(n!==nav)return false;idleLoc()})};
 $('#cityClose').onclick=e=>closeOv(e.clientX||undefined,e.clientY||undefined);
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!ov.hidden){if(!$('#cityClose').hidden)closeOv();return}const b=body.querySelector('.back');if(b)b.click()});
 addEventListener('resize',()=>{if(ov.hidden||!frost||ov.classList.contains('melting'))return;pane();frost.still()});
 $('#cityBtn').onclick=()=>openCity(false);
 $$('#ovLang [data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-function pickCity(c,e){
+function pickCity(c,e,at){nav++;
   city={id:cityId(c),name:c.name,lat:c.lat,lon:c.lon};store.set('city',city);
-  $('#cityName').textContent=city.name;names();me=null;loaded=false;reports=[];wx=null;$('#rime').style.opacity=0;
+  $('#cityName').textContent=city.name;names();me=at||null;view?.setMe();loaded=false;reports=[];wx=null;$('#rime').style.opacity=0;
   tubes.forEach(g=>light(g.dataset.l,false));
   if(!view)makeView();else{view.setReports([]);ui.screen='list';ui.sel=null;show('list',{},true)}
   setSheet('');view.setCity();arrive(e?.clientX||undefined,e?.clientY||undefined,true);
@@ -737,11 +750,12 @@ function makeView(){
   view=mode==='live'?mlView():schemView();
   view.onSelect(id=>{ui.ref=refPt();ui.sel=id;ui.from='list';ui.confirmDel=false;setSheet('');show('detail')});
   /* the list says "near map center", so it has to follow the map */
+  view.setMe();
   view.onMove(()=>{if(ui.screen==='list'&&loaded&&!me&&!flying)show('list',{},true)});
   $('#modeTag').hidden=mode==='live';show('list',{},true);
 }
 function boot(){
-  $('#cityName').textContent=city.name;ov.hidden=false;lock(true);ov.classList.add('busy');$('#ovLoad').textContent=t('loadingCity',{c:city.name});
+  $('#cityName').textContent=city.name;ov.hidden=false;ov.style.opacity=1;lock(true);ov.classList.add('busy');$('#ovLoad').textContent=t('loadingCity',{c:city.name});
   pane();if(reduce)frost.still();else frost.grow(1400);tubes.forEach(g=>light(g.dataset.l,false));
   makeView();arrive(undefined,undefined,false);
 }
