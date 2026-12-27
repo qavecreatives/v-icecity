@@ -12,6 +12,7 @@ A concept web app for winter cities: people mark slippery stretches of pavement 
 
 - **Any city.** Search a city or use your location. The camera sweeps in from above with a title card.
 - **Map of hazards.** Icy stretches glow as lines on the street. Zoomed out, they become pins that group into numbered clusters.
+- **Find a place, walk around the ice.** Type a café, a shop or a street and get a walking route that avoids reported ice, next to the quickest one with the metres of ice it crosses. When nobody has reported near a route, the app says so instead of calling it safe.
 - **Three severity levels**, each with its own icon and line weight, so they read without relying on colour: Slippery, Very slippery, Ice rink.
 - **Report a path, not a point.** Tap the start, any bends and the end of the icy stretch, then add a photo and a note.
 - **Keep reports honest.** Anyone can confirm "still icy", mark it treated, or flag it as iced over again. Each report has a status timeline.
@@ -27,18 +28,28 @@ This is a portfolio piece. Everything stays on your device: nothing is sent to a
 
 ## Built with
 
-- Plain HTML, CSS and JavaScript in a single file, no build step
+- Plain HTML, CSS and JavaScript, no build step. Fonts, map labels and libraries are served with the app
 - [MapLibre GL JS](https://maplibre.org/) with [OpenFreeMap](https://openfreemap.org/) tiles, restyled to the app's palette
 - [Motion](https://motion.dev/) for springs and transitions
 - [Open-Meteo](https://open-meteo.com/) for weather and [Nominatim](https://nominatim.org/) for city search
+- Place search and walking routes are worked out on the device, in a worker, from the same open map tiles. [Photon](https://photon.komoot.io/) adds places further away as you type
 - Service worker and web app manifest for install and offline use
 - IndexedDB for photos, localStorage for everything else
 
 ## Design
 
 - **Palette:** near-black `#0d0d0d` and `#181818`, pink `#eb96e1` for danger, blue `#70abfe` for lower risk, white at 100% and 60%
-- **Type:** [Gemunu Libre](https://fonts.google.com/specimen/Gemunu+Libre)
+- **Type:** [Gemunu Libre](https://fonts.google.com/specimen/Gemunu+Libre), also on the map. The capital Ł ships without its stroke upstream, so it is drawn in here (`fonts/`, SIL OFL)
+- **The sign is the loader:** I, C and E light up as the map, the streets and the weather arrive. The frost melts from where you tapped
+- **The forecast hangs:** colder hours grow longer icicles
 - **Icons:** [Hugeicons](https://hugeicons.com/) (free Stroke Rounded set) plus a few from [Iconoir](https://iconoir.com/). 1.5px lines on their own, 1px inside circles, and the warning triangle nudged up for optical centring.
+
+## Files
+
+- `index.html`, `app.css`, `app.js`: the app
+- `map-style.js`: the map's look. `frost.js`: the ice that grows on the glass
+- `walk.js`: reads the map tiles, finds places and plans routes around reported ice
+- `sw.js`: offline support. `vendor/`, `fonts/`, `glyphs/`: libraries and type, hosted here
 
 ## Run it locally
 
@@ -52,4 +63,4 @@ Then open `http://localhost:8000`.
 
 ## Credits
 
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Tiles by OpenFreeMap. Weather by Open-Meteo. Icons by Hugeicons and Iconoir, both MIT licensed.
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Tiles by OpenFreeMap. Weather by Open-Meteo. Icons by Hugeicons and Iconoir, both MIT licensed. MapLibre GL JS is BSD-3-Clause and Motion is MIT; their notices are in `vendor/`.
