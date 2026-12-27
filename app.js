@@ -319,7 +319,7 @@ function mlView(){
     setDraft(d,h){if(!ready)return;const n=(d||[]).length;const feats=(h||[]).map((p,i)=>({type:'Feature',properties:{r:i===0?'s':i===h.length-1?'e':'m'},geometry:{type:'Point',coordinates:p}}));if(n>1)feats.unshift({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:d}});map.getSource('draft').setData({type:'FeatureCollection',features:feats})},
     setMe(){if(!me)return meMk?.remove();if(!meMk){const el=document.createElement('div');el.className='me';meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(me).addTo(map)},
     setRoute(r){ready?setRoute(r):q.push(()=>setRoute(r))},
-    frame(cs){map.setPadding(pad());const b=new maplibregl.LngLatBounds();cs.forEach(p=>b.extend(p));map.fitBounds(b,{padding:phone()?{top:178,bottom:26,left:34,right:66}:{top:120,bottom:60,left:60,right:90},maxZoom:17,duration:reduce?0:900,essential:true})},
+    frame(cs){map.setPadding(pad());const b=new maplibregl.LngLatBounds();cs.forEach(p=>b.extend(p));map.fitBounds(b,{padding:phone()?{top:178,bottom:26,left:34,right:88}:{top:120,bottom:60,left:60,right:90},maxZoom:17,duration:reduce?0:900,essential:true})},
     fit(coords){map.flyTo({center:mid(coords),zoom:Math.max(map.getZoom(),16),speed:1.4,padding:pad()})}
   };
 }
