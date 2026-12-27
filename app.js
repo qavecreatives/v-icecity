@@ -4,7 +4,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const M=window.Motion||null;
-const anim=(el,kf,o)=>{if(!el||reduce||!M||!M.animate)return null;try{return M.animate(el,kf,o)}catch(e){return null}};
+/* Motion takes elements, arrays and NodeLists; an HTMLCollection is silently treated as a plain object */
+const anim=(el,kf,o)=>{if(!el||reduce||!M||!M.animate)return null;if(el instanceof HTMLCollection)el=[...el];try{return M.animate(el,kf,o)}catch(e){return null}};
 const stagger=d=>{try{return M&&M.stagger?M.stagger(d):0}catch(e){return 0}};
 const spring={type:'spring',stiffness:380,damping:34};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -17,11 +18,11 @@ $$('svg[data-ic]').forEach(s=>s.innerHTML=IC[s.dataset.ic]);
 /* ---------- language ---------- */
 const T={
 en:{pick:'Pick a city',tagline:'Flag icy pavements. See them before you slip.',useLoc:'Use my location',search:'Search any city',popular:'Popular',previewCities:'Preview cities',results:'Results',nothing:'Nothing found',searchFail:'Search failed, try again',searchHosted:'Search works in the hosted app',searchOffline:'Search needs a connection',close:'Close',report:'Report ice',
-nearYou:'Reports near you',nearCenter:'Reports near map center',active:'Active',treated:'Treated',all:'All',mine:'My reports',settings:'Settings',emptyActive:'No ice reported here. Walk on.',emptyTreated:'Nothing treated yet.',emptyMine:"You haven't reported anything yet. Spot ice? Tap Report ice.",sample:'Sample',you:'You',
+nearYou:'Reports near you',nearCenter:'Reports near map center',active:'Active',treated:'Treated',all:'All',mine:'My reports',settings:'Settings',emptyActive:'No ice reported here. Walk on.',emptyOffline:'This city is not saved on your phone yet. Reports load when you are back online.',emptyTreated:'Nothing treated yet.',emptyMine:"You haven't reported anything yet. Spot ice? Tap Report ice.",sample:'Sample',you:'You',
 demoNote:'Sample reports are generated on real streets for the demo. Your reports and changes stay on this device.',back:'Back',sev1:'Slippery',sev2:'Very slippery',sev3:'Ice rink',stretch:'about {n} m stretch',
 now:'just now',min:'{n} min ago',hr:'{n} h ago',day1:'1 day ago',days:'{n} days ago',stillQ:'Still icy?',icedQ:'Iced over again?',confirms:'{n} confirms',confirm1:'1 confirm',btnStill:'Still icy',btnTreated:"It's treated",btnIced:'Iced over again',status:'Status',notify:'Notify responsible party',notifyAgain:'Notify again',
 reported:'Reported',reportedYou:'Reported by you',notified:'Responsible party notified',sand:'Treated with sand',salt:'Treated with salt',confirmed:'Confirmed still icy',marked:'Marked as treated',iced:'Iced over again',sentTo:'Sent to {p}',edited:'Edited',
-step1:'Step 1 of 2 · Path',tapStart:'Tap where the ice starts',tapNext:'Tap along the path, then where it ends',tapMore:'Add a bend, or press Done',loadingCity:'Loading {c}',here2:'Your location',drawn:'{m} m marked',drawT:'Draw the icy path',pathMore:'The line follows the pavement between your taps.',pathStraight:'No connected pavement on the map here, so the line is straight.',barsAlt:'Temperature for the next 12 hours, from {a} to {b} degrees',pathHelp:'Tap the map to drop points along the icy path: start, any bends, then the end.',points:'{n} points · about {m} m',done:'Done',undoPt:'Undo point',here:"I'm standing on it",cancel:'Cancel',locPreview:'Location is not available in this preview.',
+step1:'Step 1 of 2 · Path',tapStart:'Tap where the ice starts',tapNext:'Tap along the path, then where it ends',tapMore:'Add a bend, or press Done',loadingCity:'Loading {c}',here2:'Your location',drawn:'{m} m marked',drawT:'Draw the icy path',pathMore:'The line follows mapped pavements between your taps.',pathStraight:'No connected pavement on the map here, so the line is straight.',barsAlt:'Temperature for the next 12 hours, from {a} to {b} degrees',pathHelp:'Tap the map to drop points along the icy path: start, any bends, then the end.',points:'{n} points · about {m} m',done:'Done',undoPt:'Undo point',here:"I'm standing on it",cancel:'Cancel',locPreview:'Location is not available in this preview.',
 step2:'Step 2 of 2 · How bad',where:'Where',wherePh:'Street or landmark',noteL:'Note (optional)',notePh:'e.g. by the bakery, under the bridge',photo:'Add photo',photoRm:'Remove',mark:'Mark hazard',stamp:'Hazard marked',save:'Save changes',edit:'Edit',del:'Delete',delQ:'Delete this report?',delSub:'It will be removed from this device.',keep:'Keep',deleted:'Report deleted',undo:'Undo',editTitle:'Edit report',
 notifyLbl:'Notify',who:"Who's responsible?",best:'Best guess',p_city:'City road authority',p_city_d:'Streets, main pavements, public squares',p_property:'Property manager',p_property_d:'Pavement right next to a building or estate',p_transit:'Transit operator',p_transit_d:'Stops, platforms, station entrances',
 message:'Message',copy:'Copy',sent:'Mark as sent',copied:'Message copied',selCopy:'Select the text and copy it',loggedSent:'Logged as sent',notifyNote:"The app guesses who's responsible from the type of street. Check your city's contact before sending.",
@@ -32,11 +33,11 @@ offline:'Offline · showing saved reports',online:'Back online',modeTag:'Preview
 language:'Language',install:'Install the app',iosSteps1:'On iPhone, open this page in Safari and tap',iosShare:'Share',iosSteps2:'Then choose',iosAdd:'Add to Home Screen',android:'On Android, open the browser menu and tap Install app.',installed:'Installed. You are using the app ✓',demo:'Demo data',reset:'Refresh sample reports',resetDone:'Sample reports refreshed',about:'About',aboutTxt:'V-ICE CITY is a concept app. Everything stays on this device: nothing is sent anywhere.',credits:'Map © OpenStreetMap contributors, OpenFreeMap. Weather: Open-Meteo. Icons: Hugeicons, Iconoir.',
 unnamed:'Unnamed footpath',unnamedSpot:'Unnamed spot',comp:['N','NE','E','SE','S','SW','W','NW'],zin:'Zoom in',zout:'Zoom out',locate:'My location',changeCity:'Change city',forecast:'Freeze forecast',expand:'Expand panel'},
 pl:{pick:'Wybierz miasto',tagline:'Zgłaszaj oblodzone chodniki. Zobacz je, zanim się poślizgniesz.',useLoc:'Użyj mojej lokalizacji',search:'Wyszukaj dowolne miasto',popular:'Popularne',previewCities:'Miasta w podglądzie',results:'Wyniki',nothing:'Nic nie znaleziono',searchFail:'Wyszukiwanie nie powiodło się, spróbuj ponownie',searchHosted:'Wyszukiwanie działa w opublikowanej aplikacji',searchOffline:'Wyszukiwanie wymaga internetu',close:'Zamknij',report:'Zgłoś lód',
-nearYou:'Zgłoszenia w pobliżu',nearCenter:'Zgłoszenia przy środku mapy',active:'Aktywne',treated:'Zabezpieczone',all:'Wszystkie',mine:'Moje zgłoszenia',settings:'Ustawienia',emptyActive:'Brak zgłoszeń lodu w okolicy.',emptyTreated:'Nic jeszcze nie zabezpieczono.',emptyMine:'Nie masz jeszcze zgłoszeń. Widzisz lód? Dotknij Zgłoś lód.',sample:'Przykład',you:'Ty',
+nearYou:'Zgłoszenia w pobliżu',nearCenter:'Zgłoszenia przy środku mapy',active:'Aktywne',treated:'Zabezpieczone',all:'Wszystkie',mine:'Moje zgłoszenia',settings:'Ustawienia',emptyActive:'Brak zgłoszeń lodu w okolicy.',emptyOffline:'To miasto nie jest jeszcze zapisane w telefonie. Zgłoszenia wczytają się, gdy wróci internet.',emptyTreated:'Nic jeszcze nie zabezpieczono.',emptyMine:'Nie masz jeszcze zgłoszeń. Widzisz lód? Dotknij Zgłoś lód.',sample:'Przykład',you:'Ty',
 demoNote:'Przykładowe zgłoszenia są generowane na prawdziwych ulicach na potrzeby demo. Twoje zgłoszenia i zmiany zostają na tym urządzeniu.',back:'Wstecz',sev1:'Ślisko',sev2:'Bardzo ślisko',sev3:'Lodowisko',stretch:'odcinek ok. {n} m',
 now:'przed chwilą',min:'{n} min temu',hr:'{n} godz. temu',day1:'wczoraj',days:'{n} dni temu',stillQ:'Nadal ślisko?',icedQ:'Znowu oblodzone?',confirms:'Potwierdzenia: {n}',confirm1:'Potwierdzenia: 1',btnStill:'Nadal ślisko',btnTreated:'Zabezpieczone',btnIced:'Znowu oblodzone',status:'Status',notify:'Powiadom zarządcę',notifyAgain:'Powiadom ponownie',
 reported:'Zgłoszono',reportedYou:'Zgłoszone przez Ciebie',notified:'Powiadomiono zarządcę',sand:'Posypano piaskiem',salt:'Posypano solą',confirmed:'Potwierdzono: nadal ślisko',marked:'Oznaczono jako zabezpieczone',iced:'Znowu oblodzone',sentTo:'Wysłano: {p}',edited:'Edytowano',
-step1:'Krok 1 z 2 · Odcinek',tapStart:'Dotknij, gdzie zaczyna się lód',tapNext:'Dotykaj wzdłuż drogi, potem tam, gdzie lód się kończy',tapMore:'Dodaj zakręt albo naciśnij Gotowe',loadingCity:'Wczytuję: {c}',here2:'Twoja lokalizacja',drawn:'Zaznaczono {m} m',drawT:'Narysuj śliski odcinek',pathMore:'Linia prowadzi chodnikiem między punktami.',pathStraight:'Mapa nie ma tu połączonego chodnika, więc linia jest prosta.',barsAlt:'Temperatura na najbliższe 12 godzin, od {a} do {b} stopni',pathHelp:'Dotykaj mapy wzdłuż oblodzonego odcinka: początek, zakręty, a na końcu koniec.',points:'Punkty: {n} · ok. {m} m',done:'Gotowe',undoPt:'Cofnij punkt',here:'Stoję na nim',cancel:'Anuluj',locPreview:'Lokalizacja nie jest dostępna w tym podglądzie.',
+step1:'Krok 1 z 2 · Odcinek',tapStart:'Dotknij, gdzie zaczyna się lód',tapNext:'Dotykaj wzdłuż drogi, potem tam, gdzie lód się kończy',tapMore:'Dodaj zakręt albo naciśnij Gotowe',loadingCity:'Wczytuję: {c}',here2:'Twoja lokalizacja',drawn:'Zaznaczono {m} m',drawT:'Narysuj śliski odcinek',pathMore:'Linia prowadzi chodnikami z mapy między punktami.',pathStraight:'Mapa nie ma tu połączonego chodnika, więc linia jest prosta.',barsAlt:'Temperatura na najbliższe 12 godzin, od {a} do {b} stopni',pathHelp:'Dotykaj mapy wzdłuż oblodzonego odcinka: początek, zakręty, a na końcu koniec.',points:'Punkty: {n} · ok. {m} m',done:'Gotowe',undoPt:'Cofnij punkt',here:'Stoję na nim',cancel:'Anuluj',locPreview:'Lokalizacja nie jest dostępna w tym podglądzie.',
 step2:'Krok 2 z 2 · Jak bardzo',where:'Gdzie',wherePh:'Ulica lub punkt orientacyjny',noteL:'Notatka (opcjonalnie)',notePh:'np. przy piekarni, pod mostem',photo:'Dodaj zdjęcie',photoRm:'Usuń',mark:'Zgłoś zagrożenie',stamp:'Zgłoszone!',save:'Zapisz zmiany',edit:'Edytuj',del:'Usuń',delQ:'Usunąć to zgłoszenie?',delSub:'Zostanie usunięte z tego urządzenia.',keep:'Zostaw',deleted:'Usunięto zgłoszenie',undo:'Cofnij',editTitle:'Edytuj zgłoszenie',
 notifyLbl:'Powiadom',who:'Kto odpowiada?',best:'Przypuszczenie',p_city:'Zarząd dróg miejskich',p_city_d:'Ulice, główne chodniki, place',p_property:'Zarządca nieruchomości',p_property_d:'Chodnik tuż przy budynku lub osiedlu',p_transit:'Przewoźnik komunikacji',p_transit_d:'Przystanki, perony, wejścia na stacje',
 message:'Wiadomość',copy:'Kopiuj',sent:'Oznacz jako wysłane',copied:'Skopiowano wiadomość',selCopy:'Zaznacz tekst i skopiuj',loggedSent:'Zapisano jako wysłane',notifyNote:'Aplikacja zgaduje, kto odpowiada, na podstawie typu ulicy. Przed wysłaniem sprawdź właściwy kontakt w swoim mieście.',
@@ -51,7 +52,7 @@ const t=(k,v={})=>{let s=(T[lang][k]??T.en[k]??k);if(typeof s!=='string')return 
 function applyLang(){
   document.documentElement.lang=lang;
   $$('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
-  if(city)$('#cityName').textContent=city.name;
+  if(city){const p=presets().find(x=>cityId(x)===city.id);if(p&&p.name!==city.name){city.name=p.name;store.set('city',city)}$('#cityName').textContent=city.name}
   $('#cityQ').placeholder=t('search');$('#cityQ').setAttribute('aria-label',t('search'));
   $('#zin').setAttribute('aria-label',t('zin'));$('#zout').setAttribute('aria-label',t('zout'));$('#loc').setAttribute('aria-label',t('locate'));
   $('#cityBtn').setAttribute('aria-label',t('changeCity'));$('#wx').setAttribute('aria-label',t('forecast'));$('#grab').setAttribute('aria-label',t('expand'));
@@ -64,6 +65,7 @@ function setLang(l){lang=l;store.set('lang',l);applyLang();if(wx)paintWx();if(vi
 const SEV={1:{k:'sev1',c:'#70abfe',ic:'flake',w:4},2:{k:'sev2',c:'#eb96e1',ic:'warn',w:5},3:{k:'sev3',c:'#eb96e1',ic:'skate',w:8}};
 const PARTIES=['city','property','transit'];
 const PRESETS=[{n:{en:'Warsaw',pl:'Warszawa'},s:{en:'Poland',pl:'Polska'},lat:52.2297,lon:21.0122},{n:{en:'Katowice',pl:'Katowice'},s:{en:'Poland',pl:'Polska'},lat:50.2599,lon:19.0216},{n:{en:'Kraków',pl:'Kraków'},s:{en:'Poland',pl:'Polska'},lat:50.0614,lon:19.9366},{n:{en:'Berlin',pl:'Berlin'},s:{en:'Germany',pl:'Niemcy'},lat:52.52,lon:13.405},{n:{en:'Toronto',pl:'Toronto'},s:{en:'Canada',pl:'Kanada'},lat:43.6532,lon:-79.3832},{n:{en:'Helsinki',pl:'Helsinki'},s:{en:'Finland',pl:'Finlandia'},lat:60.1699,lon:24.9384}];
+const cityId=c=>`${(+c.lat).toFixed(2)}|${(+c.lon).toFixed(2)}`;
 const presets=()=>PRESETS.map(p=>({name:p.n[lang],sub:p.s[lang],lat:p.lat,lon:p.lon}));
 const sevIc=(s,z)=>ic(SEV[s].ic,z);
 const streetOf=r=>r.street||t(r.mine?'unnamedSpot':'unnamed');
@@ -96,8 +98,14 @@ let mode='preview',view=null,city=store.get('city',null),reports=[],me=null,wx=n
 let loaded=false;
 let ui={tab:'active',screen:'list',sel:null,draft:null,party:null,depth:0};
 function toast(text,act,fn){const el=$('#toast');el.innerHTML=`<span>${esc(text)}</span>`+(act?`<button>${esc(act)}</button>`:'');el.classList.toggle('act',!!act);el.hidden=false;if(act)el.querySelector('button').onclick=()=>{el.hidden=true;fn()};anim(el,{opacity:[0,1],y:[14,0]},spring);clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,act?5000:2600)}
+/* reports used to be filed under the city's translated name, so switching language hid them: refile by place */
+{const L=localStorage,old=[];try{for(let i=0;i<L.length;i++)if(/^vice:r:.+\|.+\|/.test(L.key(i)))old.push(L.key(i))}catch(e){}
+  for(const k of old){const id='r:'+k.split('|').slice(-2).join('|'),a=store.get(id,null),b=store.get(k.slice(5),null),bl=Array.isArray(b)?b:b?.list||[],have=a?.list||[],ids=new Set(have.map(x=>x.id)),add=bl.filter(x=>!ids.has(x.id)&&(x.mine||!have.length));
+    if(store.set(id,{at:a?.at||b?.at||Date.now(),list:[...add,...have]}))try{L.removeItem(k)}catch(e){}}
+  if(city)city.id=cityId(city)}
 const save=()=>{if(city)store.set('r:'+city.id,{at:Date.now(),list:reports})};
-const refPt=()=>me||view?.center()||[city.lon,city.lat];
+let flying=false;
+const refPt=()=>me||(!flying&&view?.center())||[city.lon,city.lat];
 
 /* ---------- pin artwork (shared by both maps) ---------- */
 const pinCol=k=>k==='done'?'#8a8a8a':SEV[k].c;
@@ -162,8 +170,8 @@ function schemView(){
 }
 
 /* ---------- real map (MapLibre + OpenFreeMap) ---------- */
-const GLOW_W=on=>['case',['==',['get','s'],1],on,18];
-const GLOW_O=on=>['interpolate',['linear'],['zoom'],13,0,14,['case',['==',['get','s'],1],on,['*',.42,['get','f']]]];
+const SEL=['number',['feature-state','k'],0],GLOW_W=on=>['+',18,['*',SEL,on-18]];
+const GLOW_O=on=>['interpolate',['linear'],['zoom'],13,0,14,['+',['*',.42,['get','f'],['-',1,SEL]],['*',SEL,on]]];
 /* how much a report can still be trusted, 1 fresh to .3 stale; every confirmation buys it time */
 const fresh=r=>{const last=r.tl.reduce((a,e)=>['reported','reportedYou','confirmed','iced'].includes(e.w)?Math.max(a,e.t):a,r.created);return Math.max(.3,1-(Date.now()-last)/3600000/(16+r.confirms*4)*.7)};
 /* dark fracture lines laid over the "ice rink" stretches */
@@ -182,12 +190,17 @@ function mlView(){
   map.on('style.load',()=>{for(const k of['snow','cracks'])if(!map.hasImage(k))map.addImage(k,viceTexture(k,rng(k)),{pixelRatio:2});styled=true;sq.splice(0).forEach(f=>f())});
   map.on('moveend',()=>moveFn&&moveFn());map.setPadding(pad());addEventListener('resize',()=>map.setPadding(pad()));
   setTimeout(()=>$('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show'),9000);
-  const lines=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,c:r.status==='treated'?'#fdfdfd':SEV[r.sev].c,w:SEV[r.sev].w,f:fresh(r),v:r.sev,t:r.status==='treated'?1:0,s:r.id===sel||r.id===hov?1:0},geometry:{type:'LineString',coordinates:r.coords}}))});
-  const pins=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,img:'pin-'+(r.status==='treated'?'done':r.sev),s:r.id===sel||r.id===hov?1:0},geometry:{type:'Point',coordinates:mid(r.coords)}}))});
+  const lines=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,c:r.status==='treated'?'#fdfdfd':SEV[r.sev].c,w:SEV[r.sev].w,f:fresh(r),v:r.sev,t:r.status==='treated'?1:0},geometry:{type:'LineString',coordinates:r.coords}}))});
+  const pins=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,img:'pin-'+(r.status==='treated'?'done':r.sev)},geometry:{type:'Point',coordinates:mid(r.coords)}}))});
+  /* the chosen report swells and settles back over a few frames; only its own pin is redrawn */
+  const amt=new Map();let raf=0;
+  const lift=()=>({type:'FeatureCollection',features:list.filter(r=>amt.get(r.id)>.01).map(r=>({type:'Feature',properties:{id:r.id,k:amt.get(r.id),img:'pin-'+(r.status==='treated'?'done':r.sev)},geometry:{type:'Point',coordinates:mid(r.coords)}}))});
+  function ease(){if(!ready)return;cancelAnimationFrame(raf);let last=performance.now();for(const id of[sel,hov])if(id&&!amt.has(id))amt.set(id,0);
+    const f=n=>{const c=reduce?1:1-Math.exp(-(n-last)/70);last=n;let busy=false;for(const[id,v]of amt){const to=id===sel||id===hov?1:0;let x=v+(to-v)*c;if(Math.abs(to-x)<.02)x=to;else busy=true;map.setFeatureState({source:'ice',id},{k:x});if(!x&&!to)amt.delete(id);else amt.set(id,x)}map.getSource('lift').setData(lift());if(busy)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
   const loadImg=(name,svgTxt)=>new Promise(res=>{const im=new Image();im.onload=()=>{try{if(!map.hasImage(name))map.addImage(name,im,{pixelRatio:2})}catch(e){}res()};im.onerror=res;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgTxt)});
   map.on('load',async()=>{
     await Promise.all(['1','2','3','done'].map(k=>loadImg('pin-'+k,pinSVG(k))));
-    map.addSource('ice',{type:'geojson',data:lines()});
+    map.addSource('ice',{type:'geojson',promoteId:'id',data:lines()});map.addSource('lift',{type:'geojson',data:lift()});
     map.addSource('pins',{type:'geojson',data:pins(),cluster:true,clusterMaxZoom:13,clusterRadius:46});
     map.addSource('draft',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     if(!map.hasImage('fracture'))map.addImage('fracture',fracture(),{pixelRatio:2});
@@ -199,27 +212,28 @@ function mlView(){
     map.addLayer({id:'ice-done',type:'line',source:'ice',minzoom:13,filter:['==',['get','t'],1],layout:{'line-cap':'round'},paint:{'line-color':'#fdfdfd','line-opacity':['interpolate',['linear'],['zoom'],13,0,14,.45],'line-width':3,'line-dasharray':[.5,2.4]}});
     map.addLayer({id:'cl',type:'circle',source:'pins',filter:['has','point_count'],paint:{'circle-color':'#181818','circle-radius':['step',['get','point_count'],18,6,22,15,27],'circle-stroke-color':'#eb96e1','circle-stroke-width':1.5,'circle-blur':0}});
     map.addLayer({id:'cl-n',type:'symbol',source:'pins',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Gemunu Libre'],'text-size':17,'text-allow-overlap':true},paint:{'text-color':'#fdfdfd'}});
-    map.addLayer({id:'pin',type:'symbol',source:'pins',filter:['!',['has','point_count']],layout:{'icon-image':['get','img'],'icon-anchor':'bottom','icon-allow-overlap':true,'icon-size':['case',['==',['get','s'],1],1.18,1],'symbol-sort-key':['get','s']}});
+    map.addLayer({id:'pin',type:'symbol',source:'pins',filter:['!',['has','point_count']],layout:{'icon-image':['get','img'],'icon-anchor':'bottom','icon-allow-overlap':true}});
+    map.addLayer({id:'pin-on',type:'symbol',source:'lift',layout:{'icon-image':['get','img'],'icon-anchor':'bottom','icon-allow-overlap':true,'icon-ignore-placement':true,'icon-size':['+',1,['*',.2,['get','k']]]}});
     map.addLayer({id:'draft-l',type:'line',source:'draft',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#eb96e1','line-width':5,'line-dasharray':[1.2,1.2]}});
     map.addLayer({id:'draft-p',type:'circle',source:'draft',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['match',['get','r'],'m',5,'e',10,9],'circle-color':['match',['get','r'],'s','#0d0d0d','#eb96e1'],'circle-stroke-color':['match',['get','r'],'s','#eb96e1','#0d0d0d'],'circle-stroke-width':['match',['get','r'],'s',4,'m',2,3]}});
     map.addLayer({id:'draft-c',type:'circle',source:'draft',filter:['all',['==',['geometry-type'],'Point'],['==',['get','r'],'e']],paint:{'circle-radius':3,'circle-color':'#0d0d0d'}});
-    ready=true;q.splice(0).forEach(f=>f());
+    ready=true;q.splice(0).forEach(f=>f());ease();
   });
   map.on('click',async e=>{
     if(tapFn)return tapFn([e.lngLat.lng,e.lngLat.lat]);
     const p=e.point,box=[[p.x-14,p.y-14],[p.x+14,p.y+14]];
     const cl=map.queryRenderedFeatures(box,{layers:['cl']});
     if(cl.length){try{const z=await map.getSource('pins').getClusterExpansionZoom(cl[0].properties.cluster_id);map.easeTo({center:cl[0].geometry.coordinates,zoom:z+.3,duration:reduce?0:600})}catch(err){}return}
-    const f=map.queryRenderedFeatures(box,{layers:['pin','ice-core','ice-glow','ice-done']});
+    const f=map.queryRenderedFeatures(box,{layers:['pin-on','pin','ice-core','ice-glow','ice-done']});
     if(f.length&&selFn)selFn(f[0].properties.id);
   });
   map.on('mouseenter','pin',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','pin',()=>map.getCanvas().style.cursor=tapFn?'crosshair':'');
-  const upd=()=>{if(!ready)return;map.getSource('ice').setData(lines());map.getSource('pins').setData(pins())};
+  const upd=()=>{if(!ready)return;map.getSource('ice').setData(lines());map.getSource('pins').setData(pins());map.getSource('lift').setData(lift())};
   function pulse(){if(reduce||!ready)return;const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/750),e=1-Math.pow(1-k,3);try{map.setPaintProperty('ice-glow','line-width',GLOW_W(52-22*e));map.setPaintProperty('ice-glow','line-opacity',GLOW_O(.95-.33*e))}catch(x){}if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
   return{
     ready:cb=>ready?cb():q.push(cb),styled:cb=>styled?cb():sq.push(cb),onMove(f){moveFn=f},
-    peek(id){if(hov!==id){hov=id;upd()}},
-    setReports(l){list=l;upd()},select(id){const ch=id&&id!==sel;sel=id;upd();if(ch)pulse()},onTap(f){tapFn=f;map.getCanvas().style.cursor=f?'crosshair':''},onSelect(f){selFn=f},
+    peek(id){if(hov!==id){hov=id;ease()}},
+    setReports(l){list=l;upd()},select(id){const ch=id&&id!==sel;if(sel!==id){sel=id;ease()}if(ch)pulse()},onTap(f){tapFn=f;map.getCanvas().style.cursor=f?'crosshair':''},onSelect(f){selFn=f},
     center(){const c=map.getCenter();return[c.lng,c.lat]},fly(p){map.flyTo({center:p,zoom:Math.max(map.getZoom(),15.5),speed:1.4})},
     zoom(d){map.zoomTo(map.getZoom()+(d>0?1:-1))},
     setCity(){map.jumpTo({center:[city.lon,city.lat],zoom:15,pitch:0,bearing:0})},
@@ -229,6 +243,8 @@ function mlView(){
       const land=()=>{const p=map.getPitch();try{map.setPaintProperty(b3,'fill-extrusion-opacity',Math.min(.92,p/14))}catch(e){}};map.on('pitch',land);
       const end=()=>{map.off('pitch',land);try{map.setLayoutProperty(b3,'visibility','none')}catch(e){}};
       map.flyTo({center:[city.lon,city.lat],zoom:15,pitch:0,bearing:0,duration:3200,curve:1.1,essential:true,easing:k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2});map.once('moveend',end)},
+    /* tiles that failed offline are not asked for again until the source is reset */
+    retry(){const s=map.getSource('openmaptiles');s?.setUrl(s.url)},
     whenIdle(cb){map.loaded()&&!map.isMoving()?cb():map.once('idle',cb)},
     streets(){
             const out=[];
@@ -301,29 +317,32 @@ function makeSamples(){
   return out;
 }
 function loadReports(){
-  const saved=store.get('r:'+city.id,null);
-  if(saved&&!Array.isArray(saved)&&saved.list){
+  const saved=store.get('r:'+city.id,null),id=city.id,list=Array.isArray(saved)?saved:saved?.list||[];
+  if(list.some(r=>r.sample)){
     /* keep sample reports looking fresh: shift their generated times by the time since the last visit */
     const d=Date.now()-(saved.at||Date.now());
-    const cap=Date.now()-8*60000;for(const r of saved.list)if(r.sample){r.created=Math.min(r.created+d,cap);for(const e of r.tl)if(e.g)e.t=Math.max(r.created,Math.min(e.t+d,Date.now()))}
-    reports=saved.list;loaded=true;save();refresh();return;
+    const cap=Date.now()-8*60000;for(const r of list)if(r.sample){r.created=Math.min(r.created+d,cap);for(const e of r.tl)if(e.g)e.t=Math.max(r.created,Math.min(e.t+d,Date.now()))}
+    reports=list;loaded=true;save();refresh();return Promise.resolve();
   }
-  const keep=Array.isArray(saved)?saved.filter(r=>r.mine):[];
-  const go=()=>{reports=[...keep,...makeSamples()];loaded=true;save();refresh()};
-  if(view.whenIdle)view.whenIdle(go);else go();
+  /* samples need streets. What people reported while the map was still loading, or offline, always stays. */
+  reports=list.filter(r=>r.mine);
+  return new Promise(done=>{
+    const go=()=>{if(id!==city.id)return done();const s=makeSamples();reports=[...reports.filter(r=>r.mine),...s];loaded=true;noMap=!s.length;if(s.length||reports.length)save();refresh();done()};
+    if(view.whenIdle)view.whenIdle(go);else go()});
 }
+let noMap=false;
 
 /* ---------- weather (Open-Meteo) ---------- */
 async function loadWx(){
-  $('#wxTxt').innerHTML='<i class="sk"></i>';
+  const id=city.id;$('#wxTxt').innerHTML='<i class="sk"></i>';
   if(mode!=='live'){const n=Date.now();wx={sample:true,now:-3,off:0,hours:[-2,-2,-3,-4,-4,-5,-5,-4,-3,-2,-1,0].map((v,i)=>({t:n+i*3600000,temp:v,pr:i===1||i===2?.3:0}))};paintWx();return}
   try{
     const u=`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m&hourly=temperature_2m,precipitation&forecast_hours=12&past_hours=3&timezone=auto&timeformat=unixtime`;
-    const j=await(await fetch(u)).json();
+    const q=await fetch(u);if(!q.ok)throw 0;const j=await q.json();if(id!==city.id)return;
     const hrs=j.hourly.time.map((x,i)=>({t:x*1000,temp:j.hourly.temperature_2m[i],pr:j.hourly.precipitation[i]}));
     wx={sample:false,now:j.current.temperature_2m,off:j.utc_offset_seconds||0,past:hrs.slice(0,3),hours:hrs.slice(3,15),at:Date.now()};
     store.set('wx:'+city.id,wx);paintWx();
-  }catch(e){const old=store.get('wx:'+city.id,null);if(old){wx={...old,stale:true};paintWx()}else{wx=null;$('#wxTxt').textContent=t('noFc')}}
+  }catch(e){if(id!==city.id)return;const old=store.get('wx:'+id,null);if(old){wx={...old,stale:true};paintWx()}else{wx=null;$('#wxTxt').textContent=t('noFc')}}
 }
 /* hours shown in the city's own time zone, whatever the phone's zone is */
 const cityHour=ts=>new Date(ts+(wx?.off||0)*1000).getUTCHours();
@@ -364,14 +383,32 @@ addEventListener('resize',detent);
   sheet.addEventListener('pointerup',up);sheet.addEventListener('pointercancel',up);
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(sheet.classList.contains('full')?'':'full')}});
 }
+/* page change inside the sheet: the old page slides out under the new one, and the street name you tapped
+   travels from its card to the headline (and back), so list and detail read as one object */
+function leave(prev,next){
+  sheet.querySelectorAll('.leaving').forEach(g=>g.remove());
+  const g=body.cloneNode(true),y=body.scrollTop,top=body.offsetTop,h=body.clientHeight,pair=[['list','detail'],['mine','detail'],['detail','list'],['detail','mine']].some(p=>p[0]===prev&&p[1]===next)&&ui.sel,B=body.getBoundingClientRect();
+  if(prev==='list')ui.listY=y;
+  const name=scr=>body.querySelector(scr==='detail'?'h2':`[data-open="${ui.sel}"] h3`),seen=el=>{const q=el.getBoundingClientRect();return q.bottom>B.top&&q.top<Math.min(B.bottom,innerHeight)?q:null};
+  const a=pair&&name(prev),ra=a&&seen(a),za=ra&&parseFloat(getComputedStyle(a).fontSize);if(ra)g.querySelector(prev==='detail'?'h2':`[data-open="${ui.sel}"] h3`).style.visibility='hidden';
+  g.removeAttribute('id');g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));g.className='leaving';g.inert=true;g.setAttribute('aria-hidden','true');g.style.top=top+'px';g.style.height=h+'px';
+  return dir=>{sheet.append(g);g.scrollTop=y;const done=()=>g.remove();
+    const out=anim(g,{opacity:[1,0],x:[0,dir*-36]},{duration:.2,easing:[.4,0,1,1]});(out?.finished||Promise.resolve()).then(done,done);
+    if(!ra)return;const b=name(next),rb=b&&seen(b);if(!rb)return;const k=za/parseFloat(getComputedStyle(b).fontSize);
+    let host=b;while(host.parentNode!==body)host=host.parentNode;
+    /* the page itself must not add its own offset to the travelling name */
+    anim(host,{opacity:[1,1],x:[0,0],y:[0,0]},{duration:.01});b.style.width='max-content';b.style.maxWidth='100%';host.style.position='relative';host.style.zIndex=4;
+    const mv=anim(b,{x:[ra.left-rb.left,0],y:[ra.top-rb.top,0],scale:[k,1],originX:[0,0],originY:[0,0]},{type:'spring',stiffness:330,damping:33});(mv?.finished||Promise.resolve()).then(()=>{b.removeAttribute('style');host.style.position=host.style.zIndex=''},()=>{})}
+}
 const DEPTH={list:0,mine:1,settings:1,forecast:1,detail:2,report:1,edit:3,notify:3};
 function show(screen,opts={},quiet){
   Object.assign(ui,opts);const prev=ui.screen;ui.screen=screen;
   const html=({list:vList,mine:vMine,settings:vSettings,detail:vDetail,report:vReport,edit:vForm,notify:vNotify,forecast:vForecast})[screen]();
   const had=body.contains(document.activeElement)?document.activeElement:null,key=had&&(had.id?'#'+had.id:Object.entries(had.dataset).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`).join(''));
-  body.innerHTML=html;if(!quiet)body.scrollTop=0;
+  const cut=!quiet&&!reduce&&M&&prev!==screen?leave(prev,screen):null;
+  body.innerHTML=html;if(!quiet)body.scrollTop=cut&&screen==='list'?ui.listY||0:0;
   if(had){const same=quiet&&key?body.querySelector(key):null;(same||body.querySelector('.back')||body.querySelector('button'))?.focus({preventScroll:true})}
-  if(!quiet){const dir=(DEPTH[screen]??0)-(DEPTH[prev]??0);anim(body.children,{opacity:[0,1],x:dir>0?[28,0]:dir<0?[-28,0]:[0,0],y:dir===0?[10,0]:[0,0]},{...spring,delay:stagger(.03)})}
+  if(!quiet){const dir=Math.sign((DEPTH[screen]??0)-(DEPTH[prev]??0));anim(body.children,{opacity:[0,1],x:[dir*28,0],y:dir?[0,0]:[10,0]},{...spring,delay:stagger(.025,{startDelay:.05})});cut?.(dir)}
   detent();
   $('#fab').hidden=!(screen==='list'||screen==='mine');view.peek(null);if(screen==='forecast'&&!quiet)drip();
   view.select(['detail','notify','edit'].includes(screen)||(screen==='report'&&ui.rstep===3)?ui.sel:null);
@@ -391,7 +428,7 @@ function vList(){
   const tab=k=>`<button data-tab="${k}" aria-pressed="${ui.tab===k}">${t(k)}</button>`;
   return `<div class="stick"><div class="hdr"><div class="lbl">${t(me?'nearYou':'nearCenter')} · ${loaded?f.length:'…'}</div><div class="row" style="gap:6px"><button class="ib" data-go="mine" aria-label="${t('mine')}">${ic('user',22)}${mine?`<em>${mine}</em>`:''}</button><button class="ib" data-go="settings" aria-label="${t('settings')}">${ic('settings',22)}</button></div></div>
   <div class="tabs" style="--i:${['active','treated','all'].indexOf(ui.tab)}"><i class="thumb"></i>${tab('active')}${tab('treated')}${tab('all')}</div></div>
-  ${!loaded?skeleton:f.length?f.map(r=>card(r,ref)).join(''):`<div class="empty">${t(ui.tab==='treated'?'emptyTreated':'emptyActive')}</div>`}
+  ${!loaded?skeleton:f.length?f.map(r=>card(r,ref)).join(''):`<div class="empty">${t(noMap&&!online?'emptyOffline':ui.tab==='treated'?'emptyTreated':'emptyActive')}</div>`}
   <p class="note">${t('demoNote')}</p>`;
 }
 function vMine(){const ref=refPt(),l=reports.filter(r=>r.mine).sort((a,b)=>b.created-a.created);
@@ -466,7 +503,7 @@ function icicles(hs){
   const run=ledge.length?`<path class="ledge" d="M${ledge[0]*cw+1} ${y0-1.5}H${(ledge[ledge.length-1]+1)*cw-1}"/>`:'';
   return `<svg class="ici" viewBox="0 0 ${W} ${H}" style="--y:${y0}px" role="img" aria-label="${t('barsAlt',{a:Math.round(hs[0].temp),b:Math.round(hs[hs.length-1].temp)})}: ${hs.map(h=>`${cityHour(h.t)}:00 ${Math.round(h.temp)}°`).join(', ')}"><path class="zero" d="M0 ${y0}H${W}"/>${melt}${ice}${run}${txt}</svg>`;
 }
-function drip(){body.querySelectorAll('.ice,.shine,.melt').forEach(p=>anim(p,{scaleY:[0,1]},{type:'spring',stiffness:120,damping:17,delay:.08+p.style.getPropertyValue('--d')*.035}));anim(body.querySelectorAll('.ici text,.ici .drop'),{opacity:[0,1]},{duration:.3,delay:.45})}
+function drip(){const g=body.querySelector('.ici');if(!g||reduce)return;g.style.setProperty('--w',ui.rise?'.34s':'.08s');g.classList.add('grow')}
 function vForecast(){
   if(!wx)return `${backBtn('list')}<div class="empty">${t('fcNA')}</div>`;
   const k=risk(),hs=wx.hours;
@@ -536,7 +573,8 @@ function stampIt(){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   for(let i=0;i<arms;i++){let a=i/arms*6.283+(r()-.5)*.4,x=cx,y=cy;const pts=[[x,y]];for(let k=0;k<9&&x>-9&&x<W+9&&y>-9&&y<H+9;k++){const l=13+r()*17+k*4;a+=(r()-.5)*.42;x+=Math.cos(a)*l;y+=Math.sin(a)*l;pts.push([x,y]);if(r()<.3){const b=a+(r()<.5?-1:1)*(.5+r()*.5);thin+=`M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(b)*(14+r()*20)).toFixed(1)} ${(Math.sin(b)*(14+r()*20)).toFixed(1)}`}}rays.push(pts);d+='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}
   for(const ring of[1,3])for(let i=0;i<arms;i++){const p=rays[i][ring],q=rays[(i+1)%arms][ring];if(p&&q&&r()<.72)thin+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`}
-  svg.innerHTML=`<path class="a" pathLength="1" d="${d}"/><path class="b" d="${thin}"/>`;
+  const o=box.getBoundingClientRect(),holes=[...box.querySelectorAll('.st,p')].map(e=>{const g=document.createRange();g.selectNodeContents(e);const q=g.getBoundingClientRect();return`<rect x="${q.left-o.left-9}" y="${q.top-o.top-3}" width="${q.width+18}" height="${q.height+6}" rx="8" fill="#000"/>`}).join('');
+  svg.innerHTML=`<defs><filter id="soft"><feGaussianBlur stdDeviation="4"/></filter><mask id="words" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g filter="url(#soft)">${holes}</g></mask></defs><g mask="url(#words)"><path class="a" pathLength="1" d="${d}"/><path class="b" d="${thin}"/></g>`;
   if(reduce||!M)return;
   svg.querySelector('.a').style.strokeDasharray=1;
   anim($('#mis .st'),{scale:[2.4,1],opacity:[0,1],rotate:[-13,-4]},{duration:.19,easing:[.6,0,.9,.4]});
@@ -545,10 +583,10 @@ function stampIt(){
 function hint(){const n=(ui.taps||[]).length;$('#hint').hidden=false;$('#hint').textContent=t(n===0?'tapStart':n===1?'tapNext':'tapMore')}
 function startTap(){
   hint();
-  view.onTap(p=>{const q=snap(p),T=ui.taps||(ui.taps=[]);if(!T.length)T.push([q]);else{const h=handles();const a=h[h.length-1];if(dist(a,q)<2)return;const w=route(a,q);ui.along=!!w.along;T.push(w.slice(1))}paintDraft();hint();show('report',{},true)});
+  view.onTap(p=>{const q=snap(p),T=ui.taps||(ui.taps=[]);if(!T.length)T.push([q]);else{const h=handles();const a=h[h.length-1];if(dist(a,q)<2)return;const w=route(a,q);ui.along=ui.along||!!w.along;T.push(w.slice(1))}paintDraft();hint();show('report',{},true)});
 }
 function toStep2(){const st=view.nearest(mid(ui.draft));Object.assign(ui,{street:st?.name||'',note:'',photo:null,sev:null,rstep:2});$('#hint').hidden=true;view.onTap(null);setSheet('full');show('report')}
-function beginReport(){Object.assign(ui,{draft:[],taps:[],rstep:1,sev:null,street:'',note:'',photo:null});view.select(null);ui.rstep=1;setSheet('');startTap();show('report')}
+function beginReport(){Object.assign(ui,{draft:[],taps:[],along:false,rstep:1,sev:null,street:'',note:'',photo:null});view.select(null);ui.rstep=1;setSheet('');startTap();show('report')}
 function endReport(keep){view.onTap(null);$('#hint').hidden=true;view.setDraft(null);if(!keep)ui.draft=ui.taps=null;setSheet('')}
 function hereReport(){
   locate(p=>{const st=view.nearest(p);let seg;
@@ -563,10 +601,10 @@ function locate(cb){
 $('#fab').onclick=beginReport;
 $('#zin').onclick=()=>view.zoom(1);$('#zout').onclick=()=>view.zoom(-1);
 $('#loc').onclick=()=>locate(p=>{view.fly(p);if(ui.screen==='list')show('list',{},true)});
-$('#wx').onclick=()=>{setSheet('full');show('forecast')};
+$('#wx').onclick=()=>{ui.rise=phone()&&!sheet.classList.contains('full');setSheet('full');show('forecast')};
 
 /* ---------- offline ---------- */
-function net(){online=navigator.onLine;$('#offTag').hidden=online;if(online&&view&&wx&&wx.stale)loadWx()}
+function net(){online=navigator.onLine;$('#offTag').hidden=online;if(online&&view&&city&&ov.hidden){if(!wx||wx.stale)loadWx();if(noMap){view.retry?.();loadReports()}}}
 addEventListener('online',()=>{net();toast(t('online'))});addEventListener('offline',net);
 
 /* ---------- city title card (the GTA-style location reveal) ---------- */
@@ -603,11 +641,12 @@ async function closeOv(x=innerWidth/2,y=innerHeight/2){
 /* the sign is the loader: I lights when the map is up, C when the streets are in, E when the weather is */
 async function arrive(x,y,fly){
   ov.classList.add('busy');$('#ovLoad').textContent=t('loadingCity',{c:city.name});
-  const on=(p,k)=>p.then(()=>light(k)),map1=new Promise(r=>view.styled(r)),map2=new Promise(r=>view.ready(()=>view.whenIdle?view.whenIdle(r):r())),sky=loadWx();
-  await Promise.race([Promise.all([on(map1,'i'),on(map2,'c'),on(sky,'e'),wait(reduce?0:620)]),wait(5200)]);
+  const on=(p,k)=>p.then(()=>light(k)),map1=new Promise(r=>view.styled(r)),map2=new Promise(r=>view.ready(r)).then(loadReports),sky=loadWx();
+  /* streets and reports load behind the glass at landing height, so the flight comes down onto a finished map */
+  await Promise.race([Promise.all([on(map1,'i'),on(map2,'c'),on(sky,'e'),wait(reduce?0:620)]),wait(6500)]);
+  if(fly&&!reduce){flying=true;view.prep();await Promise.race([new Promise(r=>view.whenIdle?view.whenIdle(r):r()),wait(1100)])}
   ['i','c','e'].forEach(k=>light(k));if(!reduce)await wait(260);
-  if(fly)view.intro();closeOv(x,y);
-  loadReports();wait(reduce?0:380).then(titleCard);
+  if(fly)view.intro();wait(3400).then(()=>flying=false);closeOv(x,y);wait(reduce?0:380).then(titleCard);
 }
 function renderCities(list,head){
   $('#cityRes').innerHTML=`<div class="lbl" style="margin-top:16px">${esc(head)}</div>`+list.map((c,i)=>`<button data-ci="${i}"><b>${esc(c.name)}</b><small>${esc(c.sub||'')}</small></button>`).join('');
@@ -619,9 +658,9 @@ $('#cityQ').addEventListener('input',e=>{
   if(mode!=='live'){const f=presets().filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));return renderCities(f,t(f.length?'previewCities':'searchHosted'))}
   if(!online)return renderCities(presets(),t('searchOffline'));
   if(q.length<2)return renderCities(presets(),t('popular'));
-  qT=setTimeout(async()=>{try{const j=await(await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=${lang}&q=${encodeURIComponent(q)}`)).json();
-    const seen=new Set();const l=j.map(x=>({name:x.name||x.display_name.split(',')[0],sub:x.display_name.split(',').slice(1).join(',').trim(),lat:+x.lat,lon:+x.lon})).filter(c=>{const k=c.name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()+'|'+c.lat.toFixed(1)+'|'+c.lon.toFixed(1);if(seen.has(k))return false;seen.add(k);return true});
-    renderCities(l,t(l.length?'results':'nothing'))}catch(err){renderCities([],t('searchFail'))}},400);
+  qT=setTimeout(async()=>{const stale=()=>$('#cityQ').value.trim()!==q;try{const j=await(await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=${lang}&q=${encodeURIComponent(q)}`)).json();
+    if(stale())return;const seen=new Set();const l=j.map(x=>({name:x.name||x.display_name.split(',')[0],sub:x.display_name.split(',').slice(1).join(',').trim(),lat:+x.lat,lon:+x.lon})).filter(c=>{const k=c.name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()+'|'+c.lat.toFixed(1)+'|'+c.lon.toFixed(1);if(seen.has(k))return false;seen.add(k);return true});
+    renderCities(l,t(l.length?'results':'nothing'))}catch(err){if(!stale())renderCities([],t('searchFail'))}},400);
 });
 $('#useLoc').onclick=()=>locate(async p=>{let name='';try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=${lang}&lat=${p[1]}&lon=${p[0]}`)).json();name=j.address?.city||j.address?.town||j.address?.village||j.name||''}catch(e){}pickCity({name:name||t('here2'),lat:p[1],lon:p[0]})});
 $('#cityClose').onclick=e=>closeOv(e.clientX||undefined,e.clientY||undefined);
@@ -630,11 +669,11 @@ addEventListener('resize',()=>{if(ov.hidden||!frost||ov.classList.contains('melt
 $('#cityBtn').onclick=()=>openCity(false);
 $$('#ovLang [data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 function pickCity(c,e){
-  city={id:`${c.name}|${c.lat.toFixed(2)}|${c.lon.toFixed(2)}`,name:c.name,lat:c.lat,lon:c.lon};store.set('city',city);
+  city={id:cityId(c),name:c.name,lat:c.lat,lon:c.lon};store.set('city',city);
   $('#cityName').textContent=city.name;me=null;loaded=false;reports=[];wx=null;$('#rime').style.opacity=0;
   tubes.forEach(g=>light(g.dataset.l,false));
   if(!view)makeView();else{view.setReports([]);ui.screen='list';ui.sel=null;show('list',{},true)}
-  setSheet('');view.prep();arrive(e?.clientX||undefined,e?.clientY||undefined,true);
+  setSheet('');view.setCity();arrive(e?.clientX||undefined,e?.clientY||undefined,true);
 }
 
 /* ---------- boot ---------- */
@@ -642,7 +681,7 @@ function makeView(){
   view=mode==='live'?mlView():schemView();
   view.onSelect(id=>{ui.ref=refPt();ui.sel=id;ui.from='list';ui.confirmDel=false;setSheet('');show('detail')});
   /* the list says "near map center", so it has to follow the map */
-  view.onMove(()=>{if(ui.screen==='list'&&loaded&&!me&&!ui.peeking)show('list',{},true)});
+  view.onMove(()=>{if(ui.screen==='list'&&loaded&&!me&&!flying)show('list',{},true)});
   $('#modeTag').hidden=mode==='live';show('list',{},true);
 }
 function boot(){

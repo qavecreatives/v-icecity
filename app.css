@@ -52,6 +52,9 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #ctrls{position:fixed;right:14px;top:calc(var(--sat) + 66px);z-index:5;display:flex;flex-direction:column;background:var(--chip);border:1px solid var(--line);border-radius:var(--radius-8);overflow:hidden}
 #ctrls button{width:44px;height:44px;display:grid;place-items:center}
 #ctrls button+button{border-top:1px solid var(--line)}
+/* a raised sheet covers the lower map buttons, so they step aside together */
+#ctrls{transition:opacity .2s,visibility 0s}
+@media(max-width:899px){body:has(#sheet.full) #ctrls{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}}
 #tcard{position:fixed;left:18px;right:18px;top:30%;z-index:6;pointer-events:none}
 #tcard small{display:block;font-size:14px;font-weight:300;color:var(--white-100);letter-spacing:.1em;text-transform:uppercase;text-shadow:0 0 6px #0d0d0d,0 0 2px #0d0d0d}
 #tcard b{display:block;font-size:clamp(52px,17vw,112px);line-height:.9;margin-left:-.04em;font-weight:300;text-transform:uppercase;letter-spacing:-.01em;color:var(--white-100);text-shadow:0 0 14px #0d0d0d,0 0 3px #0d0d0d;overflow-wrap:anywhere}
@@ -66,6 +69,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #grab i{width:36px;height:4px;border-radius:2px;background:#fdfdfd4d}
 #sheet .hdr{touch-action:none}
 #body{flex:none;height:calc(var(--peek,316px) + var(--sab) - 28px);transition:height 0s .5s;overflow-y:auto;overflow-x:hidden;padding:0 16px calc(var(--sab) + 110px);overscroll-behavior:contain}
+.leaving{position:absolute;left:0;right:0;overflow:hidden;padding:0 16px;pointer-events:none;background:var(--blk100);z-index:-1}
 .lbl{font-size:11px;font-weight:300;line-height:1.3;color:#fdfdfd4d;text-transform:uppercase;letter-spacing:.1em;margin:6px 4px 10px}
 .row{display:flex;align-items:center;gap:10px}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
@@ -148,6 +152,10 @@ h2{margin:4px 0 4px;font-size:36px;line-height:.98;font-weight:300;letter-spacin
 .ici .shine{fill:none;stroke:#fdfdfd;stroke-opacity:.6;stroke-width:1.2;stroke-linecap:round}
 .ici .melt,.ici .drop{fill:var(--blu)}
 .ici .ice,.ici .shine,.ici .melt{transform-box:view-box;transform-origin:0 var(--y)}
+.ici.grow :is(.ice,.shine,.melt){animation:hang .75s var(--spring) both;animation-delay:calc(var(--w) + var(--d)*38ms)}
+.ici.grow :is(text,.drop){animation:show .3s ease both;animation-delay:calc(var(--w) + .5s)}
+@keyframes hang{from{transform:scaleY(0)}}
+@keyframes show{from{opacity:0}}
 .note{font-size:14px;color:var(--white-60);margin:8px 2px}
 .confirm{border:1px solid var(--pink);border-radius:var(--radius-8);padding:14px;margin:12px 0}
 .confirm b{display:block;font-size:19px;text-transform:uppercase;font-weight:600}
