@@ -1,0 +1,31 @@
+/* Privacy and terms pages: same tokens as the app, set for reading */
+@font-face{font-family:"Gemunu Libre";src:url(fonts/gemunu-libre.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+:root{--bg:#0d0d0d;--grey:#181818;--blu:#70abfe;--w100:#fdfdfd;--w60:#fdfdfd99;--line:#ffffff14;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:680px;padding:calc(env(safe-area-inset-top,0px) + 14px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) max(18px,env(safe-area-inset-left,0px));background:var(--bg);color:var(--w100);font:400 18px/1.5 "Gemunu Libre",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--w60)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--blu);outline-offset:3px;border-radius:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--w60);font-size:16px;text-transform:uppercase;text-decoration:none}
+.back:hover{color:var(--w100)}
+.back svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:grid;grid-template-columns:1fr 1fr;width:120px;padding:4px;border-radius:8px;background:var(--grey)}
+.seg button{height:42px;border:0;border-radius:6px;background:none;color:var(--w60);font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:#2a2a2a;color:var(--w100)}
+h1,h2{font-weight:300;text-transform:uppercase;text-wrap:balance}
+h1{margin:30px 0 8px;font-size:clamp(40px,11vw,60px);line-height:.95;letter-spacing:-.005em}
+h2{margin:40px 0 8px;font-size:26px;line-height:1.05}
+.meta{margin:0 0 26px;color:var(--w60);font-size:11px;font-weight:300;letter-spacing:.1em;text-transform:uppercase}
+p,ul,dl{margin:0 0 14px}
+ul{padding-left:20px}
+li{margin-bottom:6px}
+li::marker{color:var(--w60)}
+dl{border-top:1px solid var(--line)}
+dl div{padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font-size:19px;font-weight:300;text-transform:uppercase;line-height:1.2}
+dd{margin:4px 0 0;color:var(--w60)}
+footer{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:44px;color:var(--w60);font-size:16px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+[hidden]{display:none!important}

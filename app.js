@@ -38,7 +38,11 @@ msg:"Hello,\n\nI'd like to report a slippery, icy stretch of pavement that needs
 next12:'Next 12 hours',riskHigh:'Black ice risk high',riskChip:'Black ice risk high',freezing:'Freezing',low:'Low ice risk',descHigh:'{t}° now. Wet ground and temperatures around zero: ice can form without looking like ice.',descMed:'{t}° now. Below or near zero, so any wet patches will freeze.',descLow:'{t}° now. Temperatures stay above freezing.',bars:'Icicles hang from 0°. The longer the icicle, the colder the hour. A drop marks rain or snow.',wxBy:'Weather data by Open-Meteo.com',noFc:'No forecast',fcNA:'Forecast not available.',sampleData:'Sample data',asOf:'Saved forecast from {time}',
 thanks:'Thanks, confirmed',markedT:'Marked as treated',locNA:'Location is not available in this preview',locBlocked:'Location blocked. You can still tap the map.',storageFull:"Couldn't save the photo, storage is full",saved:'Saved',photoErr:"Couldn't read that photo",
 offline:'Offline · showing saved reports',online:'Back online',modeTag:'Preview · placeholder map, sample data',
-language:'Language',install:'Install the app',iosSteps1:'On iPhone, open this page in Safari and tap',iosShare:'Share',iosSteps2:'Then choose',iosAdd:'Add to Home Screen',android:'On Android, open the browser menu and tap Install app.',installed:'Installed. You are using the app ✓',demo:'Demo data',reset:'Refresh sample reports',resetDone:'Sample reports refreshed',about:'About',aboutTxt:'V-ICE CITY is a concept app. Everything stays on this device: nothing is sent anywhere.',credits:'Map © OpenStreetMap contributors, OpenFreeMap. Weather: Open-Meteo. Icons: Hugeicons, Iconoir.',
+language:'Language',install:'Install the app',iosSteps1:'On iPhone, open this page in Safari and tap',iosShare:'Share',iosSteps2:'Then choose',iosAdd:'Add to Home Screen',android:'On Android, open the browser menu and tap Install app.',installed:'Installed. You are using the app ✓',demo:'Demo data',reset:'Refresh sample reports',resetDone:'Sample reports refreshed',about:'About',aboutTxt:'V-ICE CITY is a concept demo by QaveCreatives. Your reports, photos and settings stay on this device. The map, search and weather services see your IP address and the place you look up.',
+sNearYou:'Sample reports near you',sNearCenter:'Sample reports near map center',privacy:'Privacy',terms:'Terms',creditsL:'Credits',ovNote:'A concept demo: the ice reports are samples. Your location is only used to place you on the map and plan routes.',
+data:'Your data',dataTxt:'Reports, photos, recent places and saved maps, all kept on this device.',erase:'Erase my data',eraseQ:'Erase everything?',eraseSub:'Your reports, photos, places and saved maps are removed from this device. This cannot be undone.',eraseYes:'Erase',
+sampleSend:'This is a sample report, not real ice. Please do not send it to anyone.',sampleRoute:'This demo routes around sample reports, so watch the pavement itself.',riskNote:'An estimate from temperature and recent rain, not a measurement of the pavement.',
+photoOf:'Photo of the ice: {s}',photoNew:'Your photo of the ice',sevL:'How bad is it',mapL:'Map',cityEvery:'Search everywhere: {q}',cityFound:'{h}: {n}',
 unnamed:'Unnamed footpath',unnamedSpot:'Unnamed spot',comp:['N','NE','E','SE','S','SW','W','NW'],zin:'Zoom in',zout:'Zoom out',locate:'My location',changeCity:'Change city',forecast:'Freeze forecast',expand:'Expand panel',
 find:'Find a place or street',findFrom:'Where do you start?',clear:'Clear',recent:'Recent',coffeeNear:'Coffee nearby',street:'Street',findNone:'No place by that name in {c}',findWide:'Search all of {c}',finding2:'Searching',findOff:'You are offline, so only saved areas can be searched',
 from:'From',myLoc:'My location',center:'{c} center',locating:'Finding you',closeRoute:'Close route',clearWay:'No reported ice',leastIce:'Least ice',quickest:'Quickest',onlyWay:'Quickest way',minutes:'{n} min',iceOn:'{n} m of ice',longer:'{n} m longer',
@@ -64,7 +68,11 @@ msg:'Dzień dobry,\n\nuprzejmie zgłaszam oblodzony, śliski odcinek chodnika, k
 next12:'Najbliższe 12 godzin',riskHigh:'Wysokie ryzyko gołoledzi',riskChip:'Ryzyko gołoledzi',freezing:'Mróz',low:'Niskie ryzyko oblodzenia',descHigh:'Teraz {t}°. Mokra nawierzchnia i temperatura w okolicy zera: lód może się tworzyć niezauważalnie.',descMed:'Teraz {t}°. Temperatura w okolicy lub poniżej zera, więc mokre miejsca zamarzną.',descLow:'Teraz {t}°. Temperatura utrzyma się powyżej zera.',bars:'Sople zwisają od 0°. Im dłuższy sopel, tym zimniej. Kropla oznacza deszcz lub śnieg.',wxBy:'Dane pogodowe: Open-Meteo.com',noFc:'Brak prognozy',fcNA:'Prognoza niedostępna.',sampleData:'Dane przykładowe',asOf:'Zapisana prognoza z {time}',
 thanks:'Dzięki, potwierdzone',markedT:'Oznaczono jako zabezpieczone',locNA:'Lokalizacja nie jest dostępna w tym podglądzie',locBlocked:'Brak dostępu do lokalizacji. Nadal możesz dotknąć mapy.',storageFull:'Nie udało się zapisać zdjęcia, brak miejsca',saved:'Zapisano',photoErr:'Nie udało się wczytać zdjęcia',
 offline:'Offline · zapisane zgłoszenia',online:'Znowu online',modeTag:'Podgląd · zastępcza mapa, dane przykładowe',
-language:'Język',install:'Zainstaluj aplikację',iosSteps1:'Na iPhonie otwórz tę stronę w Safari i dotknij',iosShare:'Udostępnij',iosSteps2:'Następnie wybierz',iosAdd:'Do ekranu początkowego',android:'Na Androidzie otwórz menu przeglądarki i wybierz Zainstaluj aplikację.',installed:'Zainstalowano. Korzystasz z aplikacji ✓',demo:'Dane demo',reset:'Odśwież przykładowe zgłoszenia',resetDone:'Odświeżono przykładowe zgłoszenia',about:'O aplikacji',aboutTxt:'V-ICE CITY to aplikacja koncepcyjna. Wszystko zostaje na tym urządzeniu: nic nie jest nigdzie wysyłane.',credits:'Mapa © współtwórcy OpenStreetMap, OpenFreeMap. Pogoda: Open-Meteo. Ikony: Hugeicons, Iconoir.',
+language:'Język',install:'Zainstaluj aplikację',iosSteps1:'Na iPhonie otwórz tę stronę w Safari i dotknij',iosShare:'Udostępnij',iosSteps2:'Następnie wybierz',iosAdd:'Do ekranu początkowego',android:'Na Androidzie otwórz menu przeglądarki i wybierz Zainstaluj aplikację.',installed:'Zainstalowano. Korzystasz z aplikacji ✓',demo:'Dane demo',reset:'Odśwież przykładowe zgłoszenia',resetDone:'Odświeżono przykładowe zgłoszenia',about:'O aplikacji',aboutTxt:'V-ICE CITY to demo koncepcyjne od QaveCreatives. Zgłoszenia, zdjęcia i ustawienia zostają na tym urządzeniu. Usługi mapy, wyszukiwania i pogody widzą Twój adres IP i miejsce, którego szukasz.',
+sNearYou:'Przykładowe zgłoszenia w pobliżu',sNearCenter:'Przykładowe zgłoszenia przy środku mapy',privacy:'Prywatność',terms:'Regulamin',creditsL:'Źródła',ovNote:'To demo koncepcyjne: zgłoszenia lodu są przykładowe. Lokalizacja służy tylko do pokazania Cię na mapie i wyznaczania tras.',
+data:'Twoje dane',dataTxt:'Zgłoszenia, zdjęcia, ostatnie miejsca i zapisane mapy. Wszystko jest tylko na tym urządzeniu.',erase:'Usuń moje dane',eraseQ:'Usunąć wszystko?',eraseSub:'Zgłoszenia, zdjęcia, miejsca i zapisane mapy znikną z tego urządzenia. Nie da się tego cofnąć.',eraseYes:'Usuń',
+sampleSend:'To przykładowe zgłoszenie, a nie prawdziwy lód. Nie wysyłaj go nikomu.',sampleRoute:'To demo omija przykładowe zgłoszenia, więc patrz pod nogi.',riskNote:'Szacunek na podstawie temperatury i ostatnich opadów, a nie pomiar chodnika.',
+photoOf:'Zdjęcie lodu: {s}',photoNew:'Twoje zdjęcie lodu',sevL:'Jak bardzo ślisko',mapL:'Mapa',cityEvery:'Szukaj wszędzie: {q}',cityFound:'{h}: {n}',
 unnamed:'Ścieżka bez nazwy',unnamedSpot:'Miejsce bez nazwy',comp:['Pn','Pn-Wsch','Wsch','Pd-Wsch','Pd','Pd-Zach','Zach','Pn-Zach'],zin:'Przybliż',zout:'Oddal',locate:'Moja lokalizacja',changeCity:'Zmień miasto',forecast:'Prognoza mrozu',expand:'Rozwiń panel',
 find:'Znajdź miejsce lub ulicę',findFrom:'Skąd ruszasz?',clear:'Wyczyść',recent:'Ostatnie',coffeeNear:'Kawa w pobliżu',street:'Ulica',findNone:'Brak takiego miejsca: {c}',findWide:'Szukaj w całym mieście: {c}',finding2:'Szukam',findOff:'Brak internetu, więc szukam tylko w zapisanych okolicach',
 from:'Start',myLoc:'Moja lokalizacja',center:'Centrum: {c}',locating:'Szukam Cię',closeRoute:'Zamknij trasę',clearWay:'Bez zgłoszonego lodu',leastIce:'Najmniej lodu',quickest:'Najszybsza',onlyWay:'Najszybsza trasa',minutes:'{n} min',iceOn:'{n} m lodu',longer:'{n} m dłużej',
@@ -77,6 +85,7 @@ t_what_t:'Świecące linie to lód',t_what_p:'Każda oznacza oblodzony odcinek c
 t_where_t:'Omiń lód po drodze',t_where_p:'Wpisz kawiarnię, sklep albo ulicę. Biała trasa omija zgłoszony lód.',
 t_when_t:'Sprawdź, zanim wyjdziesz',t_when_p:'Dotknij temperatury, żeby zobaczyć ryzyko oblodzenia na najbliższe 12 godzin.',
 t_how_t:'Widzisz lód? Zgłoś go',t_how_p:'Dotknij miejsca, gdzie lód się zaczyna, i miejsca, gdzie się kończy. Potem wybierz, jak jest ślisko.'}};
+const surface=()=>$('#map canvas,#sv');
 let lang=store.get('lang','en');if(!T[lang])lang='en';
 const t=(k,v={})=>{let s=(T[lang][k]??T.en[k]??k);if(typeof s!=='string')return s;for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 /* spoken names start with what the chip shows */
@@ -87,7 +96,7 @@ function applyLang(){
   if(city){const p=presets().find(x=>cityId(x)===city.id);if(p&&p.name!==city.name){city.name=p.name;store.set('city',city)}$('#cityName').textContent=city.name}
   $('#cityQ').placeholder=t('search');$('#cityQ').setAttribute('aria-label',t('search'));
   $('#zin').setAttribute('aria-label',t('zin'));$('#zout').setAttribute('aria-label',t('zout'));$('#loc').setAttribute('aria-label',t('locate'));
-  findText();names();$('#grab').setAttribute('aria-label',t('panel'));
+  surface()?.setAttribute('aria-label',t('mapL'));$('#sheet').setAttribute('aria-label',t('panel'));findText();names();$('#grab').setAttribute('aria-label',t('panel'));
   $('#modeTag').textContent=t('modeTag');$('#offTag').innerHTML=ic('offline',16)+esc(t('offline'));
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
 }
@@ -123,7 +132,7 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 const mem={};
 const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('vice',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
   const tx=(m,f)=>open().then(db=>new Promise((res,rej)=>{const x=db.transaction('photos',m);const q=f(x.objectStore('photos'));x.oncomplete=()=>res(q&&q.result);x.onerror=()=>rej(x.error)}));
-  return{get:k=>mem[k]?Promise.resolve(mem[k]):tx('readonly',s=>s.get(k)).catch(()=>null),put:(k,v)=>{mem[k]=v;return tx('readwrite',s=>s.put(v,k)).then(()=>true,()=>{delete mem[k];return false})},del:k=>{delete mem[k];return tx('readwrite',s=>s.delete(k)).catch(()=>{})}}})();
+  return{get:k=>mem[k]?Promise.resolve(mem[k]):tx('readonly',s=>s.get(k)).catch(()=>null),put:(k,v)=>{mem[k]=v;return tx('readwrite',s=>s.put(v,k)).then(()=>true,()=>{delete mem[k];return false})},del:k=>{delete mem[k];return tx('readwrite',s=>s.delete(k)).catch(()=>{})},clear:()=>tx('readwrite',s=>s.clear()).catch(()=>{})}})();
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1100/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.74))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 
 /* ---------- state ---------- */
@@ -131,7 +140,7 @@ let mode='preview',view=null,city=store.get('city',null),reports=[],me=null,wx=n
 let loaded=false;
 let ui={tab:'active',screen:'list',sel:null,draft:null,party:null,depth:0};
 function toast(text,act,fn){const el=$('#toast');el.innerHTML=`<span>${esc(text)}</span>`+(act?`<button>${esc(act)}</button>`:'');el.classList.toggle('act',!!act);
-  if(act)el.querySelector('button').onclick=()=>{clearTimeout(toast.t);pop(el,false,-8);fn()};if(el._on)anim(el,{opacity:[.4,1]},{duration:.16});else pop(el,true,-10);clearTimeout(toast.t);toast.t=setTimeout(()=>pop(el,false,-8),act?5000:2600)}
+  if(act)el.querySelector('button').onclick=()=>{clearTimeout(toast.t);pop(el,false,-8);fn()};if(el._on)anim(el,{opacity:[.4,1]},{duration:.16});else pop(el,true,-10);clearTimeout(toast.t);toast.t=setTimeout(()=>pop(el,false,-8),act?10000:2600)}
 /* reports used to be filed under the city's translated name, so switching language hid them: refile by place */
 {const L=localStorage,old=[];try{for(let i=0;i<L.length;i++)if(/^vice:r:.+\|.+\|/.test(L.key(i)))old.push(L.key(i))}catch(e){}
   for(const k of old){const id='r:'+k.split('|').slice(-2).join('|'),a=store.get(id,null),b=store.get(k.slice(5),null),bl=Array.isArray(b)?b:b?.list||[],have=a?.list||[],ids=new Set(have.map(x=>x.id)),add=bl.filter(x=>!ids.has(x.id)&&(x.mine||!have.length));
@@ -152,7 +161,7 @@ function pinSVG(k,glow){return `<svg xmlns="http://www.w3.org/2000/svg" width="7
 /* ---------- schematic map (preview fallback) ---------- */
 const NAMES=['Aleja Neonowa','Mroźna','Lodowa','Szronowa','Zimowa','Śnieżna','Polarna','Kryształowa','Północna','Grudniowa','Sopel','Mglista','Gwiezdna','Księżycowa','Nocna','Wiatrowa','Chłodna','Szklana','Srebrna','Błękitna'];
 function schemView(){
-  const host=$('#map');host.innerHTML='<svg id="sv" tabindex="0" xmlns="http://www.w3.org/2000/svg"><g id="base"></g><g id="way"></g><g id="ice"></g><g id="draft"></g><g id="meg"></g></svg>';
+  const host=$('#map');host.innerHTML='<svg id="sv" role="region" tabindex="0" xmlns="http://www.w3.org/2000/svg"><g id="base"></g><g id="way"></g><g id="ice"></g><g id="draft"></g><g id="meg"></g></svg>';
   const svg=$('#sv');let c=[city.lon,city.lat],s=0.75,streets=[],river=[],sel=null,tapFn=null,selFn=null,moveFn=null,list=[],draft=null,hand=[];
   const kx=()=>111320*Math.cos(rad(c[1])),ky=111320;
   const W=()=>host.clientWidth,H=()=>host.clientHeight;
@@ -328,7 +337,7 @@ function mlView(){
     ways(b){const out=[];for(const f of map.querySourceFeatures('openmaptiles',{sourceLayer:'transportation'})){const c=f.properties.class;if(/rail|transit|ferry|motorway|pier/.test(c))continue;const g=f.geometry;for(const l of g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[])if(l.some(p=>p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3])){l.foot=c==='path';out.push(l)}}return out},
     px2m:()=>40075016*Math.cos(rad(map.getCenter().lat))/(512*Math.pow(2,map.getZoom())),
     setDraft(d,h){if(!ready)return;const n=(d||[]).length;const feats=(h||[]).map((p,i)=>({type:'Feature',properties:{r:i===0?'s':i===h.length-1?'e':'m'},geometry:{type:'Point',coordinates:p}}));if(n>1)feats.unshift({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:d}});map.getSource('draft').setData({type:'FeatureCollection',features:feats})},
-    setMe(){if(!me)return meMk?.remove();if(!meMk){const el=document.createElement('div');el.className='me';meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(me).addTo(map)},
+    setMe(){if(!me)return meMk?.remove();if(!meMk){const el=document.createElement('div');el.className='me';meMk=new maplibregl.Marker({element:el});el.setAttribute('role','img');el.setAttribute('aria-label',t('here2'))}meMk.setLngLat(me).addTo(map)},
     setRoute(r){ready?setRoute(r):q.push(()=>setRoute(r))},
     frame(cs){map.setPadding(pad());const b=new maplibregl.LngLatBounds();cs.forEach(p=>b.extend(p));map.fitBounds(b,{padding:phone()?{top:178,bottom:26,left:34,right:88}:{top:120,bottom:60,left:60,right:90},maxZoom:17,duration:reduce?0:900,essential:true})},
     fit(coords){map.flyTo({center:mid(coords),zoom:Math.max(map.getZoom(),16),speed:1.4,padding:pad()})}
@@ -413,7 +422,7 @@ async function loadWx(){
   const id=city.id;$('#wxTxt').innerHTML='<i class="sk"></i>';
   if(mode!=='live'){const n=Date.now();wx={sample:true,now:-3,off:0,hours:[-2,-2,-3,-4,-4,-5,-5,-4,-3,-2,-1,0].map((v,i)=>({t:n+i*3600000,temp:v,pr:i===1||i===2?.3:0}))};paintWx();return}
   try{
-    const u=`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m&hourly=temperature_2m,precipitation&forecast_hours=12&past_hours=3&timezone=auto&timeformat=unixtime`;
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${(+city.lat).toFixed(2)}&longitude=${(+city.lon).toFixed(2)}&current=temperature_2m&hourly=temperature_2m,precipitation&forecast_hours=12&past_hours=3&timezone=auto&timeformat=unixtime`;
     const q=await fetch(u);if(!q.ok)throw 0;const j=await q.json();if(id!==city.id)return;
     const hrs=j.hourly.time.map((x,i)=>({t:x*1000,temp:j.hourly.temperature_2m[i],pr:j.hourly.precipitation[i]}));
     wx={sample:false,now:j.current.temperature_2m,off:j.utc_offset_seconds||0,past:hrs.slice(0,3),hours:hrs.slice(3,15),at:Date.now()};
@@ -508,7 +517,7 @@ function vList(){
   const ref=refPt(),mine=reports.filter(r=>r.mine).length;
   const f=reports.filter(r=>ui.tab==='all'||(ui.tab==='treated'?r.status==='treated':r.status!=='treated')).sort((a,b)=>dist(ref,mid(a.coords))-dist(ref,mid(b.coords)));
   const tab=k=>`<button data-tab="${k}" aria-pressed="${ui.tab===k}">${t(k)}</button>`;
-  return `<div class="stick"><div class="hdr"><div class="lbl">${t(me?'nearYou':'nearCenter')} · ${loaded?f.length:'…'}</div><div class="row" style="gap:6px"><button class="ib" data-go="mine" aria-label="${t('mine')}">${ic('user',22)}${mine?`<em>${mine}</em>`:''}</button><button class="ib" data-go="settings" aria-label="${t('settings')}">${ic('settings',22)}</button></div></div>
+  return `<div class="stick"><div class="hdr"><div class="lbl">${t((reports.some(r=>r.sample)?'sN':'n')+(me?'earYou':'earCenter'))} · ${loaded?f.length:'…'}</div><div class="row" style="gap:6px"><button class="ib" data-go="mine" aria-label="${t('mine')}">${ic('user',22)}${mine?`<em>${mine}</em>`:''}</button><button class="ib" data-go="settings" aria-label="${t('settings')}">${ic('settings',22)}</button></div></div>
   <div class="tabs" style="--i:${['active','treated','all'].indexOf(ui.tab)}"><i class="thumb"></i>${tab('active')}${tab('treated')}${tab('all')}</div></div>
   ${loaded&&noMap&&online?`<div class="box row" role="alert" style="margin:4px 0 8px"><span style="flex:1;font-size:15px;line-height:1.25">${t('mapFail')}</span><button class="btn bl" style="height:44px;flex:none" data-act="again">${t('again')}</button></div>`:''}
   ${!loaded?skeleton:f.length?f.map(r=>card(r,ref)).join(''):noMap&&online?'':`<div class="empty">${t(noMap&&!online?'emptyOffline':ui.tab==='treated'?'emptyTreated':'emptyActive')}</div>`}
@@ -524,7 +533,7 @@ function vDetail(){
   <div class="sev" style="color:${done?'var(--white-60)':SEV[r.sev].c}">${done?ic('tick',18):sevIc(r.sev,18)} ${t(done?'treated':SEV[r.sev].k)}</div>
   <h2>${esc(streetOf(r))}</h2>
   <div class="mut">${fmtD(d)} ${compass(b)} · ${t('stretch',{n:meters(r.coords)})} · ${ago(r.created)}${r.sample?`<span class="tag">${t('sample')}</span>`:r.mine?`<span class="tag you">${t('you')}</span>`:''}</div>
-  ${r.photo?`<img class="photo" id="photo" alt="">`:''}
+  ${r.photo?`<img class="photo" id="photo" alt="${esc(t('photoOf',{s:streetOf(r)}))}">`:''}
   ${r.note?`<div class="box">${esc(r.note)}</div>`:''}
   <div class="box"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="up">${t(done?'icedQ':'stillQ')}</span><span class="mut cnt">${r.confirms===1?t('confirm1'):t('confirms',{n:r.confirms})}</span></div>
   ${done?`<button class="btn w pk" data-act="refreeze">${t('btnIced')}</button>`:`<div class="grid2"><button class="btn pk" data-act="confirm">${t('btnStill')}</button><button class="btn" data-act="treated">${t('btnTreated')}</button></div>`}</div>
@@ -552,8 +561,8 @@ function vForm(){
   const editing=ui.screen==='edit';
   return `${editing?backBtn('detail'):`<button class="back" data-act="back1">${ic('back',20)}${t('back')}</button>`}
     <div class="lbl">${t(editing?'editTitle':'step2')}</div>
-    <div class="sevpick">${[1,2,3].map(k=>`<button data-sev="${k}" aria-pressed="${ui.sev===k}" style="color:${SEV[k].c}">${sevIc(k,24)}<span style="color:var(--white-100)">${t(SEV[k].k)}</span></button>`).join('')}</div>
-    <label class="ph${ui.photo?' has':''}" id="phBox">${ui.photo?`<img src="${ui.photo}" alt=""><button type="button" class="rm" data-act="rmPhoto">${ic('close',16)}${t('photoRm')}</button>`:`${ic('camera',22)}<span>${t('photo')}</span>`}<input type="file" accept="image/*" id="phIn" aria-label="${t('photo')}"></label>
+    <div class="sevpick" role="group" aria-label="${t('sevL')}">${[1,2,3].map(k=>`<button data-sev="${k}" aria-pressed="${ui.sev===k}" style="color:${SEV[k].c}">${sevIc(k,24)}<span style="color:var(--white-100)">${t(SEV[k].k)}</span></button>`).join('')}</div>
+    <label class="ph${ui.photo?' has':''}" id="phBox">${ui.photo?`<img src="${ui.photo}" alt="${esc(t('photoNew'))}"><button type="button" class="rm" data-act="rmPhoto">${ic('close',16)}${t('photoRm')}</button>`:`${ic('camera',22)}<span>${t('photo')}</span>`}<input type="file" accept="image/*" id="phIn" aria-label="${t('photo')}"></label>
     <label class="fld"><span>${t('where')}</span><input id="fStreet" value="${esc(ui.street||'')}" placeholder="${t('wherePh')}" maxlength="60"></label>
     <label class="fld"><span>${t('noteL')}</span><input id="fNote" value="${esc(ui.note||'')}" placeholder="${t('notePh')}" maxlength="200"></label>
     ${editing?'':`<p class="note">${t('stretch',{n:meters(ui.draft)})}</p>`}
@@ -565,8 +574,9 @@ function vNotify(){
   const r=reports.find(x=>x.id===ui.sel);if(!r)return vList();const p=ui.party||r.party;
   return `${backBtn('detail')}
   <div class="lbl">${t('notifyLbl')}</div><h2>${esc(streetOf(r))}</h2>
+  ${r.sample?`<div class="box" style="margin-bottom:0">${t('sampleSend')}</div>`:''}
   <div class="up" style="margin:14px 2px 8px;font-size:15px">${t('who')} <span class="mut">${t('best')}</span></div>
-  <div class="parties">${PARTIES.map(k=>`<button data-party="${k}" aria-pressed="${p===k}"><span class="up">${t('p_'+k)}</span><small>${t('p_'+k+'_d')}</small></button>`).join('')}</div>
+  <div class="parties" role="group" aria-label="${t('who')}">${PARTIES.map(k=>`<button data-party="${k}" aria-pressed="${p===k}"><span class="up">${t('p_'+k)}</span><small>${t('p_'+k+'_d')}</small></button>`).join('')}</div>
   <label class="fld"><span>${t('message')}</span><textarea id="fMsg">${esc(msg(r,p))}</textarea></label>
   <div class="grid2"><button class="btn" data-act="copy">${ic('copy',20)}${t('copy')}</button><button class="btn bl" data-act="sent">${t('sent')}</button></div>
   <p class="note">${t('notifyNote')}</p>`;
@@ -597,7 +607,7 @@ function vForecast(){
   ${wx.stale?`<p class="note">${t('asOf',{time:clock(wx.at)})}</p>`:''}
   <div class="box">${icicles(hs)}
   <p class="note">${t('bars')}</p></div>
-  ${mode==='live'?`<p class="note">${t('wxBy')}</p>`:''}`;
+  <p class="note">${t('riskNote')}${mode==='live'?` <a href="https://open-meteo.com/" target="_blank" rel="noopener">${t('wxBy')}</a> (CC BY 4.0)`:''}</p>`;
 }
 function vSettings(){
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -606,7 +616,8 @@ function vSettings(){
   <div class="box"><div class="up" style="margin-bottom:10px">${t('install')}</div>${standalone?`<p style="margin:0">${t('installed')}</p>`:`<ol class="steps"><li>${ic('share',22)}<span>${t('iosSteps1')} <b>${t('iosShare')}</b></span></li><li>${ic('addsq',22)}<span>${t('iosSteps2')} <b>${t('iosAdd')}</b></span></li></ol><p class="note" style="margin:12px 0 0">${t('android')}</p>`}</div>
   <div class="box"><div class="up" style="margin-bottom:10px">${t('tourBox')}</div><button class="btn w" data-act="tour">${t('tourGo')}</button></div>
   <div class="box"><div class="up" style="margin-bottom:10px">${t('demo')}</div><button class="btn w" data-act="reset">${t('reset')}</button></div>
-  <div class="box"><div class="up" style="margin-bottom:8px">${t('about')}</div><p style="margin:0 0 8px">${t('aboutTxt')}</p><p class="note" style="margin:0">${t('credits')}</p></div>`;
+  <div class="box"><div class="up" style="margin-bottom:8px">${t('about')}</div><p style="margin:0">${t('aboutTxt')}</p><nav class="legal" aria-label="${t('about')}"><a href="privacy.html">${t('privacy')}</a><a href="terms.html">${t('terms')}</a><a href="terms.html#credits">${t('creditsL')}</a></nav></div>
+  <div class="box"><div class="up" style="margin-bottom:8px">${t('data')}</div><p style="margin:0 0 12px">${t('dataTxt')}</p>${ui.confirmErase?`<div class="confirm" style="margin:0"><b>${t('eraseQ')}</b><p class="mut" style="margin:4px 0 12px">${t('eraseSub')}</p><div class="grid2"><button class="btn" data-act="keepData">${t('keep')}</button><button class="btn bl" data-act="erase">${ic('del',20)}${t('eraseYes')}</button></div></div>`:`<button class="btn w" data-act="askErase">${t('erase')}</button>`}</div>`;
 }
 
 /* ---------- actions ---------- */
@@ -621,7 +632,7 @@ body.addEventListener('click',e=>{
   if(d.tab){const was=ui.tab,at=new DOMMatrix(getComputedStyle($('.tabs .thumb')).transform).m41;ui.tab=d.tab;show('list',{},true);const to=['active','treated','all'].indexOf(ui.tab);if(was!==ui.tab){const th=$('.tabs .thumb');anim(th,{x:[at,to*th.offsetWidth]},spring);anim(body.querySelectorAll('.card'),{opacity:[.35,1],y:[8,0]},{...spring,delay:stagger(.018)})}return}
   if(d.way){if(trip.pick===+d.way)return;trip.pick=+d.way;show('route',{},true);return paintTrip(true)}
   if(d.open){ui.from=ui.screen==='mine'?'mine':'list';ui.confirmDel=false;ui.ref=refPt();ui.sel=d.open;const r=reports.find(x=>x.id===d.open);view.fit(r.coords);setSheet('');return show('detail')}
-  if(d.go){if(d.go==='notify')ui.party=null;if(d.go==='detail')ui.confirmDel=false;if(d.go==='list'||d.go==='mine')setSheet('');if(['settings','mine'].includes(d.go))setSheet('full');return show(d.go)}
+  if(d.go){ui.confirmErase=false;if(d.go==='notify')ui.party=null;if(d.go==='detail')ui.confirmDel=false;if(d.go==='list'||d.go==='mine')setSheet('');if(['settings','mine'].includes(d.go))setSheet('full');return show(d.go)}
   if(d.sev){ui.sev=+d.sev;$$('[data-sev]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#submit').disabled=false;anim(b,{scale:[.97,1]},spring);return}
   if(d.party){ui.party=d.party;$$('[data-party]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
   const r=reports.find(x=>x.id===ui.sel);
@@ -656,9 +667,17 @@ body.addEventListener('click',e=>{
       toast(t('deleted'),t('undo'),()=>{reports.splice(i,0,gone);if(ph)idb.put(gone.id,ph);save();view.setReports(reports);show(ui.screen,{},true)});return}
     case'copy':{const txt=$('#fMsg').value;navigator.clipboard?.writeText(txt).then(()=>toast(t('copied')),()=>{$('#fMsg').select();toast(t('selCopy'))});return}
     case'sent':{const p=ui.party||r.party;if(!commit(r,()=>{r.status='notified';r.party=p;r.tl.push({t:Date.now(),w:'sentTo',p})}))return;toast(t('loggedSent'));return show('detail')}
+    case'askErase':case'keepData':ui.confirmErase=d.act==='askErase';show('settings',{},true);if(ui.confirmErase){const c=$('.confirm');c.querySelector('button').focus({preventScroll:true});anim(c,{opacity:[0,1],y:[8,0]},spring);c.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}else body.querySelector('[data-act=askErase]').focus({preventScroll:true});return;
+    case'erase':b.disabled=true;return eraseAll();
     case'reset':{const was=reports;reports=[...reports.filter(x=>x.mine),...makeSamples()];if(!save()){reports=was;return toast(t('saveFail'))}}view.setReports(reports);toast(t('resetDone'));return;
   }
 });
+/* everything this app ever saved: settings, reports and places, photos, map areas */
+async function eraseAll(){
+  try{for(const k of Object.keys(localStorage))if(k.startsWith('vice:'))localStorage.removeItem(k)}catch(e){}
+  await idb.clear();
+  try{for(const k of await caches.keys())if(k.startsWith('vice-'))await caches.delete(k)}catch(e){}
+  location.reload()}
 /* the stamp comes down on the pane and the pane gives */
 function stampIt(){
   const box=$('#mis'),svg=box.querySelector('.crk'),W=box.clientWidth,H=box.clientHeight,r=rng(Date.now()),cx=W*(.3+r()*.4),cy=H*.34,arms=11,rays=[];let d='',thin='';
@@ -674,7 +693,7 @@ function stampIt(){
   anim(box,{y:[0,5,-2,0],x:[0,-3,2,0]},{duration:.3,delay:.17});navigator.vibrate?.(18)}
 function hint(){const n=(ui.taps||[]).length;const h=$('#hint'),x=t(n===0?'tapStart':n===1?'tapNext':'tapMore');if(h.textContent!==x){h.textContent=x;if(h._on)anim(h,{opacity:[.3,1]},{duration:.16})}pop(h,true)}
 /* drawing mode: other reports step back, and with a keyboard the map takes focus and a crosshair marks where Enter will drop a point */
-const surface=()=>$('#map canvas,#sv');let tap=null;
+let tap=null;
 function draw(on){document.body.classList.toggle('drawing',on);view.tone(on?'draw':'clear');if(on){const[x,y]=view.aim();$('#aim').style.left=x+'px';$('#aim').style.top=y+'px'}else{tap=null;view.onTap(null)}}
 $('#map').addEventListener('keydown',e=>{if(!view||e.target!==surface())return;
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d)return view.nudge(...d);
@@ -742,6 +761,7 @@ function closeFind(){
   if(phone()){const now=fBox.querySelector('.bar').getBoundingClientRect();anim(fBox.querySelector('.bar'),{y:[was.top-now.top,0]},spring)}tour?.due()}
 const row=(p,i)=>`<button role="option" id="hit${i}" data-hit="${i}">${ic(p.ic||placeIc(p),22)}<span class="txt"><b>${esc(p.name)}</b>${p.meta!==undefined?p.meta?`<small>${esc(p.meta)}</small>`:'':`<small>${esc([placeMeta(p),p.d!==undefined?fmtD(p.d):''].filter(Boolean).join(' · '))}</small>`}</span></button>`;
 let cursor=-1;
+const say=x=>{$('#say').textContent=x};
 function paintHits(groups,foot=''){hits=groups.flatMap(g=>g[1]);cursor=-1;fQ.removeAttribute('aria-activedescendant');let i=0;const html=groups.filter(g=>g[1].length).map(g=>(g[0]?`<div class="lbl">${esc(g[0])}</div>`:'')+g[1].map(p=>row(p,i++)).join('')).join('')+foot;if(fRes.innerHTML!==html)fRes.innerHTML=html}
 async function idleFind(){const n=++findN,at=findAt(),far=l=>l.map(p=>({...p,d:dist(at,p.at)})),old=far(store.get(placeKey(),[]).filter(p=>!(finding==='from'&&trip&&p.name===trip.to.name))).slice(0,4);
   const starts=finding==='from'?[{kind:'me',name:t('myLoc'),ic:'gps',meta:''},{kind:'center',name:t('center',{c:city.name}),ic:'pin',meta:'',at:[city.lon,city.lat]}]:[];
@@ -752,14 +772,14 @@ const box=()=>{const y=.16,x=y/Math.cos(rad(city.lat));return[city.lon-x,city.la
 const KEYS={cafe:'cafe',coffee:'cafe',restaurant:'restaurant',fast_food:'fast_food',bar:'bar',pub:'beer',pharmacy:'pharmacy',supermarket:'grocery',convenience:'grocery',bakery:'bakery',hotel:'lodging',hostel:'lodging',museum:'museum',station:'railway',halt:'railway',tram_stop:'railway',subway_entrance:'entrance',bus_stop:'bus',cinema:'cinema',theatre:'theatre',library:'library',park:'park',hospital:'hospital',clinic:'hospital',university:'college',school:'school',bank:'bank',post_office:'post',attraction:'attraction',castle:'castle',ice_cream:'ice_cream',place_of_worship:'place_of_worship',townhall:'town_hall',house:'address',residential:'street',pedestrian:'street',living_street:'street'};
 const clsOf=(k,v)=>KEYS[v]||(k==='highway'?'street':k==='shop'?'shop':k==='building'?'address':k==='place'?'area':k==='office'?'office':k==='tourism'||k==='historic'?'attraction':'');
 /* Photon is built for search as you type. Nominatim is not and asks apps not to, so it only gets a search someone asked for */
-async function photon(q,at){const b=box(),j=await(await fetch(`https://photon.komoot.io/api?q=${encodeURIComponent(q)}&lat=${at[1].toFixed(3)}&lon=${at[0].toFixed(3)}&zoom=14&limit=10&lang=${lang==='pl'?'default':'en'}&bbox=${b}`,{signal:AbortSignal.timeout?.(5000)})).json();
+async function photon(q,at){const b=box(),j=await(await fetch(`https://photon.komoot.io/api?q=${encodeURIComponent(q)}&lat=${at[1].toFixed(2)}&lon=${at[0].toFixed(2)}&zoom=14&limit=10&lang=${lang==='pl'?'default':'en'}&bbox=${b}`,{signal:AbortSignal.timeout?.(5000)})).json();
   return j.features.map(f=>{const p=f.properties,st=[p.street,p.housenumber].filter(Boolean).join(' ');return{name:p.name||st,street:p.name?st||p.district||'':p.district||'',cls:p.name?clsOf(p.osm_key,p.osm_value):'address',at:f.geometry.coordinates}}).filter(p=>p.name)}
 async function nominatim(q){const b=box(),j=await(await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&addressdetails=1&bounded=1&viewbox=${b}&accept-language=${lang}&q=${encodeURIComponent(q)}`,{signal:AbortSignal.timeout?.(8000)})).json();
   return j.map(x=>{const a=x.address||{},st=[a.road,a.house_number].filter(Boolean).join(' ');return{name:x.name||st||x.display_name.split(',')[0],street:st||a.suburb||'',cls:x.name?clsOf(x.category,x.type):'address',at:[+x.lon,+x.lat]}})}
 let fT=0;
 function runFind(){clearTimeout(fT);const q=fQ.value.trim();$('#findX').hidden=!fQ.value;if(!q)return idleFind();const n=++findN,at=findAt(),live=()=>n===findN&&finding;let local=[],more=[],down=!online||mode!=='live',busy=true;
   const paint=()=>{if(!live())return;const l=[...local];for(const p of more)if(!l.some(o=>same(o,p)))l.push({...p,d:dist(at,p.at)});
-    const none=!l.length&&!busy,ask=!busy&&down&&online&&mode==='live';if(!l.length&&busy)return;
+    const none=!l.length&&!busy;if(!busy)say(t('cityFound',{h:t(none?'nothing':'results'),n:Math.min(10,l.length)}));const ask=!busy&&down&&online&&mode==='live';if(!l.length&&busy)return;
     paintHits([['',l.slice(0,10)]],(none?`<div class="empty">${esc(t(online?'findNone':'findOff',{c:city.name}))}</div>`:'')+(ask?`<button class="wide" data-wide>${ic('search',22)}<span class="txt"><b>${esc(t('findWide',{c:city.name}))}</b></span></button>`:''))};
   const near=ring=>walker('search',{q,at,ring,extra:mode==='live'?null:{pois:[],names:schemNet().names}}).then(l=>{if(live()){local=l;paint()}},()=>{});
   const wideNet=down?Promise.resolve():wait(260).then(()=>live()&&photon(q,at)).then(l=>{if(l){more=l;paint()}},()=>{down=true});
@@ -823,7 +843,7 @@ function vRoute(){if(!trip)return vList();
   const cur=r?.[trip.pick],note=!r?'':cur.ice?(r.length===1||trip.pick===0?'iceNote':''):R.known?'clearNote':'unknownNote';
   const main=trip.err?say('routeFail',{},'replan'):!R?`<div class="opts" aria-busy="true"><div class="opt sk-card"><span class="txt"><i class="sk" style="width:46%"></i><i class="sk s" style="width:30%"></i></span></div></div>`
     :R.far?say('farWalk',{d:fmtD(R.far)},'start'):R.here?say('hereAlready'):R.none?say('noWay',{},'start')
-    :`<div class="opts">${r.map(opt).join('')}</div>${note?`<p class="note">${t(note)}</p>`:''}
+    :`<div class="opts">${r.map(opt).join('')}</div>${note||R.known?`<p class="note">${[note&&t(note),reports.some(x=>x.sample)&&t('sampleRoute')].filter(Boolean).join(' ')}</p>`:''}
     <div class="box"><div class="up" style="margin-bottom:14px">${t('way')}</div><ol class="dir">${cur.steps.map(s=>`<li>${ic(s.turn==='left'?'left':s.turn==='right'?'right':'up',20)}<span class="txt"><small>${t('turn_'+s.turn)}</small>${esc(s.name||t('walkway'))}</span><span class="mut">${fmtD(s.m)}</span></li>`).join('')}<li>${ic(placeIc(trip.to),20)}<span class="txt"><small>${t('arriveAt')}</small>${esc(trip.to.name)}</span></li></ol></div>`;
   return `<div class="row" style="justify-content:space-between"><button class="back" data-act="endTrip">${ic('close',16)}${t('close')}</button><button class="back from" data-act="start" aria-label="${esc(t('from')+': '+fromName(trip.from)+'. '+t('changeStart'))}">${ic('gps',18)}<span>${esc(t('from'))} <u>${esc(fromName(trip.from))}</u></span></button></div>
   <h2>${esc(trip.to.name)}</h2><div class="mut">${esc(placeMeta(trip.to))||'&nbsp;'}</div>${main}`}
@@ -860,7 +880,7 @@ let nav=0;
 function openCity(first){
   nav++;ov.fade?.cancel?.();ov.out?.cancel?.();ov.out=null;ov.style.opacity=1;requestAnimationFrame(()=>ov.style.opacity=1);ov.classList.remove('melting');idleLoc();
   clearTimeout(toast.t);if(!first)pop($('#toast'),false,-8);ov.at=first?0:performance.now();
-  ov.hidden=false;ov.classList.remove('busy');ov.scrollTop=0;lock(true);$('#cityClose').hidden=!!first;$('#cityQ').value='';renderCities(presets(),t(mode==='live'?'popular':'previewCities'));
+  ov.hidden=false;ov.classList.remove('busy');ov.scrollTop=0;lock(true);ov.focus({preventScroll:true});$('#cityClose').hidden=!!first;$('#cityQ').value='';renderCities(presets(),t(mode==='live'?'popular':'previewCities'));
   $('#useLoc').disabled=mode!=='live';
   ov.querySelector('.wrap').style.opacity=1;pane();if(reduce)frost.still();else frost.grow(first?2200:1100);
   /* over a live map the glass clouds over instead of dropping like a shutter */
@@ -888,25 +908,36 @@ async function arrive(x,y,fly){
   ['i','c','e'].forEach(k=>light(k));if(!reduce)await wait(260);
   if(fly)view.intro();wait(3400).then(()=>flying=false);closeOv(x,y);wait(reduce?0:380).then(titleCard);
 }
-function renderCities(list,head){
-  $('#cityRes').innerHTML=`<div class="lbl" style="margin-top:16px">${esc(head)}</div>`+list.map((c,i)=>`<button data-ci="${i}"><b>${esc(c.name)}</b><small>${esc(c.sub||'')}</small></button>`).join('');
-  $('#cityRes').onclick=e=>{const b=e.target.closest('[data-ci]');if(b)pickCity(list[+b.dataset.ci],e)};
+function renderCities(list,head,q=''){
+  $('#cityRes').innerHTML=`<div class="lbl" style="margin-top:16px">${esc(head)}</div>`+list.map((c,i)=>`<button data-ci="${i}"><b>${esc(c.name)}</b><small>${esc(c.sub||'')}</small></button>`).join('')+(q?`<button class="wide" data-every>${ic('search',20)}<b>${esc(t('cityEvery',{q}))}</b></button>`:'');
+  $('#cityRes').onclick=e=>{if(e.target.closest('[data-every]'))return everyCity();const b=e.target.closest('[data-ci]');if(b)pickCity(list[+b.dataset.ci],e)};
 }
-let qT=0;
-$('#cityQ').addEventListener('input',e=>{
-  const q=e.target.value.trim();clearTimeout(qT);
+/* suggestions while typing come from Photon. Nominatim's rules forbid that, so it is only asked when someone presses Search */
+const foundCities=(l,q,more)=>{const seen=new Set();l=l.filter(c=>{const k=c.name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()+'|'+c.lat.toFixed(1)+'|'+c.lon.toFixed(1);return c.name&&!seen.has(k)&&seen.add(k)}).slice(0,6);
+  const h=t(l.length?'results':'nothing');renderCities(l,h,more?q:'');say(t('cityFound',{h,n:l.length}))};
+const cityQ=()=>$('#cityQ').value.trim();
+let qT=0,cityN=0,asked={};
+$('#cityQ').addEventListener('input',()=>{
+  const q=cityQ(),n=++cityN;clearTimeout(qT);
   if(mode!=='live'){const f=presets().filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));return renderCities(f,t(f.length?'previewCities':'searchHosted'))}
   if(!online)return renderCities(presets(),t('searchOffline'));
   if(q.length<2)return renderCities(presets(),t('popular'));
-  qT=setTimeout(async()=>{const stale=()=>$('#cityQ').value.trim()!==q;try{const j=await(await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=${lang}&q=${encodeURIComponent(q)}`)).json();
-    if(stale())return;const seen=new Set();const l=j.map(x=>({name:x.name||x.display_name.split(',')[0],sub:x.display_name.split(',').slice(1).join(',').trim(),lat:+x.lat,lon:+x.lon})).filter(c=>{const k=c.name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()+'|'+c.lat.toFixed(1)+'|'+c.lon.toFixed(1);if(seen.has(k))return false;seen.add(k);return true});
-    renderCities(l,t(l.length?'results':'nothing'))}catch(err){if(!stale())renderCities([],t('searchFail'))}},400);
+  qT=setTimeout(async()=>{try{const j=await(await fetch(`https://photon.komoot.io/api?q=${encodeURIComponent(q)}&limit=10&layer=city&lang=${lang==='pl'?'default':'en'}`,{signal:AbortSignal.timeout?.(5000)})).json();
+    /* big places first: "katow" should offer Katowice before a village called Katov */
+    const size=f=>(['city','town'].indexOf(f.properties.osm_value)+3)%3;if(n===cityN)foundCities(j.features.sort((a,b)=>size(a)-size(b)).map(f=>{const p=f.properties;return{name:p.name,sub:[p.state,p.country].filter(Boolean).join(', '),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}}),q,true)}catch(err){if(n===cityN)renderCities([],t('searchFail'),q)}},300);
 });
+async function everyCity(){
+  const q=cityQ();if(q.length<2||mode!=='live'||!online)return;clearTimeout(qT);const n=++cityN,k=lang+q.toLowerCase(),b=$('#cityRes [data-every]');
+  if(b){b.disabled=true;b.querySelector('b').textContent=t('finding2')}
+  try{const l=asked[k]||(asked[k]=(await(await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=${lang}&q=${encodeURIComponent(q)}`,{signal:AbortSignal.timeout?.(8000)})).json()).map(x=>({name:x.name||x.display_name.split(',')[0],sub:x.display_name.split(',').slice(1).join(',').trim(),lat:+x.lat,lon:+x.lon})));
+    if(n===cityN)foundCities(l,q,false)}catch(err){if(n===cityN)renderCities([],t('searchFail'),q)}
+}
+$('#cityQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();everyCity()}});
 const idleLoc=()=>{const b=$('#useLoc');b.disabled=mode!=='live';b.querySelector('span').textContent=t('useLoc')};
 async function goTo(p){
   if(ov.hidden)openCity(false);const n=nav;let name='';
-  try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=${lang}&lat=${p[1]}&lon=${p[0]}`,{signal:AbortSignal.timeout?.(4000)})).json();name=j.address?.city||j.address?.town||j.address?.village||j.name||''}catch(e){}
-  if(n===nav)pickCity({name:name||t('here2'),lat:p[1],lon:p[0]},null,p)}
+  try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=${lang}&lat=${p[1].toFixed(3)}&lon=${p[0].toFixed(3)}`,{signal:AbortSignal.timeout?.(4000)})).json();name=j.address?.city||j.address?.town||j.address?.village||j.name||''}catch(e){}
+  if(n===nav)pickCity({name:name||t('here2'),lat:+p[1].toFixed(3),lon:+p[0].toFixed(3)},null,p)}
 $('#useLoc').onclick=()=>{const n=++nav,b=$('#useLoc');b.disabled=true;b.querySelector('span').textContent=t('finding');locate(p=>{if(n===nav)goTo(p)},()=>{if(n!==nav)return false;idleLoc()})};
 $('#cityClose').onclick=e=>closeOv(e.clientX||undefined,e.clientY||undefined);
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(finding)return closeFind();if(!ov.hidden){if(!$('#cityClose').hidden)closeOv();return}const b=body.querySelector('.back');if(b)b.click()});
@@ -948,7 +979,7 @@ function still(){return ov.hidden&&!finding&&!trip&&ui.screen==='list'&&!noMap&&
 
 /* ---------- boot ---------- */
 function makeView(){
-  view=mode==='live'?mlView():schemView();
+  view=mode==='live'?mlView():schemView();surface()?.setAttribute('aria-label',t('mapL'));
   view.onSelect(id=>{ui.ref=refPt();ui.sel=id;ui.from=trip?'route':'list';ui.confirmDel=false;setSheet('');show('detail')});
   /* the list says "near map center", so it has to follow the map */
   view.setMe();
