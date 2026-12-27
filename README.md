@@ -12,6 +12,7 @@ A concept web app for winter cities: people mark slippery stretches of pavement 
 
 - **Any city.** Search a city or use your location. The camera sweeps in from above with a title card.
 - **Map of hazards.** Icy stretches glow as lines on the street. Zoomed out, they become pins that group into numbered clusters.
+- **Find a place, walk around the ice.** Type a café, a shop or a street and get a walking route that avoids reported ice, next to the quickest one with the metres of ice it crosses. When nobody has reported near a route, the app says so instead of calling it safe.
 - **Three severity levels**, each with its own icon and line weight, so they read without relying on colour: Slippery, Very slippery, Ice rink.
 - **Report a path, not a point.** Tap the start, any bends and the end of the icy stretch, then add a photo and a note.
 - **Keep reports honest.** Anyone can confirm "still icy", mark it treated, or flag it as iced over again. Each report has a status timeline.
@@ -31,6 +32,7 @@ This is a portfolio piece. Everything stays on your device: nothing is sent to a
 - [MapLibre GL JS](https://maplibre.org/) with [OpenFreeMap](https://openfreemap.org/) tiles, restyled to the app's palette
 - [Motion](https://motion.dev/) for springs and transitions
 - [Open-Meteo](https://open-meteo.com/) for weather and [Nominatim](https://nominatim.org/) for city search
+- Place search and walking routes are worked out on the device, in a worker, from the same open map tiles. [Photon](https://photon.komoot.io/) adds places further away as you type
 - Service worker and web app manifest for install and offline use
 - IndexedDB for photos, localStorage for everything else
 
@@ -46,6 +48,7 @@ This is a portfolio piece. Everything stays on your device: nothing is sent to a
 
 - `index.html`, `app.css`, `app.js`: the app
 - `map-style.js`: the map's look. `frost.js`: the ice that grows on the glass
+- `walk.js`: reads the map tiles, finds places and plans routes around reported ice
 - `sw.js`: offline support. `vendor/`, `fonts/`, `glyphs/`: libraries and type, hosted here
 
 ## Run it locally
