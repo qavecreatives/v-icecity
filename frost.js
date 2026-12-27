@@ -23,7 +23,7 @@ window.Frost=class{
       if(d<w){x=d;y=-2;a=1.571}else if((d-=w)<h){x=w+2;y=d;a=3.142}else if((d-=h)<w){x=w-d;y=h+2;a=-1.571}else{d-=w;x=-2;y=h-d;a=0}
       const deep=depth(x,y),len=m*this.reach*(.16+deep*.84)*(.25+Math.pow(R(),1.4)*1.0);
       a+=Math.atan2(Math.sin(Math.atan2(h/2-y,w/2-x)-a),Math.cos(Math.atan2(h/2-y,w/2-x)-a))*.35+(R()-.5)*.95;
-      if(len>10)stem(x,y,a,len,0,R()*.35,.2+deep*.42);
+      if(len>10)stem(x,y,a,len,0,R()*.35,.16+deep*.36);
     }
     /* loose grains between the ferns */
     for(let i=0;i<w*h/900*this.density;i++){const x=R()*w,y=R()*h,q=depth(x,y);if(R()<q*q*1.4)out.push([x,y,x+.6,y+.4,.2+R()*.8,.12+R()*.3,.7])}

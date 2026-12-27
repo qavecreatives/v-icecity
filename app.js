@@ -21,7 +21,7 @@ nearYou:'Reports near you',nearCenter:'Reports near map center',active:'Active',
 demoNote:'Sample reports are generated on real streets for the demo. Your reports and changes stay on this device.',back:'Back',sev1:'Slippery',sev2:'Very slippery',sev3:'Ice rink',stretch:'about {n} m stretch',
 now:'just now',min:'{n} min ago',hr:'{n} h ago',day1:'1 day ago',days:'{n} days ago',stillQ:'Still icy?',icedQ:'Iced over again?',confirms:'{n} confirms',confirm1:'1 confirm',btnStill:'Still icy',btnTreated:"It's treated",btnIced:'Iced over again',status:'Status',notify:'Notify responsible party',notifyAgain:'Notify again',
 reported:'Reported',reportedYou:'Reported by you',notified:'Responsible party notified',sand:'Treated with sand',salt:'Treated with salt',confirmed:'Confirmed still icy',marked:'Marked as treated',iced:'Iced over again',sentTo:'Sent to {p}',edited:'Edited',
-step1:'Step 1 of 2 · Path',tapStart:'Tap where the ice starts',tapNext:'Tap along the path, then where it ends',tapMore:'Add a bend, or press Done',loadingCity:'Loading {c}',here2:'Your location',drawn:'{m} m marked',barsAlt:'Temperature for the next 12 hours, from {a} to {b} degrees',pathHelp:'Tap the map to drop points along the icy path: start, any bends, then the end.',points:'{n} points · about {m} m',done:'Done',undoPt:'Undo point',here:"I'm standing on it",cancel:'Cancel',locPreview:'Location is not available in this preview.',
+step1:'Step 1 of 2 · Path',tapStart:'Tap where the ice starts',tapNext:'Tap along the path, then where it ends',tapMore:'Add a bend, or press Done',loadingCity:'Loading {c}',here2:'Your location',drawn:'{m} m marked',drawT:'Draw the icy path',pathMore:'The line follows the pavement between your taps.',pathStraight:'No connected pavement on the map here, so the line is straight.',barsAlt:'Temperature for the next 12 hours, from {a} to {b} degrees',pathHelp:'Tap the map to drop points along the icy path: start, any bends, then the end.',points:'{n} points · about {m} m',done:'Done',undoPt:'Undo point',here:"I'm standing on it",cancel:'Cancel',locPreview:'Location is not available in this preview.',
 step2:'Step 2 of 2 · How bad',where:'Where',wherePh:'Street or landmark',noteL:'Note (optional)',notePh:'e.g. by the bakery, under the bridge',photo:'Add photo',photoRm:'Remove',mark:'Mark hazard',stamp:'Hazard marked',save:'Save changes',edit:'Edit',del:'Delete',delQ:'Delete this report?',delSub:'It will be removed from this device.',keep:'Keep',deleted:'Report deleted',undo:'Undo',editTitle:'Edit report',
 notifyLbl:'Notify',who:"Who's responsible?",best:'Best guess',p_city:'City road authority',p_city_d:'Streets, main pavements, public squares',p_property:'Property manager',p_property_d:'Pavement right next to a building or estate',p_transit:'Transit operator',p_transit_d:'Stops, platforms, station entrances',
 message:'Message',copy:'Copy',sent:'Mark as sent',copied:'Message copied',selCopy:'Select the text and copy it',loggedSent:'Logged as sent',notifyNote:"The app guesses who's responsible from the type of street. Check your city's contact before sending.",
@@ -36,7 +36,7 @@ nearYou:'Zgłoszenia w pobliżu',nearCenter:'Zgłoszenia przy środku mapy',acti
 demoNote:'Przykładowe zgłoszenia są generowane na prawdziwych ulicach na potrzeby demo. Twoje zgłoszenia i zmiany zostają na tym urządzeniu.',back:'Wstecz',sev1:'Ślisko',sev2:'Bardzo ślisko',sev3:'Lodowisko',stretch:'odcinek ok. {n} m',
 now:'przed chwilą',min:'{n} min temu',hr:'{n} godz. temu',day1:'wczoraj',days:'{n} dni temu',stillQ:'Nadal ślisko?',icedQ:'Znowu oblodzone?',confirms:'Potwierdzenia: {n}',confirm1:'Potwierdzenia: 1',btnStill:'Nadal ślisko',btnTreated:'Zabezpieczone',btnIced:'Znowu oblodzone',status:'Status',notify:'Powiadom zarządcę',notifyAgain:'Powiadom ponownie',
 reported:'Zgłoszono',reportedYou:'Zgłoszone przez Ciebie',notified:'Powiadomiono zarządcę',sand:'Posypano piaskiem',salt:'Posypano solą',confirmed:'Potwierdzono: nadal ślisko',marked:'Oznaczono jako zabezpieczone',iced:'Znowu oblodzone',sentTo:'Wysłano: {p}',edited:'Edytowano',
-step1:'Krok 1 z 2 · Odcinek',tapStart:'Dotknij, gdzie zaczyna się lód',tapNext:'Dotykaj wzdłuż drogi, potem tam, gdzie lód się kończy',tapMore:'Dodaj zakręt albo naciśnij Gotowe',loadingCity:'Wczytuję: {c}',here2:'Twoja lokalizacja',drawn:'Zaznaczono {m} m',barsAlt:'Temperatura na najbliższe 12 godzin, od {a} do {b} stopni',pathHelp:'Dotykaj mapy wzdłuż oblodzonego odcinka: początek, zakręty, a na końcu koniec.',points:'Punkty: {n} · ok. {m} m',done:'Gotowe',undoPt:'Cofnij punkt',here:'Stoję na nim',cancel:'Anuluj',locPreview:'Lokalizacja nie jest dostępna w tym podglądzie.',
+step1:'Krok 1 z 2 · Odcinek',tapStart:'Dotknij, gdzie zaczyna się lód',tapNext:'Dotykaj wzdłuż drogi, potem tam, gdzie lód się kończy',tapMore:'Dodaj zakręt albo naciśnij Gotowe',loadingCity:'Wczytuję: {c}',here2:'Twoja lokalizacja',drawn:'Zaznaczono {m} m',drawT:'Narysuj śliski odcinek',pathMore:'Linia prowadzi chodnikiem między punktami.',pathStraight:'Mapa nie ma tu połączonego chodnika, więc linia jest prosta.',barsAlt:'Temperatura na najbliższe 12 godzin, od {a} do {b} stopni',pathHelp:'Dotykaj mapy wzdłuż oblodzonego odcinka: początek, zakręty, a na końcu koniec.',points:'Punkty: {n} · ok. {m} m',done:'Gotowe',undoPt:'Cofnij punkt',here:'Stoję na nim',cancel:'Anuluj',locPreview:'Lokalizacja nie jest dostępna w tym podglądzie.',
 step2:'Krok 2 z 2 · Jak bardzo',where:'Gdzie',wherePh:'Ulica lub punkt orientacyjny',noteL:'Notatka (opcjonalnie)',notePh:'np. przy piekarni, pod mostem',photo:'Dodaj zdjęcie',photoRm:'Usuń',mark:'Zgłoś zagrożenie',stamp:'Zgłoszone!',save:'Zapisz zmiany',edit:'Edytuj',del:'Usuń',delQ:'Usunąć to zgłoszenie?',delSub:'Zostanie usunięte z tego urządzenia.',keep:'Zostaw',deleted:'Usunięto zgłoszenie',undo:'Cofnij',editTitle:'Edytuj zgłoszenie',
 notifyLbl:'Powiadom',who:'Kto odpowiada?',best:'Przypuszczenie',p_city:'Zarząd dróg miejskich',p_city_d:'Ulice, główne chodniki, place',p_property:'Zarządca nieruchomości',p_property_d:'Chodnik tuż przy budynku lub osiedlu',p_transit:'Przewoźnik komunikacji',p_transit_d:'Przystanki, perony, wejścia na stacje',
 message:'Wiadomość',copy:'Kopiuj',sent:'Oznacz jako wysłane',copied:'Skopiowano wiadomość',selCopy:'Zaznacz tekst i skopiuj',loggedSent:'Zapisano jako wysłane',notifyNote:'Aplikacja zgaduje, kto odpowiada, na podstawie typu ulicy. Przed wysłaniem sprawdź właściwy kontakt w swoim mieście.',
@@ -167,9 +167,10 @@ const GLOW_O=on=>['interpolate',['linear'],['zoom'],13,0,14,['case',['==',['get'
 /* how much a report can still be trusted, 1 fresh to .3 stale; every confirmation buys it time */
 const fresh=r=>{const last=r.tl.reduce((a,e)=>['reported','reportedYou','confirmed','iced'].includes(e.w)?Math.max(a,e.t):a,r.created);return Math.max(.3,1-(Date.now()-last)/3600000/(16+r.confirms*4)*.7)};
 /* dark fracture lines laid over the "ice rink" stretches */
-function fracture(){const W=128,H=32,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),r=rng('fracture');g.strokeStyle='#0d0d0d';g.lineCap='round';
-  for(let i=0;i<5;i++){let x=i*W/5+r()*10,y=r()<.5?0:H;const d=y?-1:1;g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);for(let k=0;k<5;k++){x+=(r()-.35)*13;y+=d*H/5;g.lineTo(x,y);if(k===2){g.moveTo(x,y);g.lineTo(x+(r()-.5)*26,y-d*8);g.moveTo(x,y)}}g.stroke()}
+function fracture(){const W=256,H=32,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),r=rng('fracture');g.strokeStyle='#0d0d0d';g.lineCap='round';
+  for(let i=0;i<7;i++){let x=i*W/7+(r()-.3)*30,y=r()<.5?0:H;const d=y?-1:1;g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);for(let k=0;k<5;k++){x+=(r()-.35)*13;y+=d*H/5;g.lineTo(x,y);if(k===2){g.moveTo(x,y);g.lineTo(x+(r()-.5)*26,y-d*8);g.moveTo(x,y)}}g.stroke()}
   return{width:W,height:H,data:g.getImageData(0,0,W,H).data}}
+const pad=()=>phone()?{bottom:Math.min(peek,innerHeight*.5),top:0,left:0,right:0}:{left:414,top:0,right:0,bottom:0};
 function mlView(){
   const own=new Set(['0-255','256-511','512-767','8192-8447','8448-8703']);
   const map=new maplibregl.Map({container:'map',style:viceStyle(BASE),center:[city.lon,city.lat],zoom:15,attributionControl:false,pitchWithRotate:false,dragRotate:false,fadeDuration:180,
@@ -179,7 +180,8 @@ function mlView(){
   map.touchZoomRotate.disableRotation();map.touchPitch?.disable();map.keyboard.disableRotation?.();
   let tapFn=null,selFn=null,moveFn=null,sel=null,hov=null,list=[],ready=false,styled=false,q=[],sq=[],meMk=null;
   map.on('style.load',()=>{for(const k of['snow','cracks'])if(!map.hasImage(k))map.addImage(k,viceTexture(k,rng(k)),{pixelRatio:2});styled=true;sq.splice(0).forEach(f=>f())});
-  map.on('moveend',()=>moveFn&&moveFn());
+  map.on('moveend',()=>moveFn&&moveFn());map.setPadding(pad());addEventListener('resize',()=>map.setPadding(pad()));
+  setTimeout(()=>$('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show'),9000);
   const lines=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,c:r.status==='treated'?'#fdfdfd':SEV[r.sev].c,w:SEV[r.sev].w,f:fresh(r),v:r.sev,t:r.status==='treated'?1:0,s:r.id===sel||r.id===hov?1:0},geometry:{type:'LineString',coordinates:r.coords}}))});
   const pins=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,img:'pin-'+(r.status==='treated'?'done':r.sev),s:r.id===sel||r.id===hov?1:0},geometry:{type:'Point',coordinates:mid(r.coords)}}))});
   const loadImg=(name,svgTxt)=>new Promise(res=>{const im=new Image();im.onload=()=>{try{if(!map.hasImage(name))map.addImage(name,im,{pixelRatio:2})}catch(e){}res()};im.onerror=res;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgTxt)});
@@ -242,7 +244,7 @@ function mlView(){
     px2m:()=>40075016*Math.cos(rad(map.getCenter().lat))/(512*Math.pow(2,map.getZoom())),
     setDraft(d,h){if(!ready)return;const n=(d||[]).length;const feats=(h||[]).map((p,i)=>({type:'Feature',properties:{r:i===0?'s':i===h.length-1?'e':'m'},geometry:{type:'Point',coordinates:p}}));if(n>1)feats.unshift({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:d}});map.getSource('draft').setData({type:'FeatureCollection',features:feats})},
     setMe(){if(!me)return;if(!meMk){const el=document.createElement('div');el.className='me';meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(me).addTo(map)},
-    fit(coords){const desk=matchMedia('(min-width:900px)').matches;map.flyTo({center:mid(coords),zoom:Math.max(map.getZoom(),16),speed:1.4,padding:desk?{left:420,top:0,right:0,bottom:0}:{bottom:300,top:0,left:0,right:0}})}
+    fit(coords){map.flyTo({center:mid(coords),zoom:Math.max(map.getZoom(),16),speed:1.4,padding:pad()})}
   };
 }
 
@@ -251,18 +253,31 @@ const near=(p,a,b)=>{const kx=Math.cos(rad(p[1])),ax=(a[0]-p[0])*kx,ay=a[1]-p[1]
 const boxAround=(pts,m)=>{const la=pts.map(p=>p[1]),lo=pts.map(p=>p[0]),dy=m/111320,dx=dy/Math.cos(rad(la[0]));return[Math.min(...lo)-dx,Math.min(...la)-dy,Math.max(...lo)+dx,Math.max(...la)+dy]};
 /* pull a tap onto the closest way if it is within a fingertip of one */
 function snap(p){let best=p,bd=Math.min(22,view.px2m()*22);for(const w of view.ways(boxAround([p],120)))for(let i=1;i<w.length;i++){const q=near(p,w[i-1],w[i]),d=dist(p,q);if(d<bd){bd=d;best=q}}return best}
-/* shortest walk between two taps along mapped ways; a straight line if there is no sensible one */
+/* shortest walk between two taps along mapped ways. Tile geometry has no junction nodes, so junctions are
+   found here: where two ways cross, and where one ends within a few metres of another. */
 function route(a,b){
-  const direct=dist(a,b);if(direct<4)return[a,b];
-  const id=new Map(),pt=[],adj=[],K=p=>p[0].toFixed(5)+','+p[1].toFixed(5),node=p=>{const k=K(p);let n=id.get(k);if(n===undefined){n=pt.length;id.set(k,n);pt.push(p);adj.push([])}return n},link=(x,y)=>{if(x===y)return;const d=dist(pt[x],pt[y]);adj[x].push([y,d]);adj[y].push([x,d])};
-  const A=node(a),B=node(b);
-  for(const w of view.ways(boxAround([a,b],Math.max(60,direct*.35))))for(let i=1;i<w.length;i++){
-    const mids=[a,b].map(p=>[p,near(p,w[i-1],w[i])]).filter(([p,q])=>dist(p,q)<1.5).map(([p])=>p).sort((x,y)=>dist(w[i-1],x)-dist(w[i-1],y));
-    let prev=node(w[i-1]);for(const m of mids){const n=node(m);link(prev,n);prev=n}link(prev,node(w[i]))}
-  const D=pt.map(()=>Infinity),from=[],open=new Set([A]);D[A]=0;
-  while(open.size){let u=-1;for(const n of open)if(u<0||D[n]<D[u])u=n;open.delete(u);if(u===B||D[u]>direct*1.7)break;for(const[v,d]of adj[u])if(D[u]+d<D[v]){D[v]=D[u]+d;from[v]=u;open.add(v)}}
-  if(!(D[B]<=direct*1.7))return[a,b];
-  const out=[];for(let n=B;n!==undefined;n=from[n]){out.push(pt[n]);if(n===A)break}return out.reverse();
+  const direct=dist(a,b),line=[a,b];if(direct<4)return line;
+  const kx=111320*Math.cos(rad(a[1])),ky=111320,toM=p=>[(p[0]-a[0])*kx,(p[1]-a[1])*ky],B=boxAround([a,b],Math.max(60,direct*.4)),seg=[];
+  for(const w of view.ways(B))for(let i=1;i<w.length;i++){const p=w[i-1],q=w[i];if(Math.max(p[0],q[0])<B[0]||Math.min(p[0],q[0])>B[2]||Math.max(p[1],q[1])<B[1]||Math.min(p[1],q[1])>B[3])continue;const m=toM(p),n=toM(q);if(Math.hypot(m[0]-n[0],m[1]-n[1])>.2)seg.push({m,n,cut:[0,1],end:[i===1,i===w.length-1]})}
+  if(seg.length>2600)return line;
+  const pt=[],adj=[],grid=new Map(),node=p=>{const gx=Math.round(p[0]),gy=Math.round(p[1]);for(let x=gx-1;x<=gx+1;x++)for(let y=gy-1;y<=gy+1;y++){const n=grid.get(x+','+y);if(n!==undefined&&Math.hypot(pt[n][0]-p[0],pt[n][1]-p[1])<1)return n}pt.push(p);adj.push([]);grid.set(gx+','+gy,pt.length-1);return pt.length-1},
+    link=(x,y)=>{if(x===y)return;const d=Math.hypot(pt[x][0]-pt[y][0],pt[x][1]-pt[y][1]);adj[x].push([y,d]);adj[y].push([x,d])},at=(s,k)=>[s.m[0]+(s.n[0]-s.m[0])*k,s.m[1]+(s.n[1]-s.m[1])*k],
+    foot=(p,s)=>{const dx=s.n[0]-s.m[0],dy=s.n[1]-s.m[1],k=Math.max(0,Math.min(1,((p[0]-s.m[0])*dx+(p[1]-s.m[1])*dy)/(dx*dx+dy*dy))),q=at(s,k);return[k,Math.hypot(q[0]-p[0],q[1]-p[1]),q]},joins=[];
+  seg.sort((x,y)=>Math.min(x.m[0],x.n[0])-Math.min(y.m[0],y.n[0]));
+  for(let i=0;i<seg.length;i++){const s=seg[i],R=Math.max(s.m[0],s.n[0])+4,lo=Math.min(s.m[1],s.n[1])-4,hi=Math.max(s.m[1],s.n[1])+4;
+    for(let j=i+1;j<seg.length;j++){const u=seg[j];if(Math.min(u.m[0],u.n[0])>R)break;if(Math.max(u.m[1],u.n[1])<lo||Math.min(u.m[1],u.n[1])>hi)continue;
+      const ax=s.n[0]-s.m[0],ay=s.n[1]-s.m[1],bx=u.n[0]-u.m[0],by=u.n[1]-u.m[1],D=ax*by-ay*bx,ex=u.m[0]-s.m[0],ey=u.m[1]-s.m[1];
+      if(Math.abs(D)>1e-6){const k=(ex*by-ey*bx)/D,l=(ex*ay-ey*ax)/D;if(k>=0&&k<=1&&l>=0&&l<=1){s.cut.push(k);u.cut.push(l);continue}}
+      for(const[p,q]of[[s,u],[u,s]])for(const e of[0,1])if(p.end[e]){const f=foot(e?p.n:p.m,q);if(f[1]<4){q.cut.push(f[0]);joins.push([e?p.n:p.m,f[2]])}}}}
+  const tie=t=>{const p=toM(t);let best=null;for(const s of seg){const f=foot(p,s);if(!best||f[1]<best.f[1])best={s,f}}if(!best||best.f[1]>30)return-1;best.s.cut.push(best.f[0]);return best.f[2]};
+  const pa=tie(a),pb=tie(b);if(pa===-1||pb===-1)return line;
+  for(const s of seg){s.cut.sort((x,y)=>x-y);let prev=node(at(s,s.cut[0]));for(const k of s.cut.slice(1)){const n=node(at(s,k));link(prev,n);prev=n}}
+  for(const[p,q]of joins)link(node(p),node(q));
+  const S=node(pa),T=node(pb),cost=pt.map(()=>Infinity),from=[],open=new Set([S]),max=direct*1.9+20;cost[S]=0;
+  while(open.size){let u=-1;for(const n of open)if(u<0||cost[n]<cost[u])u=n;open.delete(u);if(u===T||cost[u]>max)break;for(const[v,d]of adj[u])if(cost[u]+d<cost[v]){cost[v]=cost[u]+d;from[v]=u;open.add(v)}}
+  if(!(cost[T]<=max))return line;
+  const out=[];for(let n=T;;n=from[n]){out.push([a[0]+pt[n][0]/kx,a[1]+pt[n][1]/ky]);if(n===S)break}out.reverse();
+  out[0]=a;if(out.length<2)return line;out[out.length-1]=b;out.along=true;return out;
 }
 const draftOf=()=>(ui.taps||[]).flat(),handles=()=>(ui.taps||[]).map(s=>s[s.length-1]);
 const paintDraft=()=>{ui.draft=draftOf();view.setDraft(ui.draft,handles())};
@@ -270,12 +285,12 @@ const paintDraft=()=>{ui.draft=draftOf();view.setDraft(ui.draft,handles())};
 /* ---------- sample reports on real (or schematic) streets ---------- */
 function partyFor(cls,r){if(/primary|secondary|tertiary|trunk/.test(cls))return r()<.25?'transit':'city';if(/service|path|footway|pedestrian|track/.test(cls))return'property';return r()<.5?'city':'property'}
 function makeSamples(){
-  const r=rng(city.id+'s'+Date.now()),here=[city.lon,city.lat],every=view.streets().filter(s=>len(s.coords)>40),close=every.filter(s=>s.coords.some(p=>dist(here,p)<850)),all=close.length>14?close:every;
+  const r=rng(city.id+'s'+Date.now()),here=[city.lon,city.lat],near=phone()?560:850,every=view.streets().filter(s=>len(s.coords)>40),close=every.filter(s=>s.coords.some(p=>dist(here,p)<near)),all=close.length>14?close:every;
   const named=all.filter(s=>s.name),pool=named.length>8?named:all;
   const used=new Set(),out=[];
   for(let k=0;k<80&&out.length<10;k++){
     const st=pool[Math.floor(r()*pool.length)];if(!st)break;const key=st.name||k;if(used.has(key))continue;used.add(key);
-    const at=st.coords.map((p,i)=>i).filter(i=>i<st.coords.length-1&&(all===every||dist(here,st.coords[i])<850));if(!at.length)continue;const i=at[Math.floor(r()*at.length)];const seg=clip(st.coords.slice(i),40+r()*110);
+    const at=st.coords.map((p,i)=>i).filter(i=>i<st.coords.length-1&&(all===every||dist(here,st.coords[i])<near));if(!at.length)continue;const i=at[Math.floor(r()*at.length)];const seg=clip(st.coords.slice(i),40+r()*110);
     const sv=r(),sev=sv<.45?1:sv<.8?2:3,created=Date.now()-Math.round((8+r()*1100)*60000);
     const x=r(),status=x<.2?'treated':x<.45?'notified':'active';
     const tl=[{t:created,w:'reported',g:1}];
@@ -324,20 +339,28 @@ function paintWx(){const k=risk();if(!k)return;$('#wxTxt').innerHTML=`<b>${Math.
 /* frost creeps in over the edges of the map when it is actually freezing in that city */
 let rimeF=null;
 function rime(){const c=$('#rime'),cold=wx?Math.max(0,Math.min(1,(1-wx.now)/13)):0;c.style.opacity=cold?1:0;if(!cold||!window.Frost)return;
-  rimeF=new Frost(c,{reach:.1+cold*.2,density:.75+cold*.5,seed:city.name.length*31+7});rimeF.still()}
+  rimeF=new Frost(c,{reach:.07+cold*.17,density:1.7,seed:city.name.length*31+7});rimeF.still()}
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(wx)rime()},250)});
 
 /* ---------- sheet ---------- */
 const sheet=$('#sheet'),body=$('#body');
+const phone=()=>!matchMedia('(min-width:900px)').matches;
 function setSheet(s){sheet.classList.remove('full','min');if(s)sheet.classList.add(s)}
+/* the resting height fits what is on the sheet, so nothing important sits below the screen edge */
+let peek=316;
+function detent(){if(!phone())return;const fit=ui.screen==='report'&&ui.rstep!==2;let h=316;
+  if(fit){const l=body.lastElementChild;h=Math.max(200,Math.min(innerHeight*.62,l.offsetTop+l.offsetHeight+14-body.offsetTop+28))}
+  peek=Math.round(h);sheet.style.setProperty('--peek',peek+'px')}
+body.addEventListener('scroll',()=>{if(phone()&&body.scrollTop>6&&!sheet.classList.contains('full'))setSheet('full')},{passive:true});
+addEventListener('resize',detent);
 {let y0=null,base=0,last=[];const g=$('#grab');
-  const cur=()=>new DOMMatrix(getComputedStyle(sheet).transform).m42,phone=()=>!matchMedia('(min-width:900px)').matches;
+  const cur=()=>new DOMMatrix(getComputedStyle(sheet).transform).m42;
   sheet.addEventListener('pointerdown',e=>{if(!phone()||!e.target.closest('#grab,.hdr')||e.target.closest('button'))return;y0=e.clientY;base=cur();last=[[e.timeStamp,e.clientY]];sheet.classList.add('drag');sheet.setPointerCapture(e.pointerId)});
   sheet.addEventListener('pointermove',e=>{if(y0==null)return;last.push([e.timeStamp,e.clientY]);if(last.length>6)last.shift();let y=base+e.clientY-y0;if(y<0)y=-Math.pow(-y,.72);sheet.style.transform=`translateY(${y}px)`});
   const up=e=>{if(y0==null)return;const dy=e.clientY-y0,a=last[0],b=last[last.length-1],v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0,full=sheet.classList.contains('full');y0=null;const at=cur();sheet.classList.remove('drag');sheet.getBoundingClientRect();sheet.style.transform='';
     if(Math.abs(dy)<6)return setSheet(full?'':'full');
     if(Math.abs(v)>.45)return setSheet(v<0?'full':full?'':'min');
-    const H=sheet.offsetHeight,stops=[['full',0],['',H-316],['min',H-150]];setSheet(stops.reduce((m,s)=>Math.abs(s[1]-at)<Math.abs(m[1]-at)?s:m)[0])};
+    const H=sheet.offsetHeight,stops=[['full',0],['',H-peek],['min',H-150]];setSheet(stops.reduce((m,s)=>Math.abs(s[1]-at)<Math.abs(m[1]-at)?s:m)[0])};
   sheet.addEventListener('pointerup',up);sheet.addEventListener('pointercancel',up);
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSheet(sheet.classList.contains('full')?'':'full')}});
 }
@@ -349,6 +372,7 @@ function show(screen,opts={},quiet){
   body.innerHTML=html;if(!quiet)body.scrollTop=0;
   if(had){const same=quiet&&key?body.querySelector(key):null;(same||body.querySelector('.back')||body.querySelector('button'))?.focus({preventScroll:true})}
   if(!quiet){const dir=(DEPTH[screen]??0)-(DEPTH[prev]??0);anim(body.children,{opacity:[0,1],x:dir>0?[28,0]:dir<0?[-28,0]:[0,0],y:dir===0?[10,0]:[0,0]},{...spring,delay:stagger(.03)})}
+  detent();
   $('#fab').hidden=!(screen==='list'||screen==='mine');view.peek(null);if(screen==='forecast'&&!quiet)drip();
   view.select(['detail','notify','edit'].includes(screen)||(screen==='report'&&ui.rstep===3)?ui.sel:null);
   if(screen==='detail'||screen==='edit')loadPhoto();
@@ -375,7 +399,7 @@ function vMine(){const ref=refPt(),l=reports.filter(r=>r.mine).sort((a,b)=>b.cre
 const tlText=e=>T.en[e.w]?t(e.w,{p:e.p?t('p_'+e.p).toLowerCase():''}):e.w;
 function vDetail(){
   const r=reports.find(x=>x.id===ui.sel);if(!r)return vList();
-  const ref=refPt(),d=dist(ref,mid(r.coords)),b=bearing(ref,mid(r.coords)),done=r.status==='treated';
+  const ref=me||ui.ref||refPt(),d=dist(ref,mid(r.coords)),b=bearing(ref,mid(r.coords)),done=r.status==='treated';
   return `${backBtn(ui.from||'list')}
   <div class="sev" style="color:${done?'var(--white-60)':SEV[r.sev].c}">${done?ic('tick',18):sevIc(r.sev,18)} ${t(done?'treated':SEV[r.sev].k)}</div>
   <h2>${esc(streetOf(r))}</h2>
@@ -393,8 +417,8 @@ function loadPhoto(){const r=reports.find(x=>x.id===ui.sel);if(!r||!r.photo)retu
 function vReport(){
   const st=ui.rstep;
   if(st===1){const n=(ui.taps||[]).length;return `<button class="back" data-act="cancel">${ic('back',20)}${t('cancel')}</button>
-    <div class="lbl">${t('step1')}</div><h2>${n>1?t('drawn',{m:meters(ui.draft)}):t(n===0?'tapStart':'tapNext')}</h2>
-    <p class="mut" style="margin:4px 0 12px">${n>1?t('tapMore'):t('pathHelp')}</p>
+    <div class="lbl">${t('step1')}</div><h2>${n>1?t('drawn',{m:meters(ui.draft)}):t('drawT')}</h2>
+    <p class="mut" style="margin:4px 0 12px">${t(n>1?(ui.along?'pathMore':'pathStraight'):'pathHelp')}</p>
     <div class="grid2" style="margin-bottom:8px"><button class="btn" data-act="undoPt" ${n?'':'disabled'}>${ic('undo',20)}${t('undoPt')}</button><button class="btn pk" data-act="pathDone" ${n>1?'':'disabled'}>${t('done')}</button></div>
     <button class="btn w" data-act="here" ${mode==='live'?'':'disabled'}>${ic('gps',20)}${t('here')}</button>
     ${mode==='live'?'':`<p class="note">${t('locPreview')}</p>`}`}
@@ -474,7 +498,7 @@ body.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.lang)return setLang(d.lang);
   if(d.tab){const from=['active','treated','all'].indexOf(ui.tab);ui.tab=d.tab;show('list',{},true);const to=['active','treated','all'].indexOf(ui.tab);if(to!==from){anim($('.tabs .thumb'),{x:[`${from*100}%`,`${to*100}%`]},spring);anim(body.querySelectorAll('.card'),{opacity:[0,1],y:[8,0]},{...spring,delay:stagger(.018)})}return}
-  if(d.open){ui.from=ui.screen==='mine'?'mine':'list';ui.confirmDel=false;ui.sel=d.open;const r=reports.find(x=>x.id===d.open);view.fit(r.coords);setSheet('');return show('detail')}
+  if(d.open){ui.from=ui.screen==='mine'?'mine':'list';ui.confirmDel=false;ui.ref=refPt();ui.sel=d.open;const r=reports.find(x=>x.id===d.open);view.fit(r.coords);setSheet('');return show('detail')}
   if(d.go){if(d.go==='notify')ui.party=null;if(d.go==='detail')ui.confirmDel=false;if(d.go==='list'||d.go==='mine')setSheet('');if(['settings','mine'].includes(d.go))setSheet('full');return show(d.go)}
   if(d.sev){ui.sev=+d.sev;$$('[data-sev]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#submit').disabled=false;anim(b,{scale:[.97,1]},spring);return}
   if(d.party){ui.party=d.party;return show('notify',{},true)}
@@ -486,7 +510,7 @@ body.addEventListener('click',e=>{
     case'cancel':endReport();return show('list');
     case'undoPt':ui.taps.pop();paintDraft();hint();return show('report',{},true);
     case'pathDone':return toStep2();
-    case'back1':ui.rstep=1;setSheet('min');startTap();return show('report');
+    case'back1':ui.rstep=1;setSheet('');startTap();return show('report');
     case'here':return hereReport();
     case'rmPhoto':e.preventDefault();ui.photo=null;return show(ui.screen,{},true);
     case'submit':{const nr={id:uid(),coords:ui.draft,street:(ui.street||'').trim().slice(0,60),sev:ui.sev,note:(ui.note||'').trim().slice(0,200),created:Date.now(),status:'active',tl:[{t:Date.now(),w:'reportedYou'}],confirms:0,party:partyFor((view.nearest(mid(ui.draft))||{}).cls||'',Math.random),mine:true,photo:!!ui.photo};
@@ -521,10 +545,10 @@ function stampIt(){
 function hint(){const n=(ui.taps||[]).length;$('#hint').hidden=false;$('#hint').textContent=t(n===0?'tapStart':n===1?'tapNext':'tapMore')}
 function startTap(){
   hint();
-  view.onTap(p=>{const q=snap(p),T=ui.taps||(ui.taps=[]);if(!T.length)T.push([q]);else{const h=handles();const a=h[h.length-1];if(dist(a,q)<2)return;T.push(route(a,q).slice(1))}paintDraft();hint();show('report',{},true)});
+  view.onTap(p=>{const q=snap(p),T=ui.taps||(ui.taps=[]);if(!T.length)T.push([q]);else{const h=handles();const a=h[h.length-1];if(dist(a,q)<2)return;const w=route(a,q);ui.along=!!w.along;T.push(w.slice(1))}paintDraft();hint();show('report',{},true)});
 }
 function toStep2(){const st=view.nearest(mid(ui.draft));Object.assign(ui,{street:st?.name||'',note:'',photo:null,sev:null,rstep:2});$('#hint').hidden=true;view.onTap(null);setSheet('full');show('report')}
-function beginReport(){Object.assign(ui,{draft:[],taps:[],rstep:1,sev:null,street:'',note:'',photo:null});view.select(null);setSheet('min');startTap();show('report')}
+function beginReport(){Object.assign(ui,{draft:[],taps:[],rstep:1,sev:null,street:'',note:'',photo:null});view.select(null);ui.rstep=1;setSheet('');startTap();show('report')}
 function endReport(keep){view.onTap(null);$('#hint').hidden=true;view.setDraft(null);if(!keep)ui.draft=ui.taps=null;setSheet('')}
 function hereReport(){
   locate(p=>{const st=view.nearest(p);let seg;
@@ -616,7 +640,7 @@ function pickCity(c,e){
 /* ---------- boot ---------- */
 function makeView(){
   view=mode==='live'?mlView():schemView();
-  view.onSelect(id=>{ui.sel=id;ui.from='list';ui.confirmDel=false;setSheet('');show('detail')});
+  view.onSelect(id=>{ui.ref=refPt();ui.sel=id;ui.from='list';ui.confirmDel=false;setSheet('');show('detail')});
   /* the list says "near map center", so it has to follow the map */
   view.onMove(()=>{if(ui.screen==='list'&&loaded&&!me&&!ui.peeking)show('list',{},true)});
   $('#modeTag').hidden=mode==='live';show('list',{},true);
