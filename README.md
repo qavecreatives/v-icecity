@@ -24,14 +24,14 @@ A concept web app for winter cities: people mark slippery stretches of pavement 
 
 ## A concept, on purpose
 
-This is a portfolio piece. Everything stays on your device: nothing is sent to a server, and the reports you see on first visit are generated samples placed on real streets of the city you pick. The "who's responsible" suggestion is a best guess from the street type.
+This is a portfolio piece. Reports, photos and settings stay on your device. The map, search and weather come from outside services, which see your IP address and the area or words you look up ([privacy](https://qavecreatives.github.io/v-icecity/privacy.html), [terms](https://qavecreatives.github.io/v-icecity/terms.html)). The reports you see on first visit are generated samples placed on real streets of the city you pick. The "who's responsible" suggestion is a best guess from the street type.
 
 ## Built with
 
 - Plain HTML, CSS and JavaScript, no build step. Fonts, map labels and libraries are served with the app
 - [MapLibre GL JS](https://maplibre.org/) with [OpenFreeMap](https://openfreemap.org/) tiles, restyled to the app's palette
 - [Motion](https://motion.dev/) for springs and transitions
-- [Open-Meteo](https://open-meteo.com/) for weather and [Nominatim](https://nominatim.org/) for city search
+- [Open-Meteo](https://open-meteo.com/) for weather, [Photon](https://photon.komoot.io/) for city suggestions and [Nominatim](https://nominatim.org/) when you press Search
 - Place search and walking routes are worked out on the device, in a worker, from the same open map tiles. [Photon](https://photon.komoot.io/) adds places further away as you type
 - Service worker and web app manifest for install and offline use
 - IndexedDB for photos, localStorage for everything else
@@ -49,6 +49,7 @@ This is a portfolio piece. Everything stays on your device: nothing is sent to a
 - `index.html`, `app.css`, `app.js`: the app
 - `map-style.js`: the map's look. `frost.js`: the ice that grows on the glass
 - `walk.js`: reads the map tiles, finds places and plans routes around reported ice
+- `privacy.html`, `terms.html`: the legal pages, in English and Polish
 - `sw.js`: offline support. `vendor/`, `fonts/`, `glyphs/`: libraries and type, hosted here
 
 ## Run it locally
@@ -63,4 +64,4 @@ Then open `http://localhost:8000`.
 
 ## Credits
 
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Tiles by OpenFreeMap. Weather by Open-Meteo. Icons by Hugeicons and Iconoir, both MIT licensed. MapLibre GL JS is BSD-3-Clause and Motion is MIT; their notices are in `vendor/`.
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Tiles by OpenFreeMap. Weather by Open-Meteo. Icons by Hugeicons and Iconoir, both MIT licensed (`vendor/icons-LICENSE.txt`). MapLibre GL JS is BSD-3-Clause and Motion is MIT; their notices are in `vendor/`.
