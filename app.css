@@ -40,9 +40,10 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #top>*{pointer-events:auto}
 .chip{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:var(--chip);border:1px solid var(--line);border-radius:var(--radius-8);font-size:17px;white-space:nowrap}
 .chip svg{flex:none}
-#cityBtn{max-width:52vw}
+#cityBtn{max-width:52vw;flex:0 1 auto}
 #cityBtn span{overflow:hidden;text-overflow:ellipsis}
-#wx{margin-left:auto}
+#wx{margin-left:auto;flex:0 1 auto}
+#wxTxt{overflow:hidden;text-overflow:ellipsis}
 #wx b{font-weight:600}
 .dot{display:grid;place-items:center;flex:none;color:var(--white-60)}
 #tags{position:fixed;top:calc(var(--sat) + 62px);left:14px;z-index:5;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
@@ -94,7 +95,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 .tag{font-size:12px;padding:1px 6px;border-radius:4px;background:#ffffff12;color:var(--white-60);margin-left:6px;text-transform:uppercase;vertical-align:2px}
 .tag.you{background:#eb96e126;color:var(--pink)}
 .empty{padding:30px 10px;text-align:center;color:var(--white-60)}
-.btn{transition:transform .18s var(--ios),opacity .18s,background .18s;height:52px;padding:0 18px;border-radius:var(--radius-8);background:var(--grey);font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-transform:uppercase;letter-spacing:.02em}
+.btn{transition:transform .18s var(--ios),opacity .18s,background .18s;height:52px;padding:0 14px;white-space:nowrap;border-radius:var(--radius-8);background:var(--grey);font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-transform:uppercase;letter-spacing:.02em}
 .btn.pk{background:var(--pink);color:var(--blk100);font-weight:600}
 .btn.bl{background:#e7e7e7;color:var(--blk100);font-weight:600}
 .btn.ghost{background:none;border:1px solid var(--line)}
@@ -138,7 +139,7 @@ h2{margin:4px 0 4px;font-size:36px;line-height:.98;font-weight:300;letter-spacin
 .crk .a{stroke-width:1.1;opacity:.62}.crk .b{stroke-width:.6;stroke-opacity:.42}
 .mission .st{display:inline-block;font-size:44px;line-height:1;font-weight:800;text-transform:uppercase;color:var(--pink);transform:rotate(-4deg);paint-order:stroke;-webkit-text-stroke:9px var(--grey)}
 .mission p{margin:10px 0 0;font-size:18px;text-transform:uppercase}
-.ici{display:block;width:100%;height:auto;margin:2px 0 6px;overflow:visible}
+.ici{display:block;width:100%;max-width:440px;height:auto;margin:2px 0 6px;overflow:visible}
 .ici text{font:300 15px "Gemunu Libre",sans-serif;fill:var(--white-100);text-anchor:middle}
 .ici .h{font-size:12px;fill:var(--white-60)}
 .ici .zero{stroke:#fdfdfd4d;stroke-width:1;stroke-dasharray:2 4}
@@ -161,7 +162,7 @@ h2{margin:4px 0 4px;font-size:36px;line-height:.98;font-weight:300;letter-spacin
 #dock{position:fixed;left:0;right:0;bottom:0;height:calc(var(--sab) + 92px);z-index:19;pointer-events:none;background:linear-gradient(transparent,var(--blk100) 24px)}
 #fab[hidden]~#dock{display:none}
 .maplibregl-ctrl-bottom-left{bottom:calc(var(--sab) + 320px);left:4px;transition:opacity .2s}
-#hint{position:fixed;left:50%;top:calc(var(--sat) + 70px);transform:translateX(-50%);z-index:15;background:var(--pink);color:var(--blk100);padding:10px 16px;border-radius:var(--radius-8);font-size:18px;font-weight:600;text-transform:uppercase;max-width:calc(100vw - 120px);text-align:center}
+#hint{position:fixed;left:14px;top:calc(var(--sat) + 66px);z-index:15;background:var(--pink);color:var(--blk100);padding:11px 14px;min-height:44px;border-radius:var(--radius-8);font-size:17px;line-height:22px;font-weight:600;max-width:calc(100vw - 88px)}
 @media(min-width:900px){
   
   #sheet,#sheet.full,#sheet.min{left:14px;top:14px;bottom:14px;right:auto;width:400px;height:auto;transform:none;border:1px solid var(--line);border-radius:var(--radius-8)}
@@ -176,7 +177,7 @@ h2{margin:4px 0 4px;font-size:36px;line-height:.98;font-weight:300;letter-spacin
   #fab{left:auto;right:24px;bottom:24px;padding:0 22px}
   #dock{display:none}
   .maplibregl-ctrl-bottom-left{bottom:4px;left:418px}
-  #hint{left:calc(50% + 207px)}
+  #hint{left:442px}
 }
 
 #cityOv{position:fixed;inset:0;z-index:40;overflow-y:auto;overscroll-behavior:contain}

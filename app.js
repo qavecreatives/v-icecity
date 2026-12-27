@@ -26,7 +26,7 @@ step2:'Step 2 of 2 · How bad',where:'Where',wherePh:'Street or landmark',noteL:
 notifyLbl:'Notify',who:"Who's responsible?",best:'Best guess',p_city:'City road authority',p_city_d:'Streets, main pavements, public squares',p_property:'Property manager',p_property_d:'Pavement right next to a building or estate',p_transit:'Transit operator',p_transit_d:'Stops, platforms, station entrances',
 message:'Message',copy:'Copy',sent:'Mark as sent',copied:'Message copied',selCopy:'Select the text and copy it',loggedSent:'Logged as sent',notifyNote:"The app guesses who's responsible from the type of street. Check your city's contact before sending.",
 msg:"Hello,\n\nI'd like to report a slippery, icy stretch of pavement that needs treatment.\n\nWhere: {street}, {city}\nMap: {url}\nHow bad: {sev} (about {n} m)\nReported: {when}{note}\n\nCould you please clear it or treat it with sand or salt?\n\nThank you.",msgNote:'\nNote: {note}',
-next12:'Next 12 hours',riskHigh:'Black ice risk high',freezing:'Freezing',low:'Low ice risk',descHigh:'{t}° now. Wet ground and temperatures around zero: ice can form without looking like ice.',descMed:'{t}° now. Below or near zero, so any wet patches will freeze.',descLow:'{t}° now. Temperatures stay above freezing.',bars:'Icicles hang from 0°. The longer the icicle, the colder the hour. A drop marks rain or snow.',wxBy:'Weather data by Open-Meteo.com',noFc:'No forecast',fcNA:'Forecast not available.',sampleData:'Sample data',asOf:'Saved forecast from {time}',
+next12:'Next 12 hours',riskHigh:'Black ice risk high',riskChip:'Black ice risk high',freezing:'Freezing',low:'Low ice risk',descHigh:'{t}° now. Wet ground and temperatures around zero: ice can form without looking like ice.',descMed:'{t}° now. Below or near zero, so any wet patches will freeze.',descLow:'{t}° now. Temperatures stay above freezing.',bars:'Icicles hang from 0°. The longer the icicle, the colder the hour. A drop marks rain or snow.',wxBy:'Weather data by Open-Meteo.com',noFc:'No forecast',fcNA:'Forecast not available.',sampleData:'Sample data',asOf:'Saved forecast from {time}',
 thanks:'Thanks, confirmed',markedT:'Marked as treated',locNA:'Location is not available in this preview',locBlocked:'Location blocked. You can still tap the map.',storageFull:"Couldn't save the photo, storage is full",saved:'Saved',photoErr:"Couldn't read that photo",
 offline:'Offline · showing saved reports',online:'Back online',modeTag:'Preview · placeholder map, sample data',
 language:'Language',install:'Install the app',iosSteps1:'On iPhone, open this page in Safari and tap',iosShare:'Share',iosSteps2:'Then choose',iosAdd:'Add to Home Screen',android:'On Android, open the browser menu and tap Install app.',installed:'Installed. You are using the app ✓',demo:'Demo data',reset:'Refresh sample reports',resetDone:'Sample reports refreshed',about:'About',aboutTxt:'V-ICE CITY is a concept app. Everything stays on this device: nothing is sent anywhere.',credits:'Map © OpenStreetMap contributors, OpenFreeMap. Weather: Open-Meteo. Icons: Hugeicons, Iconoir.',
@@ -41,7 +41,7 @@ step2:'Krok 2 z 2 · Jak bardzo',where:'Gdzie',wherePh:'Ulica lub punkt orientac
 notifyLbl:'Powiadom',who:'Kto odpowiada?',best:'Przypuszczenie',p_city:'Zarząd dróg miejskich',p_city_d:'Ulice, główne chodniki, place',p_property:'Zarządca nieruchomości',p_property_d:'Chodnik tuż przy budynku lub osiedlu',p_transit:'Przewoźnik komunikacji',p_transit_d:'Przystanki, perony, wejścia na stacje',
 message:'Wiadomość',copy:'Kopiuj',sent:'Oznacz jako wysłane',copied:'Skopiowano wiadomość',selCopy:'Zaznacz tekst i skopiuj',loggedSent:'Zapisano jako wysłane',notifyNote:'Aplikacja zgaduje, kto odpowiada, na podstawie typu ulicy. Przed wysłaniem sprawdź właściwy kontakt w swoim mieście.',
 msg:'Dzień dobry,\n\nuprzejmie zgłaszam oblodzony, śliski odcinek chodnika, który wymaga posypania.\n\nGdzie: {street}, {city}\nMapa: {url}\nStopień: {sev} (ok. {n} m)\nZgłoszono: {when}{note}\n\nProszę o odśnieżenie lub posypanie piaskiem albo solą.\n\nDziękuję.',msgNote:'\nUwagi: {note}',
-next12:'Najbliższe 12 godzin',riskHigh:'Wysokie ryzyko gołoledzi',freezing:'Mróz',low:'Niskie ryzyko oblodzenia',descHigh:'Teraz {t}°. Mokra nawierzchnia i temperatura w okolicy zera: lód może się tworzyć niezauważalnie.',descMed:'Teraz {t}°. Temperatura w okolicy lub poniżej zera, więc mokre miejsca zamarzną.',descLow:'Teraz {t}°. Temperatura utrzyma się powyżej zera.',bars:'Sople zwisają od 0°. Im dłuższy sopel, tym zimniej. Kropla oznacza deszcz lub śnieg.',wxBy:'Dane pogodowe: Open-Meteo.com',noFc:'Brak prognozy',fcNA:'Prognoza niedostępna.',sampleData:'Dane przykładowe',asOf:'Zapisana prognoza z {time}',
+next12:'Najbliższe 12 godzin',riskHigh:'Wysokie ryzyko gołoledzi',riskChip:'Ryzyko gołoledzi',freezing:'Mróz',low:'Niskie ryzyko oblodzenia',descHigh:'Teraz {t}°. Mokra nawierzchnia i temperatura w okolicy zera: lód może się tworzyć niezauważalnie.',descMed:'Teraz {t}°. Temperatura w okolicy lub poniżej zera, więc mokre miejsca zamarzną.',descLow:'Teraz {t}°. Temperatura utrzyma się powyżej zera.',bars:'Sople zwisają od 0°. Im dłuższy sopel, tym zimniej. Kropla oznacza deszcz lub śnieg.',wxBy:'Dane pogodowe: Open-Meteo.com',noFc:'Brak prognozy',fcNA:'Prognoza niedostępna.',sampleData:'Dane przykładowe',asOf:'Zapisana prognoza z {time}',
 thanks:'Dzięki, potwierdzone',markedT:'Oznaczono jako zabezpieczone',locNA:'Lokalizacja nie jest dostępna w tym podglądzie',locBlocked:'Brak dostępu do lokalizacji. Nadal możesz dotknąć mapy.',storageFull:'Nie udało się zapisać zdjęcia, brak miejsca',saved:'Zapisano',photoErr:'Nie udało się wczytać zdjęcia',
 offline:'Offline · zapisane zgłoszenia',online:'Znowu online',modeTag:'Podgląd · zastępcza mapa, dane przykładowe',
 language:'Język',install:'Zainstaluj aplikację',iosSteps1:'Na iPhonie otwórz tę stronę w Safari i dotknij',iosShare:'Udostępnij',iosSteps2:'Następnie wybierz',iosAdd:'Do ekranu początkowego',android:'Na Androidzie otwórz menu przeglądarki i wybierz Zainstaluj aplikację.',installed:'Zainstalowano. Korzystasz z aplikacji ✓',demo:'Dane demo',reset:'Odśwież przykładowe zgłoszenia',resetDone:'Odświeżono przykładowe zgłoszenia',about:'O aplikacji',aboutTxt:'V-ICE CITY to aplikacja koncepcyjna. Wszystko zostaje na tym urządzeniu: nic nie jest nigdzie wysyłane.',credits:'Mapa © współtwórcy OpenStreetMap, OpenFreeMap. Pogoda: Open-Meteo. Ikony: Hugeicons, Iconoir.',
@@ -240,7 +240,7 @@ function mlView(){
     },
     nearest(p){let best=null,bd=1e9;for(const st of this.streets())for(const q of st.coords){const d=dist(p,q);if(d<bd){bd=d;best=st}}return bd<80?best:null},
     /* every mapped way around a box, as plain coordinate lists */
-    ways(b){const out=[];for(const f of map.querySourceFeatures('openmaptiles',{sourceLayer:'transportation'})){const c=f.properties.class;if(/rail|transit|ferry|motorway|pier/.test(c))continue;const g=f.geometry;for(const l of g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[])if(l.some(p=>p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3]))out.push(l)}return out},
+    ways(b){const out=[];for(const f of map.querySourceFeatures('openmaptiles',{sourceLayer:'transportation'})){const c=f.properties.class;if(/rail|transit|ferry|motorway|pier/.test(c))continue;const g=f.geometry;for(const l of g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[])if(l.some(p=>p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3])){l.foot=c==='path';out.push(l)}}return out},
     px2m:()=>40075016*Math.cos(rad(map.getCenter().lat))/(512*Math.pow(2,map.getZoom())),
     setDraft(d,h){if(!ready)return;const n=(d||[]).length;const feats=(h||[]).map((p,i)=>({type:'Feature',properties:{r:i===0?'s':i===h.length-1?'e':'m'},geometry:{type:'Point',coordinates:p}}));if(n>1)feats.unshift({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:d}});map.getSource('draft').setData({type:'FeatureCollection',features:feats})},
     setMe(){if(!me)return;if(!meMk){const el=document.createElement('div');el.className='me';meMk=new maplibregl.Marker({element:el})}meMk.setLngLat(me).addTo(map)},
@@ -258,10 +258,10 @@ function snap(p){let best=p,bd=Math.min(22,view.px2m()*22);for(const w of view.w
 function route(a,b){
   const direct=dist(a,b),line=[a,b];if(direct<4)return line;
   const kx=111320*Math.cos(rad(a[1])),ky=111320,toM=p=>[(p[0]-a[0])*kx,(p[1]-a[1])*ky],B=boxAround([a,b],Math.max(60,direct*.4)),seg=[];
-  for(const w of view.ways(B))for(let i=1;i<w.length;i++){const p=w[i-1],q=w[i];if(Math.max(p[0],q[0])<B[0]||Math.min(p[0],q[0])>B[2]||Math.max(p[1],q[1])<B[1]||Math.min(p[1],q[1])>B[3])continue;const m=toM(p),n=toM(q);if(Math.hypot(m[0]-n[0],m[1]-n[1])>.2)seg.push({m,n,cut:[0,1],end:[i===1,i===w.length-1]})}
+  for(const w of view.ways(B))for(let i=1;i<w.length;i++){const p=w[i-1],q=w[i];if(Math.max(p[0],q[0])<B[0]||Math.min(p[0],q[0])>B[2]||Math.max(p[1],q[1])<B[1]||Math.min(p[1],q[1])>B[3])continue;const m=toM(p),n=toM(q);if(Math.hypot(m[0]-n[0],m[1]-n[1])>.2)seg.push({m,n,c:w.foot===false?1.45:1,cut:[0,1],end:[i===1,i===w.length-1]})}
   if(seg.length>2600)return line;
   const pt=[],adj=[],grid=new Map(),node=p=>{const gx=Math.round(p[0]),gy=Math.round(p[1]);for(let x=gx-1;x<=gx+1;x++)for(let y=gy-1;y<=gy+1;y++){const n=grid.get(x+','+y);if(n!==undefined&&Math.hypot(pt[n][0]-p[0],pt[n][1]-p[1])<1)return n}pt.push(p);adj.push([]);grid.set(gx+','+gy,pt.length-1);return pt.length-1},
-    link=(x,y)=>{if(x===y)return;const d=Math.hypot(pt[x][0]-pt[y][0],pt[x][1]-pt[y][1]);adj[x].push([y,d]);adj[y].push([x,d])},at=(s,k)=>[s.m[0]+(s.n[0]-s.m[0])*k,s.m[1]+(s.n[1]-s.m[1])*k],
+    link=(x,y,c=1)=>{if(x===y)return;const d=c*Math.hypot(pt[x][0]-pt[y][0],pt[x][1]-pt[y][1]);adj[x].push([y,d]);adj[y].push([x,d])},at=(s,k)=>[s.m[0]+(s.n[0]-s.m[0])*k,s.m[1]+(s.n[1]-s.m[1])*k],
     foot=(p,s)=>{const dx=s.n[0]-s.m[0],dy=s.n[1]-s.m[1],k=Math.max(0,Math.min(1,((p[0]-s.m[0])*dx+(p[1]-s.m[1])*dy)/(dx*dx+dy*dy))),q=at(s,k);return[k,Math.hypot(q[0]-p[0],q[1]-p[1]),q]},joins=[];
   seg.sort((x,y)=>Math.min(x.m[0],x.n[0])-Math.min(y.m[0],y.n[0]));
   for(let i=0;i<seg.length;i++){const s=seg[i],R=Math.max(s.m[0],s.n[0])+4,lo=Math.min(s.m[1],s.n[1])-4,hi=Math.max(s.m[1],s.n[1])+4;
@@ -271,9 +271,9 @@ function route(a,b){
       for(const[p,q]of[[s,u],[u,s]])for(const e of[0,1])if(p.end[e]){const f=foot(e?p.n:p.m,q);if(f[1]<4){q.cut.push(f[0]);joins.push([e?p.n:p.m,f[2]])}}}}
   const tie=t=>{const p=toM(t);let best=null;for(const s of seg){const f=foot(p,s);if(!best||f[1]<best.f[1])best={s,f}}if(!best||best.f[1]>30)return-1;best.s.cut.push(best.f[0]);return best.f[2]};
   const pa=tie(a),pb=tie(b);if(pa===-1||pb===-1)return line;
-  for(const s of seg){s.cut.sort((x,y)=>x-y);let prev=node(at(s,s.cut[0]));for(const k of s.cut.slice(1)){const n=node(at(s,k));link(prev,n);prev=n}}
+  for(const s of seg){s.cut.sort((x,y)=>x-y);let prev=node(at(s,s.cut[0]));for(const k of s.cut.slice(1)){const n=node(at(s,k));link(prev,n,s.c);prev=n}}
   for(const[p,q]of joins)link(node(p),node(q));
-  const S=node(pa),T=node(pb),cost=pt.map(()=>Infinity),from=[],open=new Set([S]),max=direct*1.9+20;cost[S]=0;
+  const S=node(pa),T=node(pb),cost=pt.map(()=>Infinity),from=[],open=new Set([S]),max=direct*2.4+25;cost[S]=0;
   while(open.size){let u=-1;for(const n of open)if(u<0||cost[n]<cost[u])u=n;open.delete(u);if(u===T||cost[u]>max)break;for(const[v,d]of adj[u])if(cost[u]+d<cost[v]){cost[v]=cost[u]+d;from[v]=u;open.add(v)}}
   if(!(cost[T]<=max))return line;
   const out=[];for(let n=T;;n=from[n]){out.push([a[0]+pt[n][0]/kx,a[1]+pt[n][1]/ky]);if(n===S)break}out.reverse();
@@ -334,7 +334,7 @@ function risk(){
   if(freezeSoon||cold)return{lv:'med',k:'freezing',d:'descMed'};
   return{lv:'low',k:'low',d:'descLow'};
 }
-function paintWx(){const k=risk();if(!k)return;$('#wxTxt').innerHTML=`<b>${Math.round(wx.now)}°</b> · ${esc(t(k.k))}`;$('#wxDot').style.color=k.lv==='high'?'var(--pink)':k.lv==='med'?'var(--blu)':'var(--white-60)';rime()}
+function paintWx(){const k=risk();if(!k)return;$('#wxTxt').innerHTML=`<b>${Math.round(wx.now)}°</b> · ${esc(t(k.k==='riskHigh'?'riskChip':k.k))}`;$('#wxDot').style.color=k.lv==='high'?'var(--pink)':k.lv==='med'?'var(--blu)':'var(--white-60)';rime()}
 
 /* frost creeps in over the edges of the map when it is actually freezing in that city */
 let rimeF=null;
@@ -349,7 +349,7 @@ function setSheet(s){sheet.classList.remove('full','min');if(s)sheet.classList.a
 /* the resting height fits what is on the sheet, so nothing important sits below the screen edge */
 let peek=316;
 function detent(){if(!phone())return;const fit=ui.screen==='report'&&ui.rstep!==2;let h=316;
-  if(fit){const l=body.lastElementChild;h=Math.max(200,Math.min(innerHeight*.62,l.offsetTop+l.offsetHeight+14-body.offsetTop+28))}
+  if(fit){const l=body.lastElementChild;h=Math.max(200,Math.min(innerHeight*(ui.rstep===1?.5:.64),l.offsetTop+l.offsetHeight+14-body.offsetTop+28))}
   peek=Math.round(h);sheet.style.setProperty('--peek',peek+'px')}
 body.addEventListener('scroll',()=>{if(phone()&&body.scrollTop>6&&!sheet.classList.contains('full'))setSheet('full')},{passive:true});
 addEventListener('resize',detent);
