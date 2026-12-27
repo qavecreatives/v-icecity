@@ -10,6 +10,7 @@ A concept web app for winter cities: people mark slippery stretches of pavement 
 
 ## What it does
 
+- **A short first visit.** Four notes on the live map: what the lines mean, where to search, when ice forms, how to report it. The thing being explained stays usable, and the notes can be replayed from Settings.
 - **Any city.** Search a city or use your location. The camera sweeps in from above with a title card.
 - **Map of hazards.** Icy stretches glow as lines on the street. Zoomed out, they become pins that group into numbered clusters.
 - **Find a place, walk around the ice.** Type a café, a shop or a street and get a walking route that avoids reported ice, next to the quickest one with the metres of ice it crosses. When nobody has reported near a route, the app says so instead of calling it safe.
@@ -48,6 +49,7 @@ This is a portfolio piece. Everything stays on your device: nothing is sent to a
 
 - `index.html`, `app.css`, `app.js`: the app
 - `map-style.js`: the map's look. `frost.js`: the ice that grows on the glass
+- `tour.js`: the first-visit notes and the frost around them
 - `walk.js`: reads the map tiles, finds places and plans routes around reported ice
 - `sw.js`: offline support. `vendor/`, `fonts/`, `glyphs/`: libraries and type, hosted here
 

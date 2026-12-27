@@ -292,3 +292,48 @@ h2{margin:4px 0 4px;font-size:36px;line-height:.98;font-weight:300;letter-spacin
 
 @media(min-width:900px){#toast{left:442px}}
 @media(min-width:900px) and (max-width:1179px){#toast{top:calc(var(--sat) + 124px)}}
+
+/* first visit: the notes on the glass (tour.js) */
+#tour{position:fixed;inset:0;z-index:35;touch-action:none}
+#tour>canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;width:min(360px,calc(100vw - 28px));background:var(--chip);border:1px solid #ffffff2b;border-radius:var(--radius-8);will-change:transform}
+.tip .in{padding:4px 16px 16px;max-height:inherit;overflow-y:auto}
+.beak{position:absolute;width:13px;height:13px;margin:-7px;background:var(--chip);border:solid #ffffff2b;border-width:1px 0 0 1px;transform:rotate(45deg)}
+.tip[data-side=below] .beak{left:var(--b);top:0}
+.tip[data-side=above] .beak{left:var(--b);top:100%;border-width:0 1px 1px 0}
+.tip[data-side=right] .beak{left:0;top:var(--b);border-width:0 0 1px 1px}
+.tip[data-side=left] .beak{left:100%;top:var(--b);border-width:1px 1px 0 0}
+.words{display:flex;justify-content:space-between;margin:0 -8px 10px}
+.words .set{position:relative;display:flex}
+.words button{height:44px;padding:0 8px;font-size:11px;font-weight:300;letter-spacing:.1em;text-transform:uppercase;color:var(--white-60)}
+.words button[aria-current=step]{color:var(--white-100)}
+.words button:hover{color:var(--white-100)}
+.words .mark{position:absolute;bottom:9px;height:1px;background:linear-gradient(var(--white-100),var(--white-100)) 50%/calc(100% - 17px) 100% no-repeat}
+.art{border-radius:var(--radius-6);background:var(--grey);overflow:hidden}
+.pic{display:block;width:100%;height:auto;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.key{list-style:none;margin:0;padding:12px 6px 11px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.key li{display:grid;justify-items:center;gap:8px;font-size:11px;font-weight:300;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.key .badge{width:34px;height:34px}
+.pic .rd{stroke:#2b2b31;stroke-width:7}
+.pic .ln{stroke:var(--pink);stroke-width:6}.pic .ln.halo{stroke-width:16;opacity:.22}
+.pic .walk{stroke:var(--white-100);stroke-width:3.5}.pic .walk.case{stroke:var(--grey);stroke-width:8}
+.pic .from0{fill:var(--grey);stroke:var(--white-100);stroke-width:3}.pic .to0{fill:var(--white-100)}
+.pic .ledge0{stroke:var(--pink);stroke-width:4}.pic .ici0{fill:var(--pink)}.pic .warm0{fill:var(--blu)}
+.pic .dash{stroke:var(--pink);stroke-width:4.5;stroke-dasharray:4.5 8}.pic .trace{stroke:#fff;stroke-width:12}
+.pic .dot0{fill:var(--pink)}.pic .ring0{fill:var(--grey);stroke:var(--pink);stroke-width:3.5}
+.pic .tap0{stroke:var(--white-100);stroke-width:1.2;opacity:0}
+.tip h2{margin:14px 0 6px;font-size:28px;line-height:1}
+.tip p{margin:0;text-wrap:pretty;font-size:17px;line-height:1.35;color:#fdfdfdcc}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts .btn{flex:1;height:48px}
+@media(max-height:600px){.tip .art{display:none}.tip h2{margin-top:0;font-size:24px}.words{margin-bottom:4px}.acts{margin-top:12px}.acts .btn{height:44px}}
+@media(prefers-reduced-motion:no-preference){
+  .play .walk:not(.case){stroke-dasharray:1;animation:run0 1s .3s cubic-bezier(.6,0,.2,1) both}
+  .play .to0{animation:show .2s 1.15s both}
+  .play .trace{stroke-dasharray:1;animation:run0 .8s .75s cubic-bezier(.5,0,.3,1) both}
+  .play .dot0{animation:show .16s calc(.4s + var(--d)*1.1s) both}
+  .play .tap0{transform-box:fill-box;transform-origin:center;animation:tap0 .5s calc(.36s + var(--d)*1.1s) ease-out both}
+  .play .ici0,.play .warm0{transform-box:view-box;transform-origin:0 15px;animation:hang .7s calc(.15s + var(--d)*35ms) var(--spring) both}
+}
+@keyframes run0{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tap0{0%{opacity:0;transform:scale(.4)}30%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
