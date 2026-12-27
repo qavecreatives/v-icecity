@@ -754,7 +754,8 @@ async function searchWide(){const q=fQ.value.trim();if(!q)return;const n=++findN
   try{const l=(await nominatim(q)).map(p=>({...p,d:dist(at,p.at)}));if(n!==findN||!finding)return;const all=[...hits.filter(h=>h.at&&!l.some(o=>same(o,h))),...l].slice(0,12);paintHits([['',all]],all.length?'':`<div class="empty">${esc(t('findNone',{c:city.name}))}</div>`)}
   catch(e){if(n===findN&&finding)toast(t('searchFail'))}}
 fQ.addEventListener('focus',()=>{if(!finding)openFind('to')});
-fQ.addEventListener('input',runFind);
+fQ.addEventListener('click',()=>{if(!finding)openFind('to')});
+fQ.addEventListener('input',()=>{if(!finding){const v=fQ.value;openFind('to');fQ.value=v}runFind()});
 fQ.addEventListener('keydown',e=>{const b=[...fRes.querySelectorAll('button')];
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!b.length)return;cursor=e.key==='ArrowDown'?(cursor+1)%b.length:cursor<1?b.length-1:cursor-1;b.forEach((x,i)=>x.setAttribute('aria-selected',i===cursor));b[cursor].scrollIntoView({block:'nearest'});b[cursor].id&&fQ.setAttribute('aria-activedescendant',b[cursor].id)}
   if(e.key==='Enter'){e.preventDefault();const x=b[Math.max(0,cursor)];if(x)x.click();else searchWide()}
