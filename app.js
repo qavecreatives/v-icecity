@@ -11,8 +11,9 @@ const ended=a=>a?new Promise(r=>a.then(r,r)):Promise.resolve();
 /* bring a floating element in or out; a newer call wins over one still running */
 function pop(el,on,dy=8,o={}){
   if(el._on===undefined)el._on=!el.hidden;if(el._on===on)return;el._on=on;const k=el._k=(el._k||0)+1;
-  if(on){el.hidden=false;el.style.pointerEvents='';el.style.opacity=0;const a=anim(el,{opacity:[0,1],y:[dy,0]},{...spring,...o});if(!a)el.style.opacity='';return a}
-  el.style.pointerEvents='none';return ended(anim(el,{opacity:[1,0],y:[0,dy]},{duration:.16,easing:'ease-in'})).then(()=>{if(el._k===k)el.hidden=true}).then(()=>{})}
+  const c=getComputedStyle(el),half=!el.hidden&&M&&c.display!=='none',o0=half?+c.opacity:0,y0=half?new DOMMatrix(c.transform).m42:dy;
+  if(on){el.hidden=false;el.style.pointerEvents='';el.style.opacity=o0;const a=anim(el,{opacity:[o0,1],y:[y0,0]},{...spring,...o});if(!a)el.style.opacity='';return a}
+  el.style.pointerEvents='none';return ended(anim(el,{opacity:[o0,0],y:[half?y0:0,dy]},{duration:.16,easing:'ease-in'})).then(()=>{if(el._k===k)el.hidden=true}).then(()=>{})}
 const stagger=d=>{try{return M&&M.stagger?M.stagger(d):0}catch(e){return 0}};
 const spring={type:'spring',stiffness:380,damping:34};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -29,7 +30,7 @@ nearYou:'Reports near you',nearCenter:'Reports near map center',active:'Active',
 demoNote:'Sample reports are generated on real streets for the demo. Your reports and changes stay on this device.',back:'Back',sev1:'Slippery',sev2:'Very slippery',sev3:'Ice rink',stretch:'about {n} m stretch',
 now:'just now',min:'{n} min ago',hr:'{n} h ago',day1:'1 day ago',days:'{n} days ago',stillQ:'Still icy?',icedQ:'Iced over again?',confirms:'{n} confirms',confirm1:'1 confirm',btnStill:'Still icy',btnTreated:"It's treated",btnIced:'Iced over again',status:'Status',notify:'Notify responsible party',notifyAgain:'Notify again',
 reported:'Reported',reportedYou:'Reported by you',notified:'Responsible party notified',sand:'Treated with sand',salt:'Treated with salt',confirmed:'Confirmed still icy',marked:'Marked as treated',iced:'Iced over again',sentTo:'Sent to {p}',edited:'Edited',
-step1:'Step 1 of 2 · Path',tapStart:'Tap where the ice starts',tapNext:'Tap along the path, then where it ends',tapMore:'Add a bend, or press Done',loadingCity:'Loading {c}',here2:'Your location',drawn:'{m} m marked',drawT:'Draw the icy path',pathMore:'The line follows mapped pavements between your taps.',pathStraight:'No connected pavement on the map here, so the line is straight.',barsAlt:'Temperature for the next 12 hours, from {a} to {b} degrees',pathHelp:'Tap the map to drop points along the icy path: start, any bends, then the end.',points:'{n} points · about {m} m',done:'Done',pathKeys:'Keyboard: arrows move the map, Enter drops a point.',panel:'Report panel',saveFail:'Not saved, this device is out of storage. Free some space and try again.',undoPt:'Undo point',here:"I'm standing on it",cancel:'Cancel',locPreview:'Location is not available in this preview.',
+step1:'Step 1 of 2 · Path',tapStart:'Tap where the ice starts',tapNext:'Tap along the path, then where it ends',tapMore:'Add a bend, or press Done',loadingCity:'Loading {c}',here2:'Your location',drawn:'{m} m marked',drawT:'Draw the icy path',pathMore:'The line follows mapped pavements between your taps.',pathStraight:'No connected pavement on the map here, so the line is straight.',barsAlt:'Temperature for the next 12 hours, from {a} to {b} degrees',pathHelp:'Tap the map to drop points along the icy path: start, any bends, then the end.',points:'{n} points · about {m} m',done:'Done',pathKeys:'Keyboard: arrows move the map, Enter drops a point.',panel:'Report panel',finding:'Finding you…',notHere:'You are not in {c} right now.',goThere:'Go to my city',mapFail:'The map did not load. Check your connection and try again.',again:'Try again',saveFail:'Not saved, this device is out of storage. Free some space and try again.',undoPt:'Undo point',here:"I'm standing on it",cancel:'Cancel',locPreview:'Location is not available in this preview.',
 step2:'Step 2 of 2 · How bad',where:'Where',wherePh:'Street or landmark',noteL:'Note (optional)',notePh:'e.g. by the bakery, under the bridge',photo:'Add photo',photoRm:'Remove',mark:'Mark hazard',stamp:'Hazard marked',save:'Save changes',edit:'Edit',del:'Delete',delQ:'Delete this report?',delSub:'It will be removed from this device.',keep:'Keep',deleted:'Report deleted',undo:'Undo',editTitle:'Edit report',
 notifyLbl:'Notify',who:"Who's responsible?",best:'Best guess',p_city:'City road authority',p_city_d:'Streets, main pavements, public squares',p_property:'Property manager',p_property_d:'Pavement right next to a building or estate',p_transit:'Transit operator',p_transit_d:'Stops, platforms, station entrances',
 message:'Message',copy:'Copy',sent:'Mark as sent',copied:'Message copied',selCopy:'Select the text and copy it',loggedSent:'Logged as sent',notifyNote:"The app guesses who's responsible from the type of street. Check your city's contact before sending.",
@@ -44,7 +45,7 @@ nearYou:'Zgłoszenia w pobliżu',nearCenter:'Zgłoszenia przy środku mapy',acti
 demoNote:'Przykładowe zgłoszenia są generowane na prawdziwych ulicach na potrzeby demo. Twoje zgłoszenia i zmiany zostają na tym urządzeniu.',back:'Wstecz',sev1:'Ślisko',sev2:'Bardzo ślisko',sev3:'Lodowisko',stretch:'odcinek ok. {n} m',
 now:'przed chwilą',min:'{n} min temu',hr:'{n} godz. temu',day1:'wczoraj',days:'{n} dni temu',stillQ:'Nadal ślisko?',icedQ:'Znowu oblodzone?',confirms:'Potwierdzenia: {n}',confirm1:'Potwierdzenia: 1',btnStill:'Nadal ślisko',btnTreated:'Zabezpieczone',btnIced:'Znowu oblodzone',status:'Status',notify:'Powiadom zarządcę',notifyAgain:'Powiadom ponownie',
 reported:'Zgłoszono',reportedYou:'Zgłoszone przez Ciebie',notified:'Powiadomiono zarządcę',sand:'Posypano piaskiem',salt:'Posypano solą',confirmed:'Potwierdzono: nadal ślisko',marked:'Oznaczono jako zabezpieczone',iced:'Znowu oblodzone',sentTo:'Wysłano: {p}',edited:'Edytowano',
-step1:'Krok 1 z 2 · Odcinek',tapStart:'Dotknij, gdzie zaczyna się lód',tapNext:'Dotykaj wzdłuż drogi, potem tam, gdzie lód się kończy',tapMore:'Dodaj zakręt albo naciśnij Gotowe',loadingCity:'Wczytuję: {c}',here2:'Twoja lokalizacja',drawn:'Zaznaczono {m} m',drawT:'Narysuj śliski odcinek',pathMore:'Linia prowadzi chodnikami z mapy między punktami.',pathStraight:'Mapa nie ma tu połączonego chodnika, więc linia jest prosta.',barsAlt:'Temperatura na najbliższe 12 godzin, od {a} do {b} stopni',pathHelp:'Dotykaj mapy wzdłuż oblodzonego odcinka: początek, zakręty, a na końcu koniec.',points:'Punkty: {n} · ok. {m} m',done:'Gotowe',pathKeys:'Klawiatura: strzałki przesuwają mapę, Enter stawia punkt.',panel:'Panel zgłoszeń',saveFail:'Nie zapisano, brak miejsca na urządzeniu. Zwolnij miejsce i spróbuj ponownie.',undoPt:'Cofnij punkt',here:'Stoję na nim',cancel:'Anuluj',locPreview:'Lokalizacja nie jest dostępna w tym podglądzie.',
+step1:'Krok 1 z 2 · Odcinek',tapStart:'Dotknij, gdzie zaczyna się lód',tapNext:'Dotykaj wzdłuż drogi, potem tam, gdzie lód się kończy',tapMore:'Dodaj zakręt albo naciśnij Gotowe',loadingCity:'Wczytuję: {c}',here2:'Twoja lokalizacja',drawn:'Zaznaczono {m} m',drawT:'Narysuj śliski odcinek',pathMore:'Linia prowadzi chodnikami z mapy między punktami.',pathStraight:'Mapa nie ma tu połączonego chodnika, więc linia jest prosta.',barsAlt:'Temperatura na najbliższe 12 godzin, od {a} do {b} stopni',pathHelp:'Dotykaj mapy wzdłuż oblodzonego odcinka: początek, zakręty, a na końcu koniec.',points:'Punkty: {n} · ok. {m} m',done:'Gotowe',pathKeys:'Klawiatura: strzałki przesuwają mapę, Enter stawia punkt.',panel:'Panel zgłoszeń',finding:'Szukam Cię…',notHere:'Nie ma Cię teraz w: {c}.',goThere:'Do mojego miasta',mapFail:'Mapa się nie wczytała. Sprawdź połączenie i spróbuj ponownie.',again:'Spróbuj ponownie',saveFail:'Nie zapisano, brak miejsca na urządzeniu. Zwolnij miejsce i spróbuj ponownie.',undoPt:'Cofnij punkt',here:'Stoję na nim',cancel:'Anuluj',locPreview:'Lokalizacja nie jest dostępna w tym podglądzie.',
 step2:'Krok 2 z 2 · Jak bardzo',where:'Gdzie',wherePh:'Ulica lub punkt orientacyjny',noteL:'Notatka (opcjonalnie)',notePh:'np. przy piekarni, pod mostem',photo:'Dodaj zdjęcie',photoRm:'Usuń',mark:'Zgłoś zagrożenie',stamp:'Zgłoszone!',save:'Zapisz zmiany',edit:'Edytuj',del:'Usuń',delQ:'Usunąć to zgłoszenie?',delSub:'Zostanie usunięte z tego urządzenia.',keep:'Zostaw',deleted:'Usunięto zgłoszenie',undo:'Cofnij',editTitle:'Edytuj zgłoszenie',
 notifyLbl:'Powiadom',who:'Kto odpowiada?',best:'Przypuszczenie',p_city:'Zarząd dróg miejskich',p_city_d:'Ulice, główne chodniki, place',p_property:'Zarządca nieruchomości',p_property_d:'Chodnik tuż przy budynku lub osiedlu',p_transit:'Przewoźnik komunikacji',p_transit_d:'Przystanki, perony, wejścia na stacje',
 message:'Wiadomość',copy:'Kopiuj',sent:'Oznacz jako wysłane',copied:'Skopiowano wiadomość',selCopy:'Zaznacz tekst i skopiuj',loggedSent:'Zapisano jako wysłane',notifyNote:'Aplikacja zgaduje, kto odpowiada, na podstawie typu ulicy. Przed wysłaniem sprawdź właściwy kontakt w swoim mieście.',
@@ -113,6 +114,8 @@ function toast(text,act,fn){const el=$('#toast');el.innerHTML=`<span>${esc(text)
   for(const k of old){const id='r:'+k.split('|').slice(-2).join('|'),a=store.get(id,null),b=store.get(k.slice(5),null),bl=Array.isArray(b)?b:b?.list||[],have=a?.list||[],ids=new Set(have.map(x=>x.id)),add=bl.filter(x=>!ids.has(x.id)&&(x.mine||!have.length));
     if(store.set(id,{at:a?.at||b?.at||Date.now(),list:[...add,...have]}))try{L.removeItem(k)}catch(e){}}
   if(city)city.id=cityId(city)}
+/* change a report only if the change can be stored */
+const commit=(r,fn)=>{const was=JSON.stringify(r);fn();if(save())return true;for(const k in r)delete r[k];Object.assign(r,JSON.parse(was));toast(t('saveFail'));return false};
 const slot=()=>'r:'+(mode==='live'?'':'preview:')+city.id;
 const save=()=>!city||store.set(slot(),{at:Date.now(),list:reports});
 let flying=false;
@@ -260,7 +263,7 @@ function mlView(){
     tone(m){if(!ready)return;const set=(id,p,v)=>{try{map.setPaintProperty(id,p,v)}catch(e){}},dim=m==='clear'?1:m==='title'?.1:.35;
       for(const l of map.getStyle().layers)if(l.type==='symbol'&&l.source==='openmaptiles'){base[l.id]??=l.paint?.['text-opacity']??1;set(l.id,'text-opacity',m==='title'?.06:base[l.id])}
       for(const k of['pin','pin-on'])set(k,'icon-opacity',dim);set('cl','circle-opacity',dim);set('cl','circle-stroke-opacity',dim);set('cl-n','text-opacity',dim);
-      const z=v=>['interpolate',['linear'],['zoom'],13,0,14,v],d=m==='draw'?.35:1;set('ice-core','line-opacity',z(d));set('ice-glow','line-opacity',m==='draw'?0:GLOW_O(.62));set('ice-crack','line-opacity',m==='draw'?.2:['interpolate',['linear'],['zoom'],14.5,0,15.2,1])},
+      const z=v=>['interpolate',['linear'],['zoom'],13,0,14,v],d=m==='draw'?.35:m==='title'?.22:1;set('ice-core','line-opacity',z(d));set('ice-glow','line-opacity',m!=='clear'?0:GLOW_O(.62));set('ice-crack','line-opacity',m!=='clear'?.15:['interpolate',['linear'],['zoom'],14.5,0,15.2,1])},
     nudge(){},aim(){const q=map.project(map.getCenter());return[q.x,q.y]},
     retry(){const s=map.getSource('openmaptiles');s?.setUrl(s.url)},
     whenIdle(cb){map.loaded()&&!map.isMoving()?cb():map.once('idle',cb)},
@@ -350,7 +353,10 @@ function loadReports(){
     const go=()=>{if(id!==city.id)return done();const s=makeSamples();reports=[...reports.filter(r=>r.mine),...s];loaded=true;noMap=!s.length;if(s.length||reports.length)save();refresh();done()};
     if(view.whenIdle)view.whenIdle(go);else go()});
 }
-let noMap=false;
+let noMap=false,lost=0;
+/* a map that never arrives ends in an answer, not in endless placeholders */
+function watch(){clearTimeout(lost);const id=city.id;lost=setTimeout(()=>{if(loaded||id!==city.id)return;noMap=loaded=true;reports=(store.get(slot(),null)?.list||[]).filter(r=>r.mine);refresh()},12000)}
+function again(){noMap=loaded=false;show('list',{},true);view.retry?.();view.ready(loadReports);watch()}
 
 /* ---------- weather (Open-Meteo) ---------- */
 async function loadWx(){
@@ -411,6 +417,8 @@ function leave(prev,next){
   if(prev==='list')ui.listY=y;
   const name=scr=>body.querySelector(scr==='detail'?'h2':`[data-open="${ui.sel}"] h3`),seen=el=>{const q=el.getBoundingClientRect();return q.bottom>B.top&&q.top<Math.min(B.bottom,innerHeight)?q:null};
   const a=pair&&name(prev),ra=a&&seen(a),za=ra&&parseFloat(getComputedStyle(a).fontSize);if(ra)g.querySelector(prev==='detail'?'h2':`[data-open="${ui.sel}"] h3`).style.visibility='hidden';
+  /* leave from wherever the page had got to */
+  [...body.children].forEach((e,i)=>{const c=getComputedStyle(e);g.children[i].style.opacity=c.opacity;g.children[i].style.transform=c.transform});
   g.removeAttribute('id');g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));g.className='leaving';g.inert=true;g.setAttribute('aria-hidden','true');g.style.top=top+'px';g.style.height=h+'px';
   return dir=>{sheet.append(g);g.scrollTop=y;const done=()=>g.remove();
     const out=anim(g,{opacity:[1,0],x:[0,dir*-36]},{duration:.2,easing:[.4,0,1,1]});ended(out).then(done);
@@ -450,7 +458,8 @@ function vList(){
   const tab=k=>`<button data-tab="${k}" aria-pressed="${ui.tab===k}">${t(k)}</button>`;
   return `<div class="stick"><div class="hdr"><div class="lbl">${t(me?'nearYou':'nearCenter')} · ${loaded?f.length:'…'}</div><div class="row" style="gap:6px"><button class="ib" data-go="mine" aria-label="${t('mine')}">${ic('user',22)}${mine?`<em>${mine}</em>`:''}</button><button class="ib" data-go="settings" aria-label="${t('settings')}">${ic('settings',22)}</button></div></div>
   <div class="tabs" style="--i:${['active','treated','all'].indexOf(ui.tab)}"><i class="thumb"></i>${tab('active')}${tab('treated')}${tab('all')}</div></div>
-  ${!loaded?skeleton:f.length?f.map(r=>card(r,ref)).join(''):`<div class="empty">${t(noMap&&!online?'emptyOffline':ui.tab==='treated'?'emptyTreated':'emptyActive')}</div>`}
+  ${loaded&&noMap&&online?`<div class="box row" role="alert" style="margin:4px 0 8px"><span style="flex:1;font-size:15px;line-height:1.25">${t('mapFail')}</span><button class="btn bl" style="height:44px;flex:none" data-act="again">${t('again')}</button></div>`:''}
+  ${!loaded?skeleton:f.length?f.map(r=>card(r,ref)).join(''):noMap&&online?'':`<div class="empty">${t(noMap&&!online?'emptyOffline':ui.tab==='treated'?'emptyTreated':'emptyActive')}</div>`}
   <p class="note">${t('demoNote')}</p>`;
 }
 function vMine(){const ref=refPt(),l=reports.filter(r=>r.mine).sort((a,b)=>b.created-a.created);
@@ -512,14 +521,14 @@ function vNotify(){
 }
 /* hours below zero hang from the 0° line as icicles, hours above it stand on it as meltwater */
 function icicles(hs){
-  const W=336,H=212,cw=W/hs.length,lo=Math.min(0,...hs.map(h=>h.temp)),hi=Math.max(0,...hs.map(h=>h.temp)),top=26,bot=H-46,span=Math.max(hi-lo,5),px=(bot-top-30)/span,y0=top+hi*px+(hi>0?14:0),r=rng(city.id);
+  const W=Math.max(336,body.clientWidth-60),H=212,cw=W/hs.length,wide=Math.min(cw,34),lo=Math.min(0,...hs.map(h=>h.temp)),hi=Math.max(0,...hs.map(h=>h.temp)),top=26,bot=H-46,span=Math.max(hi-lo,5),px=(bot-top-30)/span,y0=top+hi*px+(hi>0?14:0),r=rng(city.id);
   const ledge=hs.map((h,i)=>h.temp<=0?i:-1).filter(i=>i>=0);
   let ice='',melt='',txt='';
   hs.forEach((h,i)=>{const x=i*cw,c=x+cw/2,v=Math.round(h.temp),wet=h.pr>0;
-    if(h.temp<=0){const L=5-h.temp*px,w=cw*.43*(.86+r()*.22),lean=(r()-.5)*3,j=(r()-.5)*3;
+    if(h.temp<=0){const L=5-h.temp*px,w=wide*.43*(.86+r()*.22),lean=(r()-.5)*3,j=(r()-.5)*3;
       ice+=`<path class="ice" style="--d:${i}" d="M${c-w} ${y0}C${c-w*.72} ${y0+L*.22} ${c-w*.36+j} ${y0+L*.52} ${c-1.3+lean} ${y0+L-1.4}Q${c+lean} ${y0+L+1.2} ${c+1.3+lean} ${y0+L-1.4}C${c+w*.3+j} ${y0+L*.5} ${c+w*.76} ${y0+L*.26} ${c+w} ${y0}Z"/><path class="shine" style="--d:${i}" d="M${c-w*.5} ${y0+3}Q${c-w*.24} ${y0+L*.3} ${c-1.2+lean*.6} ${y0+L*.72}"/>`;
       txt+=`<text x="${c}" y="${y0+L+15}">${v}°</text>`}
-    else{const L=Math.max(3,h.temp*px);melt+=`<rect class="melt" style="--d:${i}" x="${c-cw*.3}" y="${y0-L}" width="${cw*.6}" height="${L}" rx="2"/>`;txt+=`<text x="${c}" y="${y0-L-7}">${v}°</text>`}
+    else{const L=Math.max(3,h.temp*px);melt+=`<rect class="melt" style="--d:${i}" x="${c-wide*.3}" y="${y0-L}" width="${wide*.6}" height="${L}" rx="2"/>`;txt+=`<text x="${c}" y="${y0-L-7}">${v}°</text>`}
     txt+=`<text class="h" x="${c}" y="${H-6}">${String(cityHour(h.t)).padStart(2,'0')}</text>`;
     if(wet)txt+=`<path class="drop" d="M${c} ${H-34}c3 4 4.2 5.6 4.2 7.6a4.2 4.2 0 0 1-8.4 0c0-2 1.2-3.6 4.2-7.6Z"/>`});
   const run=ledge.length?`<path class="ledge" d="M${ledge[0]*cw+1} ${y0-1.5}H${(ledge[ledge.length-1]+1)*cw-1}"/>`:'';
@@ -563,9 +572,10 @@ body.addEventListener('click',e=>{
   if(d.party){ui.party=d.party;$$('[data-party]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
   const r=reports.find(x=>x.id===ui.sel);
   switch(d.act){
-    case'confirm':r.confirms++;r.tl.push({t:Date.now(),w:'confirmed'});save();toast(t('thanks'));refresh();anim($('.cnt'),{y:[12,0],opacity:[0,1]},spring);return;
-    case'treated':r.status='treated';r.tl.push({t:Date.now(),w:'marked'});save();toast(t('markedT'));return refresh();
-    case'refreeze':r.status='active';r.confirms++;r.tl.push({t:Date.now(),w:'iced'});save();return refresh();
+    case'confirm':if(!commit(r,()=>{r.confirms++;r.tl.push({t:Date.now(),w:'confirmed'})}))return;toast(t('thanks'));refresh();anim($('.cnt'),{y:[12,0],opacity:[0,1]},spring);return;
+    case'treated':if(!commit(r,()=>{r.status='treated';r.tl.push({t:Date.now(),w:'marked'})}))return;toast(t('markedT'));return refresh();
+    case'refreeze':if(!commit(r,()=>{r.status='active';r.confirms++;r.tl.push({t:Date.now(),w:'iced'})}))return;return refresh();
+    case'again':return again();
     case'cancel':endReport();return show('list');
     case'undoPt':ui.taps.pop();paintDraft();hint();return show('report',{},true);
     case'pathDone':return toStep2();
@@ -584,11 +594,11 @@ body.addEventListener('click',e=>{
       r.tl.push({t:Date.now(),w:'edited'});{const ok=save();view.setReports(reports);toast(t(ok?'saved':'saveFail'))}return show('detail');
     case'askDel':ui.confirmDel=true;show('detail',{},true);anim($('.confirm'),{opacity:[0,1],y:[8,0]},spring);$('.confirm').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});return;
     case'keep':ui.confirmDel=false;return show('detail',{},true);
-    case'del':{const i=reports.indexOf(r),gone=r;let ph=null;idb.get(r.id).then(u=>ph=u);reports.splice(i,1);idb.del(r.id);save();view.setReports(reports);ui.confirmDel=false;setSheet('');show(ui.from||'list');
+    case'del':{const i=reports.indexOf(r),gone=r;let ph=null;reports.splice(i,1);if(!save()){reports.splice(i,0,gone);return toast(t('saveFail'))}idb.get(r.id).then(u=>{ph=u;idb.del(r.id)});view.setReports(reports);ui.confirmDel=false;setSheet('');show(ui.from||'list');
       toast(t('deleted'),t('undo'),()=>{reports.splice(i,0,gone);if(ph)idb.put(gone.id,ph);save();view.setReports(reports);show(ui.screen,{},true)});return}
     case'copy':{const txt=$('#fMsg').value;navigator.clipboard?.writeText(txt).then(()=>toast(t('copied')),()=>{$('#fMsg').select();toast(t('selCopy'))});return}
-    case'sent':{const p=ui.party||r.party;r.status='notified';r.party=p;r.tl.push({t:Date.now(),w:'sentTo',p});save();toast(t('loggedSent'));return show('detail')}
-    case'reset':reports=[...reports.filter(x=>x.mine),...makeSamples()];save();view.setReports(reports);toast(t('resetDone'));return;
+    case'sent':{const p=ui.party||r.party;if(!commit(r,()=>{r.status='notified';r.party=p;r.tl.push({t:Date.now(),w:'sentTo',p})}))return;toast(t('loggedSent'));return show('detail')}
+    case'reset':{const was=reports;reports=[...reports.filter(x=>x.mine),...makeSamples()];if(!save()){reports=was;return toast(t('saveFail'))}}view.setReports(reports);toast(t('resetDone'));return;
   }
 });
 /* the stamp comes down on the pane and the pane gives */
@@ -618,17 +628,21 @@ function startTap(){
   if(keys)setTimeout(()=>surface()?.focus({preventScroll:true}),30);
 }
 function toStep2(){const st=view.nearest(mid(ui.draft));if(!ui.typed)ui.street=st?.name||'';ui.rstep=2;pop($('#hint'),false,-6);draw(false);setSheet('full');show('report')}
-function beginReport(){Object.assign(ui,{draft:[],taps:[],along:false,rstep:1,sev:null,street:'',note:'',photo:null,typed:false});view.select(null);ui.rstep=1;setSheet('');startTap();show('report')}
+function beginReport(){Object.assign(ui,{draft:[],taps:[],along:false,rstep:1,run:(ui.run||0)+1,sev:null,street:'',note:'',photo:null,typed:false});view.select(null);ui.rstep=1;setSheet('');startTap();show('report')}
 function endReport(keep){draw(false);pop($('#hint'),false,-6);view.setDraft(null);if(!keep)ui.draft=ui.taps=null;setSheet('')}
 function hereReport(){
-  locate(p=>{const st=view.nearest(p);let seg;
+  const run=ui.run,btn=body.querySelector('[data-act=here]');if(btn){btn.disabled=true;btn.lastChild.textContent=t('finding')}
+  const live=()=>ui.run===run&&ui.screen==='report'&&ui.rstep===1,back=()=>{if(live())show('report',{},true)};
+  locate(p=>{if(!live())return;
+    if(dist(p,[city.lon,city.lat])>30000){back();return toast(t('notHere',{c:city.name}),t('goThere'),()=>{endReport();goTo(p)})}
+    const st=view.nearest(p);let seg;
     if(st&&st.coords){let bi=0,bd=1e9;st.coords.forEach((q,i)=>{const dd=dist(p,q);if(dd<bd){bd=dd;bi=i}});seg=clip(st.coords.slice(bi),30)}
     if(!seg||seg.length<2){const dx=15/(111320*Math.cos(rad(p[1])));seg=[[p[0]-dx,p[1]],[p[0]+dx,p[1]]]}
-    ui.taps=[[seg[0]],seg.slice(1)];paintDraft();toStep2()});
+    ui.taps=[[seg[0]],seg.slice(1)];paintDraft();toStep2()},()=>live()?back():false);
 }
-function locate(cb){
-  if(mode!=='live'||!navigator.geolocation)return toast(t('locNA'));
-  navigator.geolocation.getCurrentPosition(pos=>{me=[pos.coords.longitude,pos.coords.latitude];view.setMe();cb&&cb(me)},()=>toast(t('locBlocked')),{enableHighAccuracy:true,timeout:9000});
+function locate(cb,fail){
+  if(mode!=='live'||!navigator.geolocation){fail?.();return toast(t('locNA'))}
+  navigator.geolocation.getCurrentPosition(pos=>{me=[pos.coords.longitude,pos.coords.latitude];view.setMe();cb&&cb(me)},()=>{if(fail&&fail()===false)return;toast(t('locBlocked'))},{enableHighAccuracy:true,timeout:9000});
 }
 $('#fab').onclick=beginReport;
 $('#zin').onclick=()=>view.zoom(1);$('#zout').onclick=()=>view.zoom(-1);
@@ -636,7 +650,7 @@ $('#loc').onclick=()=>locate(p=>{view.fly(p);if(ui.screen==='list')show('list',{
 $('#wx').onclick=()=>{ui.rise=phone()&&!sheet.classList.contains('full');setSheet('full');show('forecast')};
 
 /* ---------- offline ---------- */
-function net(){online=navigator.onLine;$('#offTag').hidden=online;if(online&&view&&city&&ov.hidden){if(!wx||wx.stale)loadWx();if(noMap){view.retry?.();loadReports()}}}
+function net(){online=navigator.onLine;$('#offTag').hidden=online;if(online&&view&&city&&ov.hidden){if(!wx||wx.stale)loadWx();if(noMap)again()}}
 addEventListener('online',()=>{net();toast(t('online'))});addEventListener('offline',net);
 
 /* ---------- city title card (the GTA-style location reveal) ---------- */
@@ -663,22 +677,25 @@ function pane(){ // frosted glass over the whole screen, lit by the sign
 }
 function lock(on){behind.forEach(e=>e.inert=on)}
 function openCity(first){
+  clearTimeout(toast.t);if(!first)pop($('#toast'),false,-8);ov.at=first?0:performance.now();
   ov.hidden=false;ov.classList.remove('busy');ov.scrollTop=0;lock(true);$('#cityClose').hidden=!!first;$('#cityQ').value='';renderCities(presets(),t(mode==='live'?'popular':'previewCities'));
   $('#useLoc').disabled=mode!=='live';
   ov.querySelector('.wrap').style.opacity=1;pane();if(reduce)frost.still();else frost.grow(first?2200:1100);
   /* over a live map the glass clouds over instead of dropping like a shutter */
-  if(!first&&M){$('#frost').style.opacity=$('#logo').style.opacity=0;anim($('#frost'),{opacity:[0,1]},{duration:.32,easing:'ease-out'});anim($('#logo'),{opacity:[0,1]},{duration:.3,delay:.08})}
+  if(!first&&M){$('#frost').style.opacity=$('#logo').style.opacity=0;ov.fade=anim($('#frost'),{opacity:[0,1]},{duration:.32,easing:'ease-out'});anim($('#logo'),{opacity:[0,1]},{duration:.3,delay:.08})}
   tubes.forEach(g=>light(g.dataset.l,false));['i','c','e'].forEach((k,i)=>setTimeout(()=>light(k),reduce?0:260+i*190));
   anim($$('#logo .paint'),{opacity:[0,1]},{duration:.5});anim($('#ovForm').children,{opacity:[0,1],y:[12,0]},{...spring,delay:stagger(.05,{startDelay:first?0:.12})});
 }
 async function closeOv(x=innerWidth/2,y=innerHeight/2){
   const at=document.activeElement,held=at===document.body||ov.contains(at);lock(false);if(held)$('#cityBtn').focus({preventScroll:true});
-  if(reduce||!frost){await ended(anim(ov,{opacity:[1,0]}));ov.hidden=true;ov.style.opacity='';ov.classList.remove('busy');return}
+  const early=ov.at&&!ov.classList.contains('busy')&&performance.now()-ov.at<420;
+  if(early&&!reduce){const c=$('#frost'),o=getComputedStyle(c).opacity;ov.fade?.stop?.();c.style.opacity=o}
+  if(reduce||early||!frost){frost?.stop();await ended(anim(ov,{opacity:[1,0]}));ov.hidden=true;ov.style.opacity='';ov.classList.remove('busy');return}
   anim(ov.querySelector('.wrap'),{opacity:[1,0]},{duration:.16});ov.classList.add('melting');await frost.melt(x,y);ov.hidden=true;ov.classList.remove('melting','busy');ov.querySelector('.wrap').style.opacity=1;
 }
 /* the sign is the loader: I lights when the map is up, C when the streets are in, E when the weather is */
 async function arrive(x,y,fly){
-  ov.classList.add('busy');$('#ovLoad').textContent=t('loadingCity',{c:city.name});
+  ov.classList.add('busy');$('#ovLoad').textContent=t('loadingCity',{c:city.name});watch();
   const on=(p,k)=>p.then(()=>light(k)),map1=new Promise(r=>view.styled(r)),map2=new Promise(r=>view.ready(r)).then(loadReports),sky=loadWx();
   /* streets and reports load behind the glass at landing height, so the flight comes down onto a finished map */
   await Promise.race([Promise.all([on(map1,'i'),on(map2,'c'),on(sky,'e'),wait(reduce?0:620)]),wait(6500)]);
@@ -700,7 +717,8 @@ $('#cityQ').addEventListener('input',e=>{
     if(stale())return;const seen=new Set();const l=j.map(x=>({name:x.name||x.display_name.split(',')[0],sub:x.display_name.split(',').slice(1).join(',').trim(),lat:+x.lat,lon:+x.lon})).filter(c=>{const k=c.name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()+'|'+c.lat.toFixed(1)+'|'+c.lon.toFixed(1);if(seen.has(k))return false;seen.add(k);return true});
     renderCities(l,t(l.length?'results':'nothing'))}catch(err){if(!stale())renderCities([],t('searchFail'))}},400);
 });
-$('#useLoc').onclick=()=>locate(async p=>{let name='';try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=${lang}&lat=${p[1]}&lon=${p[0]}`)).json();name=j.address?.city||j.address?.town||j.address?.village||j.name||''}catch(e){}pickCity({name:name||t('here2'),lat:p[1],lon:p[0]})});
+async function goTo(p){if(ov.hidden)openCity(false);let name='';try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=${lang}&lat=${p[1]}&lon=${p[0]}`)).json();name=j.address?.city||j.address?.town||j.address?.village||j.name||''}catch(e){}pickCity({name:name||t('here2'),lat:p[1],lon:p[0]})}
+$('#useLoc').onclick=()=>locate(goTo);
 $('#cityClose').onclick=e=>closeOv(e.clientX||undefined,e.clientY||undefined);
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!ov.hidden){if(!$('#cityClose').hidden)closeOv();return}const b=body.querySelector('.back');if(b)b.click()});
 addEventListener('resize',()=>{if(ov.hidden||!frost||ov.classList.contains('melting'))return;pane();frost.still()});

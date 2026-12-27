@@ -76,7 +76,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 .hdr .lbl{margin:0 4px}
 .ib:hover,.card:hover,#cityRes button:hover,.chip:hover,#ctrls button:hover{background:var(--press)}
 .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius-8);background:var(--grey);position:relative}
-.ib em{position:absolute;top:4px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--pink);color:var(--blk100);font:600 12px/16px "Gemunu Libre",sans-serif;font-style:normal}
+.ib em{position:absolute;top:4px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e7e7e7;color:var(--blk100);font:600 12px/16px "Gemunu Libre",sans-serif;font-style:normal}
 .stick{position:sticky;top:0;z-index:3;margin:0 -16px 4px;padding:4px 16px 0;background:var(--blk100)}
 .stick::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--blk100),transparent);pointer-events:none}
 .stick .tabs{margin-bottom:8px}
@@ -97,7 +97,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 .sk-card:nth-child(n+4){opacity:.6}
 @keyframes sk{to{background:#fdfdfd29}}
 .tag{font-size:12px;padding:1px 6px;border-radius:4px;background:#ffffff12;color:var(--white-60);margin-left:6px;text-transform:uppercase;vertical-align:2px}
-.tag.you{background:#eb96e126;color:var(--pink)}
+.tag.you{background:#fdfdfd1f;color:var(--white-100)}
 .empty{padding:30px 10px;text-align:center;color:var(--white-60)}
 .btn{transition:transform .18s var(--ios),opacity .18s,background .18s;height:52px;padding:0 14px;white-space:nowrap;border-radius:var(--radius-8);background:var(--grey);font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-transform:uppercase;letter-spacing:.02em}
 .btn.pk{background:var(--pink);color:var(--blk100);font-weight:600}
@@ -105,7 +105,8 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 .btn.ghost{background:none;border:1px solid var(--line)}
 .btn.w{width:100%}
 @media(hover:hover){.btn:hover:not(:disabled){background:#222}.btn.pk:hover:not(:disabled),#fab:hover{background:#f3adea}.btn.bl:hover:not(:disabled){background:#fdfdfd}}
-.btn:disabled{opacity:.4}
+/* page animations leave an inline opacity behind, a disabled button must still look disabled */
+.btn:disabled{opacity:.4!important}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .stack{display:grid;gap:8px}
 .back{height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--white-60);font-size:16px;text-transform:uppercase}
@@ -143,7 +144,7 @@ h2{margin:4px 0 4px;font-size:36px;line-height:.98;font-weight:300;letter-spacin
 .crk .a{stroke-width:1.1;opacity:.62}.crk .b{stroke-width:.6;stroke-opacity:.42}
 .mission .st{display:inline-block;font-size:44px;line-height:1;font-weight:800;text-transform:uppercase;color:var(--pink);transform:rotate(-4deg);paint-order:stroke;-webkit-text-stroke:9px var(--grey)}
 .mission p{margin:10px 0 0;font-size:18px;text-transform:uppercase}
-.ici{display:block;width:100%;max-width:440px;height:auto;margin:2px 0 6px;overflow:visible}
+.ici{display:block;width:100%;height:auto;margin:2px 0 6px;overflow:visible}
 .ici text{font:300 15px "Gemunu Libre",sans-serif;fill:var(--white-100);text-anchor:middle}
 .ici .h{font-size:12px;fill:var(--white-60)}
 .ici .zero{stroke:#fdfdfd4d;stroke-width:1;stroke-dasharray:2 4}
@@ -222,7 +223,7 @@ h2{margin:4px 0 4px;font-size:36px;line-height:.98;font-weight:300;letter-spacin
 #ovLang{display:flex;justify-content:flex-end}
 #ovLang .seg{width:120px}
 #toast{position:fixed;left:14px;top:calc(var(--sat) + 66px);z-index:50;background:var(--white-100);color:var(--blk100);padding:6px 6px 6px 16px;min-height:44px;border-radius:var(--radius-8);font-size:17px;max-width:calc(100vw - 88px);display:flex;align-items:center;gap:12px}
-#toast button{height:34px;padding:0 12px;border-radius:var(--radius-6);background:var(--blk100);color:var(--white-100);text-transform:uppercase;font-size:15px}
+#toast button{flex:none;white-space:nowrap;height:34px;padding:0 12px;border-radius:var(--radius-6);background:var(--blk100);color:var(--white-100);text-transform:uppercase;font-size:15px}
 #toast:not(.act){padding-right:16px}
 
 @media(min-width:900px){#toast{left:442px}}

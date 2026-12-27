@@ -1,5 +1,5 @@
 // V-ICE CITY service worker: keeps the app and the last viewed map area available offline.
-const C='vice-v5',RT='vice-rt',MAX=900;
+const C='vice-v6',RT='vice-rt',MAX=900;
 const SHELL=['./','index.html','app.css','app.js','map-style.js','frost.js','vendor/maplibre-gl.js','vendor/maplibre-gl.css','vendor/motion.js','fonts/gemunu-libre.woff2','glyphs/0-255.pbf','glyphs/256-511.pbf','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==RT).map(k=>caches.delete(k)))));self.clients.claim()});
