@@ -4,7 +4,7 @@
 
 A concept web app for winter cities: people mark slippery stretches of pavement on a map, confirm or clear what others reported, and send a ready-made message to whoever maintains the pavement. Dark map, neon hazards, a game-HUD feel.
 
-**[Open the live app →](https://qavecreatives.github.io/v-icecity/)** · Designed by **QaveCreatives**
+**[Open the live app →](https://qavecreatives.github.io/ice-city/)** · Designed by **QaveCreatives**
 
 ![ICE CITY screens: map with hazard lines and pins, clustered pins when zoomed out, the "Hazard marked" confirmation, and the 12-hour freeze forecast](screenshot.png)
 
@@ -24,7 +24,7 @@ A concept web app for winter cities: people mark slippery stretches of pavement 
 
 ## A concept, on purpose
 
-This is a portfolio piece. Reports, photos and settings stay on your device. The map, search and weather come from outside services, which see your IP address and the area or words you look up ([privacy](https://qavecreatives.github.io/v-icecity/privacy.html), [terms](https://qavecreatives.github.io/v-icecity/terms.html)). The reports you see on first visit are generated samples placed on real streets of the city you pick. The "who's responsible" suggestion is a best guess from the street type.
+This is a portfolio piece. Reports, photos and settings stay on your device. The map, search and weather come from outside services, which see your IP address and the area or words you look up ([privacy](https://qavecreatives.github.io/ice-city/privacy.html), [terms](https://qavecreatives.github.io/ice-city/terms.html)). The reports you see on first visit are generated samples placed on real streets of the city you pick. The "who's responsible" suggestion is a best guess from the street type.
 
 ## Built with
 
