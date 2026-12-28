@@ -1,4 +1,4 @@
-/* V-ICE map style. Built for people on foot: pavements and paths are the bright lines,
+/* ICE CITY map style. Built for people on foot: pavements and paths are the bright lines,
    car roads are quiet, water is frozen. Data: OpenMapTiles schema, served by OpenFreeMap. */
 window.viceStyle=function(base){
   const src='openmaptiles',W=(...s)=>['interpolate',['exponential',1.6],['zoom'],...s];

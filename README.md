@@ -1,4 +1,4 @@
-# V-ICE CITY
+# ICE CITY
 
 **Flag icy pavements. See them before you slip.**
 
@@ -6,7 +6,7 @@ A concept web app for winter cities: people mark slippery stretches of pavement 
 
 **[Open the live app →](https://qavecreatives.github.io/v-icecity/)** · Designed by **QaveCreatives**
 
-![V-ICE CITY screens: map with hazard lines and pins, clustered pins when zoomed out, the "Hazard marked" confirmation, and the 12-hour freeze forecast](screenshot.png)
+![ICE CITY screens: map with hazard lines and pins, clustered pins when zoomed out, the "Hazard marked" confirmation, and the 12-hour freeze forecast](screenshot.png)
 
 ## What it does
 
