@@ -1,4 +1,4 @@
-/* V-ICE CITY on foot: finds places and walks around reported ice.
+/* ICE CITY on foot: finds places and walks around reported ice.
    Everything is worked out here from the same open map tiles the map is drawn with, so it needs no routing
    service and keeps working offline wherever the map does. Runs as a worker; falls back to a plain script. */
 (root=>{
