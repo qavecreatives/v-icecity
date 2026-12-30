@@ -231,6 +231,13 @@ function mlView(){
   let tapFn=null,selFn=null,moveFn=null,sel=null,hov=null,list=[],ready=false,styled=false,q=[],sq=[],meMk=null;
   map.on('style.load',()=>{for(const k of['snow','cracks'])if(!map.hasImage(k))map.addImage(k,viceTexture(k,rng(k)),{pixelRatio:2});styled=true;sq.splice(0).forEach(f=>f())});
   map.on('moveend',()=>moveFn&&moveFn());map.setPadding(pad());addEventListener('resize',()=>map.setPadding(pad()));
+  /* iOS can hand the page a passing, much smaller size (coming back from the background, restoring the GL
+     context). MapLibre sizes its canvas from that and then never hears about it again, because the box around
+     the map did not change. So the canvas is watched too, and always brought back to the size of its box. */
+  const cv=map.getCanvas(),box=map.getContainer();
+  const fill=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h||Math.abs(cv.clientWidth-w)<=1&&Math.abs(cv.clientHeight-h)<=1)return;map.resize();map.redraw()};
+  const ro=new ResizeObserver(fill);ro.observe(cv);ro.observe(box);
+  for(const e of['resize','pageshow','focus'])addEventListener(e,fill);document.addEventListener('visibilitychange',fill);map.on('webglcontextrestored',fill);
   setTimeout(()=>$('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show'),9000);
   const lines=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,c:r.status==='treated'?'#fdfdfd':SEV[r.sev].c,w:SEV[r.sev].w,f:fresh(r),v:r.sev,t:r.status==='treated'?1:0},geometry:{type:'LineString',coordinates:r.coords}}))});
   const pins=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,img:'pin-'+(r.status==='treated'?'done':r.sev),b:r.status==='treated'?.74:1,o:r.status==='treated'?0:r.sev+(r.mine?3:0)},geometry:{type:'Point',coordinates:mid(r.coords)}}))});
@@ -446,6 +453,12 @@ function detent(){if(!phone())return;const fit=ui.screen==='route'||ui.screen===
   peek=Math.round(h);document.documentElement.style.setProperty('--peek',peek+'px')}
 body.addEventListener('scroll',()=>{if(phone()&&body.scrollTop>6&&!sheet.classList.contains('full'))setSheet('full')},{passive:true});
 addEventListener('resize',detent);
+/* a Home Screen app on iOS can get a page that ends above the bottom of the screen, by the height of the status
+   bar (WebKit bug 313800). The home indicator then sits in that strip, outside the page, so the page must not
+   leave room for it a second time. */
+function strip(){const up=innerHeight>innerWidth,H=up?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),gap=navigator.standalone===true?Math.max(0,H-innerHeight):0;
+  document.documentElement.style.setProperty('--short',gap+'px')}
+strip();for(const e of['resize','pageshow'])addEventListener(e,strip);
 {let y0=null,base=0,last=[];const g=$('#grab');
   const cur=()=>new DOMMatrix(getComputedStyle(sheet).transform).m42;
   sheet.addEventListener('pointerdown',e=>{if(!phone()||!e.target.closest('#grab,.hdr')||e.target.closest('button'))return;y0=e.clientY;base=cur();last=[[e.timeStamp,e.clientY]];sheet.classList.add('drag');sheet.setPointerCapture(e.pointerId)});

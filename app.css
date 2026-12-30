@@ -2,7 +2,7 @@
 @font-face{font-family:"Gemunu Libre";src:url(fonts/gemunu-libre.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:block}
 /* ICE CITY tokens, from the design system */
 :root{--blk100:#0d0d0d;--grey:#181818;--pink:#eb96e1;--blu:#70abfe;--white-100:#fdfdfd;--white-60:#fdfdfd99;--radius-6:6px;--radius-8:8px;
---under:calc(var(--sat) + 124px);--line:#ffffff14;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--ios:cubic-bezier(.32,.72,0,1);--chip:#141414;--press:#1f1f1f;--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.041 21.7%,1.043 25%,1.007 33.7%,.998 40%,1);color-scheme:dark}
+--under:calc(var(--sat) + 124px);--line:#ffffff14;--sat:env(safe-area-inset-top,0px);--short:0px;--sab:max(0px,env(safe-area-inset-bottom,0px) - var(--short));--ios:cubic-bezier(.32,.72,0,1);--chip:#141414;--press:#1f1f1f;--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.041 21.7%,1.043 25%,1.007 33.7%,.998 40%,1);color-scheme:dark}
 :root{--icon-w:1.5px;--icon-w-badge:1px}
 svg.i *{vector-effect:non-scaling-stroke;stroke-width:var(--icon-w)}
 .badge svg.i *{stroke-width:var(--icon-w-badge)}
