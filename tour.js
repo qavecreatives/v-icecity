@@ -66,7 +66,7 @@ window.Tour=function(app){
     root.addEventListener('pointermove',e=>{const h=hole;root.style.cursor=h&&e.clientX>=h.x&&e.clientX<=h.x+h.w&&e.clientY>=h.y&&e.clientY<=h.y+h.h?'pointer':''});
     return root}
   function place(h){
-    const W=innerWidth,H=innerHeight,cs=getComputedStyle(document.documentElement),safe=k=>parseFloat(cs.getPropertyValue(k))||0,top=EDGE+safe('--sat'),low=H-EDGE-safe('--sab');
+    const W=innerWidth,H=innerHeight,top=EDGE+app.inset('--sat'),low=H-EDGE-app.inset('--sab');
     card.style.maxHeight=low-top+'px';const w=card.offsetWidth,ht=card.offsetHeight,cx=h.x+h.w/2,cy=h.y+h.h/2;
     const room={below:low-(h.y+h.h+GAP)-ht,above:h.y-GAP-top-ht,right:W-EDGE-(h.x+h.w+GAP)-w,left:h.x-GAP-EDGE-w};
     const side=['below','above','right','left'].find(k=>room[k]>=0)||(room.below>room.above?'below':'above');

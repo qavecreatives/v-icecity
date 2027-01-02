@@ -241,6 +241,13 @@ function mlView(){
   let tapFn=null,selFn=null,moveFn=null,sel=null,hov=null,list=[],ready=false,styled=false,q=[],sq=[],meMk=null;
   map.on('style.load',()=>{for(const k of['snow','cracks'])if(!map.hasImage(k))map.addImage(k,viceTexture(k,rng(k)),{pixelRatio:2});styled=true;sq.splice(0).forEach(f=>f())});
   map.on('moveend',()=>moveFn&&moveFn());map.setPadding(pad());addEventListener('resize',()=>map.setPadding(pad()));
+  /* iOS can hand the page a passing, much smaller size (coming back from the background, restoring the GL
+     context). MapLibre sizes its canvas from that and then never hears about it again, because the box around
+     the map did not change. So the canvas is watched too, and always brought back to the size of its box. */
+  const cv=map.getCanvas(),box=map.getContainer();
+  const fill=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h||Math.abs(cv.clientWidth-w)<=1&&Math.abs(cv.clientHeight-h)<=1)return;map.resize();map.redraw()};
+  const ro=new ResizeObserver(fill);ro.observe(cv);ro.observe(box);
+  for(const e of['resize','pageshow','focus'])addEventListener(e,fill);document.addEventListener('visibilitychange',fill);map.on('webglcontextrestored',fill);
   setTimeout(()=>$('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show'),9000);
   const lines=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,c:r.status==='treated'?'#fdfdfd':SEV[r.sev].c,w:SEV[r.sev].w,f:fresh(r),v:r.sev,t:r.status==='treated'?1:0},geometry:{type:'LineString',coordinates:r.coords}}))});
   const pins=()=>({type:'FeatureCollection',features:list.map(r=>({type:'Feature',properties:{id:r.id,img:'pin-'+(r.status==='treated'?'done':r.sev),b:r.status==='treated'?.74:1,o:r.status==='treated'?0:r.sev+(r.mine?3:0)},geometry:{type:'Point',coordinates:mid(r.coords)}}))});
@@ -449,7 +456,7 @@ let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{i
 /* ---------- sheet ---------- */
 const sheet=$('#sheet'),body=$('#body');
 const phone=()=>!matchMedia('(min-width:900px)').matches;
-function setSheet(s){sheet.classList.remove('full','min');if(s)sheet.classList.add(s);$('#grab').setAttribute('aria-expanded',s==='full')}
+function setSheet(s){sheet.classList.remove('full','min');if(s)sheet.classList.add(s);$('#grab').setAttribute('aria-expanded',s==='full');if(s!=='full')tour?.due()}
 /* the resting height fits what is on the sheet, so nothing important sits below the screen edge */
 let peek=316;
 function detent(){if(!phone())return;const fit=ui.screen==='route'||ui.screen==='report'&&ui.rstep!==2;let h=innerHeight<560?Math.max(150,innerHeight*.45):316;
@@ -457,6 +464,12 @@ function detent(){if(!phone())return;const fit=ui.screen==='route'||ui.screen===
   peek=Math.round(h);document.documentElement.style.setProperty('--peek',peek+'px')}
 body.addEventListener('scroll',()=>{if(phone()&&body.scrollTop>6&&!sheet.classList.contains('full'))setSheet('full')},{passive:true});
 addEventListener('resize',detent);
+/* a Home Screen app on iOS can get a page that ends above the bottom of the screen, by the height of the status
+   bar (WebKit bug 313800). The home indicator then sits in that strip, outside the page, so the page must not
+   leave room for it a second time. */
+function strip(){const up=innerHeight>innerWidth,H=up?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),gap=navigator.standalone===true?Math.max(0,H-innerHeight):0;
+  document.documentElement.style.setProperty('--short',gap+'px')}
+strip();for(const e of['resize','pageshow'])addEventListener(e,strip);
 {let y0=null,base=0,last=[];const g=$('#grab');
   const cur=()=>new DOMMatrix(getComputedStyle(sheet).transform).m42;
   sheet.addEventListener('pointerdown',e=>{if(!phone()||!e.target.closest('#grab,.hdr')||e.target.closest('button'))return;y0=e.clientY;base=cur();last=[[e.timeStamp,e.clientY]];sheet.classList.add('drag');sheet.setPointerCapture(e.pointerId)});
@@ -956,7 +969,8 @@ function pickCity(c,e,at){nav++;
 /* the report the first note points at: a pink one, whole and clear of the panels if there is one */
 let iceId=null;
 const iceBox=r=>{const q=r.coords.map(view.at),m=view.at(mid(r.coords)),x=[...q.map(p=>p[0]),m[0]-17,m[0]+17],y=[...q.map(p=>p[1]),m[1]-42,m[1]+4],l=Math.min(...x),u=Math.min(...y);return{x:l,y:u,w:Math.max(...x)-l,h:Math.max(...y)-u,r:8}};
-const SAB=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab'))||0;
+/* the safe areas are formulas, so the browser has to lay one out before it is a number */
+const inset=k=>{const e=document.createElement('i');e.style.cssText=`position:fixed;visibility:hidden;width:0;height:var(${k})`;document.body.append(e);const h=e.offsetHeight;e.remove();return h},SAB=()=>inset('--sab');
 /* whole, clear of every panel, and with room next to it for a note */
 const inView=b=>{const c=$('#ctrls').getBoundingClientRect(),p=phone(),l=p?14:432,top=findLow()+18,W=innerWidth,H=innerHeight,low=H-(p?peek+SAB():90)-14,note=H<601?285:350,
     clear=b.x>l&&b.y>top&&b.y+b.h<low&&(b.x+b.w<c.left-14||b.y>c.bottom+14&&b.x+b.w<W-20);
@@ -969,7 +983,7 @@ async function aimIce(){
   const r=l[0],m=mid(r.coords),b=iceBox(r),W=innerWidth,p=phone();iceId=r.id;
   view.put(m,[p?(W>innerHeight?W*.3:W*.42):414+(W-414)/2,findLow()+24+Math.min(view.at(m)[1]-b.y,110)]);
   await Promise.race([new Promise(ok=>view.whenIdle?setTimeout(()=>view.whenIdle(ok),60):ok()),wait(1800)]);return true}
-const tour=window.Tour?.({t,ic,anim,ended,spring,reduce,store,lock,aimIce,sev:n=>({c:SEV[n].c,icon:sevIc(n,20)}),
+const tour=window.Tour?.({t,ic,anim,ended,spring,reduce,store,lock,inset,aimIce,sev:n=>({c:SEV[n].c,icon:sevIc(n,20)}),
   hasIce:()=>reports.some(r=>r.status!=='treated'),iceRect:()=>{const r=reports.find(x=>x.id===iceId);return r?iceBox(r):null},
   openIce:()=>{ui.ref=refPt();ui.sel=iceId;ui.from='list';ui.confirmDel=false;setSheet('');show('detail')},
   find:()=>{fQ.focus({preventScroll:true});openFind('to')},
